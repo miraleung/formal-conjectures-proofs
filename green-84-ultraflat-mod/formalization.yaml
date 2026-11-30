@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Green's Open Problem 84 (Modular Ultraflat Variant)"
+  description: >-
+    Formal Lean 4 proof of the modular ultraflat variant of Ben Green's Open
+    Problem 84 (`Green84.green_84.variants.ultraflat_mod` in
+    google-deepmind/formal-conjectures). For infinitely many moduli q = p^3 - 1
+    (p >= 3 prime), constructs a subset A_q of Z/qZ of size p ~ q^(1/3) whose
+    nontrivial Fourier coefficients satisfy |sum_{a in A_q} e(a r / q)| <= 2 * sqrt(p)
+    <= 3 * q^(1/6), using discrete logarithms of an affine line in F_{p^3} and
+    a self-contained proof of Katz's character sum bound via Stepanov's method.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11L40", "11B13", "42A05"]
+
+sources:
+  - title: "Bose-Chowla discrete-log construction and Stepanov proof of Katz's bound for Green's Open Problem 84 (modular ultraflat variant)"
+    type: "original-proof"
+    relationship: "other"
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.84"
+    relationship: "background"
+    note: "Problem 84 asks whether there exist infinitely many moduli q and subsets A subset Z/qZ of size ~ q^(1/3) with all nontrivial Fourier coefficients O(q^(1/6))."
+  - title: "An estimate for character sums"
+    authors:
+      - "Nicholas M. Katz"
+    type: "article"
+    location: "J. Amer. Math. Soc. 2 (1989), no. 2, 197-200"
+    relationship: "background"
+    note: "Provides the 2 * sqrt(p) character sum estimate on affine lines in finite field extensions, proved here via Stepanov's polynomial method."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/84.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Green84.green_84.variants.ultraflat_mod from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Green84.green_84.variants.ultraflat_mod using
+    only standard Lean axioms (propext, Classical.choice, Quot.sound). Other
+    variants in FormalConjectures/GreensOpenProblems/84.lean (green_84,
+    bbmst, littlewood, golay) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Iterative decomposition into Stepanov's method, Euler-Newton identities, Gauss sums, splitting-field trace bridge, and Katz's character sum bound."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+    - "bocowgill (GitHub PR #8717 mathematical check)"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures PR #8717, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Green84"
+  statements:
+    - source: "Green, 100 open problems (2024), Problem 84 (modular ultraflat variant)"
+      lean: "Green84.green_84.variants.ultraflat_mod"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/GreensOpenProblems/84.lean using additiveChar and fourierMod."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
