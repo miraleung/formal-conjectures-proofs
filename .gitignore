@@ -1,3 +1,20 @@
+# OS / editor noise
 .DS_Store
+Thumbs.db
+*~
+
+# Lean / Lake build outputs, caches, and generated executables/object files
 **/.lake/
 **/.cache/
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.ir
+*.c.o
+*.trace
+*.hash
+
+# Local Ruby / Bundler artifacts
+.bundle/
+vendor/bundle/
