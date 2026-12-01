@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 820 (Power-of-Two Upper Bound Variant)"
+  description: >-
+    Formal Lean 4 proof of the power-of-two upper bound variant of Erdős Problem 820
+    (`Erdos820.erdos_820.variants.two_pow_upper` in google-deepmind/formal-conjectures).
+    Proves that with c = log 2, for every epsilon > 0 and all sufficiently large n,
+    the smallest integer k >= 2 with gcd(k^n - 1, 2^n - 1) = 1 satisfies
+    K(n) < exp(n^((c + epsilon) / log log n)).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A05", "11N37", "11B39"]
+
+sources:
+  - title: "Sieve and divisor-bound upper estimate for K(n) in Erdős Problem 820"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Remarks on some problems in number theory"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "Math. Balkanica (1974), 197-202"
+    relationship: "background"
+    note: "Poses the upper-bound question for K(n), the smallest k >= 2 with (k^n - 1, 2^n - 1) = 1."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/820.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos820.erdos_820.variants.two_pow_upper from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos820.erdos_820.variants.two_pow_upper using
+    only standard Lean axioms (propext, Classical.choice, Quot.sound). Other
+    variants in FormalConjectures/ErdosProblems/820.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Sieve bound K(n) <= exp(50 * tau(n) * (log n)^2) combined with the Wigert-type asymptotic divisor bound tau(n) <= exp((log 2 + delta) * log n / log log n)."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity and standard axioms only, and checked with
+    lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos820"
+  statements:
+    - source: "Erdős (1974), Erdős Problem 820 (K(n) upper bound variant)"
+      lean: "Erdos820.erdos_820.variants.two_pow_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/820.lean using Erdos820.K."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

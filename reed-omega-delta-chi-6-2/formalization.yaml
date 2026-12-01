@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Reed's Conjecture for Δ = 6 and ω = 2"
+  description: >-
+    Formal Lean 4 proof of the Δ = 6, ω = 2 case of Reed's omega, delta, and chi
+    conjecture (`ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2` in
+    google-deepmind/formal-conjectures). Shows every triangle-free graph of
+    maximum degree 6 is 5-colorable, formalizing Gaël Meloux's elementary
+    odd-cycle-forest and degree-two independent transversal proof for finite
+    graphs together with a compactness reduction to arbitrary graphs.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Five-colouring triangle-free graphs of maximum degree six"
+    authors:
+      - "Gaël Meloux"
+    type: "article"
+    relationship: "formalizes"
+    note: "Elementary proof via maximal bipartite subgraphs, two forests of odd cycles, and a degree-two Haxell independent transversal lemma."
+  - title: "ω, Δ, and χ"
+    authors:
+      - "Bruce Reed"
+    contributors:
+      - name: "Bruce Reed"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0118(199804)27:4%3C177::AID-JGT1%3E3.0.CO;2-K"
+    relationship: "background"
+    note: "J. Graph Theory 27 (1998), 177-212; poses the general conjecture χ <= ceil((ω + Δ + 1)/2)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/ReedOmegaDeltaChi.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2 using
+    only standard Lean axioms (propext, Classical.choice, Quot.sound). The general
+    conjectures in FormalConjectures/Paper/ReedOmegaDeltaChi.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Decomposed into maximal bipartite subgraph optimality, two odd-cycle forests, contact bounds, degree-2 Haxell independent transversal, and compactness."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/Paper/ReedOmegaDeltaChi.lean
+    and verified with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "ReedOmegaDeltaChi"
+  statements:
+    - source: "Reed's conjecture for Δ = 6, ω = 2"
+      lean: "ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/Paper/ReedOmegaDeltaChi.lean using inlined SimpleGraph.edegree and SimpleGraph.emaxDegree."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

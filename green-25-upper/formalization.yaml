@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Green's Open Problem 25 (Upper Bound)"
+  description: >-
+    Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25
+    (`Green25.green_25.upper` in google-deepmind/formal-conjectures) with the
+    explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). Shows that for all
+    sufficiently large N, there exists a partition of {1, ..., N} into
+    ceil(N^(23/40)) parts whose union of restricted sumsets A_i +^ A_i has size
+    strictly less than N / 10, improving the Erdős-Sárközy-Sós N / log N upper
+    bound via linear F_2-colorings and an 8-bit carry-tree fractional-moment
+    certificate.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "11B30", "05D10"]
+
+sources:
+  - title: "Linear F_2-coloring and 8-bit carry-tree fractional-moment upper bound for Green's Open Problem 25"
+    type: "original-proof"
+    relationship: "other"
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25"
+    relationship: "background"
+    note: "Problem 25 asks for which k = k(N) every k-part partition of [N] has union of restricted sumsets of size at least N/10; green_25.upper conjectures that the N / log N upper bound can be lowered."
+  - title: "On a conjecture of Roth and some related problems I"
+    authors:
+      - "Pál Erdős"
+      - "András Sárközy"
+      - "Vera T. Sós"
+    type: "article"
+    location: "Irregularities of partitions, Springer Berlin Heidelberg (1989), 47-59"
+    relationship: "background"
+    note: "Establishes the previous best-known N / log N upper bound and log log N lower bound."
+  - title: "A problem on restricted sumsets"
+    authors:
+      - "Imre Z. Ruzsa"
+    type: "article"
+    location: "Contemporary Mathematics 342 (2004), 245-248"
+    relationship: "background"
+    note: "Related work on restricted sumsets in partitions of [N]."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/25.lean"
+    relationship: "builds-on"
+    note: "Proves Green25.green_25.upper from google-deepmind/formal-conjectures with concrete answer green_25.upper.answer N = ceil(N^(23/40))."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Green25.green_25.upper with concrete witness
+    green_25.upper.answer N = ceil(N^(23/40)) using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Other declarations in
+    FormalConjectures/GreensOpenProblems/25.lean (green_25, green_25.lower,
+    and variants.*) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Decomposed into carry-tree fractional moments, XOR-to-ternary digit multiplicity, linear F_2-coloring collision averaging, 8-bit certified histogram contraction, dyadic and arbitrary-N prefix restriction, and asymptotic o(N / log N) verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity and standard axioms only, and checked with
+    lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Green25"
+  statements:
+    - source: "Green, 100 open problems (2024), Problem 25 (upper bound)"
+      lean: "Green25.green_25.upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/GreensOpenProblems/25.lean with inlined Finset.restrictedSumset, Green25.Property25, Green25.bestUpper, and concrete Green25.green_25.upper.answer N = ceil(N^(23/40))."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

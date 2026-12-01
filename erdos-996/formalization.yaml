@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 996 (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 996 (`Erdos996.erdos_996` in
+    google-deepmind/formal-conjectures). Constructs an explicit L² function on
+    AddCircle 1 as a super-exponentially sparse series of dyadic spike blocks
+    and an explicit lacunary sequence `lacSeq` whose Fourier approximation tail
+    decays faster than 1 / (log log log k)^C for every C > 0, while the ergodic
+    averages along `lacSeq` diverge almost everywhere via Borel-Cantelli
+    independence across central binary digit windows.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CA", "math.PR"]
+  msc2020: ["42A20", "42A55", "60F15"]
+
+sources:
+  - title: "Dyadic spike-block counterexample disproving Erdős Problem 996"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 996"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/996"
+    relationship: "background"
+    note: "Asks whether L² Fourier tail decay O(1 / (log log log k)^C) suffices for the strong law of large numbers along all lacunary sequences."
+  - title: "On the strong law of large numbers"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Trans. Amer. Math. Soc. 67 (1949), no. 1, 51-56"
+    relationship: "background"
+    note: "Original paper initiating the study of L² Fourier approximation rates for the lacunary strong law of large numbers."
+  - title: "On the strong law of large numbers"
+    authors:
+      - "Noboru Matsuyama"
+    type: "article"
+    location: "Tohoku Math. J. (2) 18 (1966), no. 3, 259-269"
+    relationship: "background"
+    note: "Proves the positive result for O(1 / (log log k)^C) with C > 1/2."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/996.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos996.erdos_996 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos996.erdos_996 using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). The solved variant
+    erdos_996.variants.log2 (Matsuyama 1966) is out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Constructive counterexample via dyadic digit independence, Parseval tail bounds, super-exponential stage parameters, and Borel-Cantelli divergence."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/ErdosProblems/996.lean,
+    standard axioms only, and verified with lake comparator (Lean kernel, NanoDa,
+    and con-ron).
+
+alignment:
+  namespace: "Erdos996"
+  statements:
+    - source: "Erdős Problem 996 (negative answer)"
+      lean: "Erdos996.erdos_996"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the negated question statement Erdos996.erdos_996 using IsLacunary and fourierPartial."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

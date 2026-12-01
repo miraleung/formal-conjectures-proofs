@@ -1,0 +1,7 @@
+module
+
+public import OeisA190969Conjecture1.Defs
+public import OeisA190969Conjecture1.InertCase
+public import OeisA190969Conjecture1.SplitSetup
+public import OeisA190969Conjecture1.SplitEndo
+public import OeisA190969Conjecture1.SplitFinish

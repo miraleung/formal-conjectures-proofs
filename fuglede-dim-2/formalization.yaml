@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Fuglede's Conjecture in Dimension Two"
+  description: >-
+    Formal Lean 4 disproof of 2-dimensional Fuglede's conjecture
+    (`Fuglede.FugledeConjecture.variants.dim_2` in
+    google-deepmind/formal-conjectures). Constructs an explicit 60-point
+    spectral non-tiling subset A_plus of Z_60 x Z_12 with orthogonal spectrum
+    Lambda_plus (following Tao Zhang, arXiv:2607.15632), transfers it via
+    block lifting with k = 97 to a finite subset of Z^2 that is spectral in
+    R^2 (as a union of unit squares) yet fails to tile R^2 by translations.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CA", "math.CO", "math.FA"]
+  msc2020: ["42B99", "52C22", "46C05"]
+
+sources:
+  - title: "Both directions of Fuglede's conjecture fail in dimension two"
+    authors:
+      - "Tao Zhang"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.15632"
+    relationship: "primary"
+    note: "Constructs an explicit 60-point spectral non-tiling subset of Z_60 x Z_12 (Section 4) and proves a finite-to-infinite transference theorem (Proposition 2.1) yielding a bounded spectral non-tiling union of unit squares in R^2."
+  - title: "Commuting self-adjoint partial differential operators and a group theoretic problem"
+    authors:
+      - "Bent Fuglede"
+    contributors:
+      - name: "Bent Fuglede"
+        role: "problem-proposer"
+    type: "article"
+    location: "J. Funct. Anal. 16 (1974), 101-121"
+    relationship: "background"
+    note: "Proposes Fuglede's spectral set conjecture asserting that a bounded measurable set of positive measure in R^d is spectral iff it tiles R^d by translation."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Fuglede.lean"
+    relationship: "builds-on"
+    note: "Disproves Fuglede.FugledeConjecture.variants.dim_2 from google-deepmind/formal-conjectures using the inlined spectral set definitions from FormalConjecturesForMathlib/Analysis/Fourier/SpectralSets.lean."
+
+status:
+  scope: >-
+    Complete sorry-free proof of ¬ Fuglede.FugledeConjectureFor 2
+    (`Fuglede.FugledeConjecture.variants.dim_2`) using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). Other variants in
+    FormalConjectures/Wikipedia/Fuglede.lean (dim_1 and dim_3_or_higher)
+    are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Modular decomposition into the analytic square-union bridge in R^2, the explicit 60-point spectral non-tiling construction in Z_60 x Z_12, and the quantitative finite-to-infinite block-lift transference theorem."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/Wikipedia/Fuglede.lean
+    and FormalConjecturesForMathlib/Analysis/Fourier/SpectralSets.lean, standard
+    axioms only, and verified with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Fuglede"
+  statements:
+    - source: "Fuglede's conjecture in dimension two (disproved in Zhang, arXiv:2607.15632)"
+      lean: "Fuglede.FugledeConjecture.variants.dim_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves ¬ FugledeConjectureFor 2 matching FormalConjectures/Wikipedia/Fuglede.lean with SpectralSets definitions inlined verbatim."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 876, Part (i) (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 876, part (i)
+    (`Erdos876.erdos_876.parts.i` in google-deepmind/formal-conjectures). Proves
+    that no infinite subset-sum-free set A = {a_1 < a_2 < ...} of positive
+    integers can satisfy a_{n+1} - a_n < n for all sufficiently large n.
+    Combines modular subset-sum covers, finite divisibility reduction, dyadic
+    growth and irrational-angle L1 divergence, Rademacher binary-digit splits,
+    Eggleston countability, Burr-Erdős syndeticity, and a self-contained
+    Hartman/Griesmer thick-sumset Fourier contradiction.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75", "11K70"]
+
+sources:
+  - title: "Five-way partition and Griesmer thick-sumset disproof of Erdős Problem 876, part (i)"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 876"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/876"
+    relationship: "background"
+    note: "Part (i) asks whether an infinite subset-sum-free set A can satisfy a_{n+1} - a_n < n for all large n."
+  - title: "Some of my new and almost new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Number theory (Eger, 1996), de Gruyter (1998), 169-180"
+    relationship: "background"
+    note: "Poses the gap question a_{n+1} - a_n < n for sum-free sequences."
+  - title: "On a question about sum-free sequences"
+    authors:
+      - "Jean-Marc Deshouillers"
+      - "Paul Erdős"
+      - "Giuseppe Melfi"
+    type: "article"
+    location: "Discrete Math. 200 (1999), 49-54"
+    relationship: "background"
+    note: "Constructs sum-free sequences with a_{n+1}/a_n -> 1 and a_n << n^{3+δ}."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/876.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos876.erdos_876.parts.i from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos876.erdos_876.parts.i using only
+    standard Lean axioms (propext, Classical.choice, Quot.sound). Part (ii)
+    and variants in FormalConjectures/ErdosProblems/876.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Decomposed into five-way partition (modular cover, divisibility reduction, dyadic growth, Rademacher splits, Eggleston countability, Burr-Erdős syndeticity) and Hartman-measure / Griesmer thick-sumset contradiction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/ErdosProblems/876.lean,
+    standard axioms only, and verified with lake comparator (Lean kernel, NanoDa,
+    and con-ron).
+
+alignment:
+  namespace: "Erdos876"
+  statements:
+    - source: "Erdős Problem 876, part (i) (negative answer)"
+      lean: "Erdos876.erdos_876.parts.i"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the negated question statement Erdos876.erdos_876.parts.i using subsetSums, IsSubsetSumFree, and gap."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 332 (Sufficient Progression Conditions for Syndetic D(A))"
+  description: >-
+    Formal Lean 4 proof of Erdős Problem 332 (`Erdos332.erdos_332` in
+    google-deepmind/formal-conjectures). Instantiates `erdos_332.answer` concretely
+    via regular two-progression approximations (`sufficientCondition`) satisfying
+    either bounded-contact positive hull overlap or a finite circular-gap hull test,
+    and proves that every set A of natural numbers meeting this criterion has a
+    syndetic (bounded-gaps) set of infinitely recurring differences D(A).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B25", "11J71"]
+
+sources:
+  - title: "Two-progression hull-overlap and Bohr-syndeticity sufficient conditions for Erdős Problem 332"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 332"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/332"
+    relationship: "background"
+    note: "Asks for sufficient conditions on A subset N ensuring the recurring difference set D(A) has bounded gaps."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/332.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos332.erdos_332 from google-deepmind/formal-conjectures with concrete erdos_332.answer."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos332.erdos_332 with concrete definition of
+    erdos_332.answer (`sufficientCondition`) using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Combined finite circular-gap window transfer and compact circle Bohr-syndeticity argument for bounded-contact progression blocks."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity and standard axioms only, and checked with
+    lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos332"
+  statements:
+    - source: "Erdős, Erdős Problem 332"
+      lean: "Erdos332.erdos_332"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/332.lean with concrete erdos_332.answer."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

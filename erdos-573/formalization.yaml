@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 573 (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 573 (`Erdos573.erdos_573` in
+    google-deepmind/formal-conjectures), a problem of Erdős and Simonovits asking
+    whether ex(n; {C_3, C_4}) ~ (n/2)^(3/2). Constructs an infinite family of
+    {C_3, C_4}-free affine-equation graphs over GF(659^(h+1)) with a shared-root
+    reciprocal-label partition whose edge density strictly exceeds (n/2)^(3/2)
+    by a uniform factor > 25001/25000.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38"]
+
+sources:
+  - title: "A counterexample to the Erdős triangle–four-cycle asymptotic"
+    authors:
+      - "W. Howe"
+      - "G. Huffman"
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    type: "preprint"
+    location: "https://www.erdosproblems.com/573"
+    relationship: "formalizes"
+    note: "Disproves ex(n; {C_3, C_4}) ~ (n/2)^(3/2) via an explicit affine construction over GF(659^(h+1))."
+  - title: "Density of Balanced 3-Partite Graphs without 3-Cycles or 4-Cycles"
+    authors:
+      - "Z. Lv"
+      - "M. Lu"
+      - "C. Fang"
+    type: "article"
+    location: "Electronic Journal of Combinatorics 29(4) (2022), #P4.44"
+    relationship: "background"
+    note: "Provides the underlying affine-equation {C_3, C_4}-free graph framework."
+  - title: "Compactness results in extremal graph theory"
+    authors:
+      - "Paul Erdős"
+      - "Miklós Simonovits"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Miklós Simonovits"
+        role: "problem-proposer"
+    type: "article"
+    location: "Combinatorica (1982), 275-288"
+    relationship: "background"
+    note: "Background on extremal numbers for forbidden short cycles."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/573.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos573.erdos_573 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos573.erdos_573 using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). Other solved variants in
+    FormalConjectures/ErdosProblems/573.lean (c4_c5, kst) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Finite-field GF(659^(h+1)) affine-equation graph with 47-element multiplicative subgroup and 7-label reciprocal partition."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity and standard axioms only, and checked with
+    lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos573"
+  statements:
+    - source: "Erdős and Simonovits, Erdős Problem 573"
+      lean: "Erdos573.erdos_573"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact disproof matching FormalConjectures/ErdosProblems/573.lean using cycleExtremalNumber."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

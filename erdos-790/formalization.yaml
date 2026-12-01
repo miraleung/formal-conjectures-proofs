@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 790 (Near-Linear Distinct-Subset-Sum-Free Subsets)"
+  description: >-
+    Formal Lean 4 proof of Erdős Problem 790 part (iii) and near-linear variant
+    (`Erdos790.erdos_790.parts.iii` and `Erdos790.erdos_790.variants.near_linear`
+    in google-deepmind/formal-conjectures). Proves that every n-element set of
+    integers contains a distinct-subset-sum-free subset of size at least
+    Omega(n / (log n)^2) >= n^(1 - eps) for all eps > 0, thereby refuting the
+    existence of c > 0 with l(n) < n^(1 - c).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75", "05D10"]
+
+sources:
+  - title: "Dyadic cut-distance lower bound for distinct-subset-sum-free subsets"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 790"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/790"
+    relationship: "background"
+    note: "Asks for the asymptotic growth of l(n) and whether l(n) < n^(1-c) for some c > 0."
+  - title: "On sum-free subsequences"
+    authors:
+      - "S. L. G. Choi"
+      - "J. Komlós"
+      - "E. Szemerédi"
+    type: "article"
+    location: "Trans. Amer. Math. Soc. 212 (1975), 307-313"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/790.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos790.erdos_790.parts.iii and Erdos790.erdos_790.variants.near_linear."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos790.erdos_790.parts.iii and
+    Erdos790.erdos_790.variants.near_linear using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Other parts in
+    FormalConjectures/ErdosProblems/790.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Dyadic binning and cut-distance decomposition for distinct-subset-sum-free subsets."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/ErdosProblems/790.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos790"
+  statements:
+    - source: "Erdős Problem 790, part (iii)"
+      lean: "Erdos790.erdos_790.parts.iii"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutation matching FormalConjectures/ErdosProblems/790.lean."
+    - source: "Erdős Problem 790, Choi-Komlós-Szemerédi near-linear variant"
+      lean: "Erdos790.erdos_790.variants.near_linear"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/790.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

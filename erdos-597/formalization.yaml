@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 597 (Ordinal Graph Ramsey Relation)"
+  description: >-
+    Formal Lean 4 disproof in ZFC of Erdős Problem 597 (`Erdos597.erdos_597` in google-deepmind/formal-conjectures): shows that omega_1^2 -> (omega_1 * omega, G)^2 fails for a K_4-free, K_{aleph_0,aleph_0}-free graph G on aleph_1 vertices.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03E02", "05C55"]
+
+sources:
+  - title: "Some problems on finite and infinite graphs (Erdős Problem 597)"
+    authors: ["Paul Erdős"]
+    type: "article"
+    location: "https://www.erdosproblems.com/597"
+    relationship: "background"
+    note: "Asks whether omega_1^2 -> (omega_1 * omega, G)^2 holds for every graph G on <= aleph_1 vertices with no K_4 and no K_{aleph_0,aleph_0} (disproved in ZFC)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/597.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Erdos597.erdos_597 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos597.erdos_597 using only standard Lean axioms (propext, Classical.choice, Quot.sound). Other variants in FormalConjectures/ErdosProblems/597.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Iterative proof decomposition and Lean 4 / Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures, audited for statement fidelity
+    and standard axioms only, and checked with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos597"
+  statements:
+    - source: "erdosproblems.com/597 (negated conjecture)"
+      lean: "Erdos597.erdos_597"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the disproved statement Erdos597.erdos_597 using Erdos597.OrdinalGraphRamsey."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

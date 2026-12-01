@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balister–Győri–Schelp Conjecture"
+  description: >-
+    Formal Lean 4 proof of the Balister–Győri–Schelp conjecture
+    (`Arxiv.«2607.08630».balister_gyori_schelp_conjecture` in
+    google-deepmind/formal-conjectures). For every s >= 2, every zero-sum list
+    of 2^(s-1) nonzero vectors in F_2^s is the prescribed-difference profile of
+    a perfect matching of F_2^s. Proved via a squarefree-polynomial Pfaffian
+    certificate, signed translation matrices, an even-flag trace formula,
+    spanning-tree and forest expansions, and a 2-adic valuation parity argument.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05B30", "15A15"]
+
+sources:
+  - title: "Squarefree-polynomial Pfaffian and 2-adic valuation proof of the Balister–Győri–Schelp conjecture"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Coloring vertices and edges of a graph by nonempty subsets of a set"
+    authors:
+      - "Paul N. Balister"
+      - "Ervin Győri"
+      - "Richard H. Schelp"
+    contributors:
+      - name: "Paul N. Balister"
+        role: "problem-proposer"
+      - name: "Ervin Győri"
+        role: "problem-proposer"
+      - name: "Richard H. Schelp"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://doi.org/10.1016/j.ejc.2010.11.008"
+    relationship: "background"
+    note: "European Journal of Combinatorics 32(4), 533-537 (2011). Proposed the prescribed-difference matching conjecture in F_2^s."
+  - title: "Perfect Matchings with Prescribed Differences Beyond Hall: The Two-Hole Problem"
+    authors:
+      - "Aryeh Lev Zabokritskiy (Yohananov)"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.08630"
+    relationship: "background"
+    note: "Conjecture 1 states the Balister-Gyori-Schelp conjecture in F_2^s."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Arxiv.«2607.08630».balister_gyori_schelp_conjecture from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Arxiv.«2607.08630».balister_gyori_schelp_conjecture
+    using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Modular decomposition into squarefree polynomial Pfaffian identities (Part1), signed translation even-flag algebra (Part2), tree/forest expansions and 2-adic valuations (Part3), parity base counts (Part4), and final bridge assembly."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against google-deepmind/formal-conjectures
+    and standard axioms only, and verified with lake comparator (Lean kernel,
+    NanoDa, and con-ron).
+
+alignment:
+  namespace: "Arxiv.«2607.08630»"
+  statements:
+    - source: "Balister, Győri, and Schelp (2011) / Zabokritskiy (2026, arXiv:2607.08630 Conjecture 1)"
+      lean: "Arxiv.«2607.08630».balister_gyori_schelp_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean using inlined 𝔽 and 𝔽₂."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

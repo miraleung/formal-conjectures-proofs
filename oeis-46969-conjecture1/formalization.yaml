@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A046969 Conjecture I (Stirling Expansion Denominators)"
+  description: >-
+    Formal Lean 4 proof of OEIS A046969 Conjecture I (`OeisA46969.conjecture1` in google-deepmind/formal-conjectures): for every prime p > 3 such that 2p - 1 is also prime, a(p) / 12 is prime (specifically a(p) = 12 * (2p - 1)), where a(n) is the denominator of B_{2n} / (2n(2n - 1)).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B68", "11A41"]
+
+sources:
+  - title: "OEIS A046969: Denominators of coefficients in Stirling's expansion for log(Gamma(z))"
+    authors: ["Lorenzo Sauras Altuzarra"]
+    type: "article"
+    location: "https://oeis.org/A046969"
+    relationship: "background"
+    note: "Conjecture I states that if p > 3 and 2p - 1 are prime, then a(p) / 12 is prime."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/46969.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement OeisA46969.conjecture1 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of OeisA46969.conjecture1 using only standard Lean axioms (propext, Classical.choice, Quot.sound). Other declarations in FormalConjectures/OEIS/46969.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Iterative proof decomposition and Lean 4 / Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures, audited for statement fidelity
+    and standard axioms only, and checked with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "OeisA46969"
+  statements:
+    - source: "OEIS A046969, Conjecture I (Lorenzo Sauras Altuzarra, 2020)"
+      lean: "OeisA46969.conjecture1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/46969.lean using OeisA46969.a."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

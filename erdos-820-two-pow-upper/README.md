@@ -1,0 +1,47 @@
+# Erdős Problem 820 — Power-of-Two Upper Bound Variant
+
+Lean 4 formalization proving `Erdos820.erdos_820.variants.two_pow_upper` from
+[`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures)
+(`FormalConjectures/ErdosProblems/820.lean`).
+
+## Theorem
+
+Let $K(n)$ be the smallest integer $k \ge 2$ such that $\gcd(k^n - 1, 2^n - 1) = 1$. Then there
+exists $c > 0$ (specifically $c = \log 2$) such that for every $\varepsilon > 0$ and all
+sufficiently large $n$,
+
+$$K(n) < \exp\!\left(n^{(c + \varepsilon) / \log\log n}\right).$$
+
+## Proof Idea
+
+By analyzing prime divisors of $2^n - 1$ through multiplicative orders and applying a sieve /
+Chebyshev-style estimate, we show $K(n) \le \exp(50 \, \tau(n) (\log n)^2)$ for all $n \ge 16$,
+where $\tau(n)$ is the divisor function. Combining this with an explicit Wigert-type asymptotic
+bound $\tau(n) \le \exp((\log 2 + \delta) \log n / \log\log n)$ yields the claimed upper bound
+with $c = \log 2$.
+
+## Repository Layout
+
+- `Challenge.lean` — statement-only surface declaring `Erdos820.K` and
+  `Erdos820.erdos_820.variants.two_pow_upper`.
+- `Solution.lean` — connects `Erdos820.erdos_820.variants.two_pow_upper` to `Erdos820TwoPowUpper`.
+- `Erdos820TwoPowUpper/Defs.lean` — shared definitions matching `Challenge.lean`.
+- `Erdos820TwoPowUpper/Proof.lean` — sieve, divisor asymptotic, and final bound (`erdos_820_two_pow_upper_proof`).
+- `comparator.json` & `scripts/verify-comparator.sh` — Palomar Comparator configuration and verification script.
+- `formalization.yaml` — Palomar v0.4 metadata record.
+
+## Verification
+
+```bash
+python3 scripts/check-lean-sources.py
+ruby scripts/validate-formalization.rb formalization.yaml
+lake build
+./scripts/verify-comparator.sh
+```
+
+To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
+https://submit.palomar-registry.org/.
+
+## License
+
+Licensed under the [Apache License 2.0](../LICENSE).

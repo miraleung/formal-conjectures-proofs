@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 917 (Disproof of the 3 | k Critical Graph Edge Density Asymptotic)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 917 (`Erdos917.erdos_917.variants.three_dvd`
+    in google-deepmind/formal-conjectures). Constructs arbitrarily large 12-critical
+    graphs with edge density at least (376/1000) * n^2 > (3/8) * n^2 via a
+    Kneser-graph blowup construction, refuting f_k(n) ~ (1/2)(1 - 1/(k/3)) n^2
+    for k = 12 (divisible by 3).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15"]
+
+sources:
+  - title: "Dense 12-critical graph construction refuting Erdős's 3 | k asymptotic"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 917"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/917"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/917.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos917.erdos_917.variants.three_dvd."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos917.erdos_917.variants.three_dvd using
+    only standard Lean axioms (propext, Classical.choice, Quot.sound). Other
+    statements in FormalConjectures/ErdosProblems/917.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "12-critical Kneser-product construction with vertex/edge criticality verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/ErdosProblems/917.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos917"
+  statements:
+    - source: "Erdős Problem 917, 3 | k variant"
+      lean: "Erdos917.erdos_917.variants.three_dvd"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutation matching FormalConjectures/ErdosProblems/917.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

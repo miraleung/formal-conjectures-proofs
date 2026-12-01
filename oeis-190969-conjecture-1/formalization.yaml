@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A190969 — Zhi-Wei Sun's Supercongruence Conjecture 1"
+  description: >-
+    Formal Lean 4 proof of Zhi-Wei Sun's supercongruence conjecture
+    (`OeisA190969.conjecture_1` in google-deepmind/formal-conjectures). For the
+    linear recurrence a(0) = 0, a(1) = 1, a(n+2) = 5*a(n+1) - 8*a(n), proves
+    that S(p) = sum_{k=0}^{p-1} a(4k) * choose(2k, k)^3 / (-4096)^k == 0 (mod p^2)
+    for every odd prime p, via Clausen's hypergeometric identity, Landen-type
+    differential operators for inert primes in Q(sqrt(-7)), and explicit CM
+    endomorphisms of the Legendre family with Hensel lifting for split primes.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B37", "11G15", "33C20"]
+
+sources:
+  - title: "Clausen-identity and CM-endomorphism proof of Zhi-Wei Sun's OEIS A190969 mod p^2 supercongruence"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Conjectures involving primes and quadratic forms"
+    authors:
+      - "Zhi-Wei Sun"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1211.1588"
+    relationship: "background"
+    note: "Source of the supercongruence conjecture S(p) == 0 (mod p^2) for OEIS A190969."
+  - title: "OEIS Sequence A190969"
+    type: "website"
+    location: "https://oeis.org/A190969"
+    relationship: "background"
+    note: "Defines the linear recurrence a(n) = 5*a(n-1) - 8*a(n-2) with a(0)=0, a(1)=1 and records Sun's Mar 13, 2013 conjecture."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/190969.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement OeisA190969.conjecture_1 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of OeisA190969.conjecture_1 for all odd primes p
+    using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+    The mod p^3 strengthening (conjecture_2) is out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Decomposed into small primes (p = 3, 5, 7), quadratic extension Q(sqrt(-7)), Clausen polynomial identity, inert-prime Landen operator proof, Euclidean ring Z[(1+sqrt(-7))/2], explicit CM endomorphisms, palindromic duality, and Hensel-lifted split-prime congruence."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for exact statement fidelity against FormalConjectures/OEIS/190969.lean,
+    standard axioms only, and checked with lake comparator (Lean kernel, NanoDa,
+    and con-ron).
+
+alignment:
+  namespace: "OeisA190969"
+  statements:
+    - source: "Zhi-Wei Sun (2013), OEIS A190969 Conjecture 1"
+      lean: "OeisA190969.conjecture_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/190969.lean using a and sMod."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

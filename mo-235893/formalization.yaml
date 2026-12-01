@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Mathoverflow 235893 (Connectedness-Preserving Bijections of ℝ^n)"
+  description: >-
+    Formal Lean 4 disproof of Mathoverflow 235893
+    (`Mathoverflow235893.mathoverflow_235893` in google-deepmind/formal-conjectures).
+    Constructs a connectedness-preserving bijection f : ℝ^2 -> ℝ^2 using a
+    recurrent tube and Cantor-set embedding whose inverse f.symm maps a
+    connected segment to a disconnected Cantor set.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.GN", "math.GT"]
+  msc2020: ["54C05", "54D05"]
+
+sources:
+  - title: "Recurrent tubes and connectedness-preserving bijections of Euclidean spaces"
+    authors:
+      - "Peter L."
+    type: "original-proof"
+    relationship: "other"
+  - title: "Mathoverflow Question 235893"
+    authors:
+      - "Willie Wong"
+    contributors:
+      - name: "Willie Wong"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://mathoverflow.net/questions/235893"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Mathoverflow/235893.lean"
+    relationship: "builds-on"
+    note: "Disproves Mathoverflow235893.mathoverflow_235893."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Mathoverflow235893.mathoverflow_235893 using only
+    standard Lean axioms (propext, Classical.choice, Quot.sound). Other statements
+    in FormalConjectures/Mathoverflow/235893.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Recurrent tube construction in ℝ^2 with gate neighborhoods and Cantor set pullback."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/Mathoverflow/235893.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Mathoverflow235893"
+  statements:
+    - source: "Mathoverflow 235893"
+      lean: "Mathoverflow235893.mathoverflow_235893"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutation matching FormalConjectures/Mathoverflow/235893.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

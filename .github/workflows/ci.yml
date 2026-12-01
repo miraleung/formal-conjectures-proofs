@@ -25,10 +25,22 @@ jobs:
         with:
           ruby-version: "3.3.12"
           bundler-cache: true
-      - name: Test the metadata validator
-        run: ruby green-84-ultraflat-mod/test/validate_formalization_test.rb
-      - name: Reject retained template values
-        run: ruby green-84-ultraflat-mod/scripts/validate-formalization.rb green-84-ultraflat-mod/formalization.yaml
+      - name: Reject inner LICENSE files
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          inner = [p for p in pathlib.Path(".").glob("*/LICENSE")]
+          if inner:
+              raise SystemExit(f"Unexpected subdirectory LICENSE files: {inner}")
+          PY
+      - name: Test the metadata validator and reject retained template values
+        run: |
+          for yaml in */formalization.yaml; do
+            dir="$(dirname "$yaml")"
+            echo "=== Validating $dir ==="
+            ruby "$dir/test/validate_formalization_test.rb"
+            ruby "$dir/scripts/validate-formalization.rb" "$yaml"
+          done
       - name: Detect the repository licence
         run: |
           bundle exec licensee detect LICENSE --json --no-packages --no-readme > "$RUNNER_TEMP/license.json"
@@ -54,9 +66,11 @@ jobs:
           form = "https://submit.palomar-registry.org/"
           retired = re.compile(r"PalomarSubmission/issues/new")
           failed = False
-          if form not in pathlib.Path("green-84-ultraflat-mod/README.md").read_text():
-              print(f"green-84-ultraflat-mod/README.md: does not send a submitter to {form}")
-              failed = True
+          for yaml in sorted(pathlib.Path(".").glob("*/formalization.yaml")):
+              readme = yaml.parent / "README.md"
+              if not readme.exists() or form not in readme.read_text():
+                  print(f"{readme}: does not send a submitter to {form}")
+                  failed = True
           for document in sorted(pathlib.Path(".").rglob("*.md")):
               if ".lake" in document.parts:
                   continue
@@ -67,33 +81,105 @@ jobs:
           raise SystemExit(failed)
           PY
 
-  build-green-84-ultraflat-mod:
-    name: Build green-84-ultraflat-mod
+  build:
+    name: Build (${{ matrix.project }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - green-84-ultraflat-mod
+          - erdos-1066-higher-dim
+          - erdos-643-parts-i
+          - oeis-179524-conjecture3
+          - constant1a-mem-ico-c1a
+          - fuglede-dim-2
+          - oeis-190969-conjecture-1
+          - erdos-996
+          - erdos-569
+          - erdos-820-two-pow-upper
+          - erdos-872-parts-i
+          - erdos-876-parts-i
+          - balister-gyori-schelp
+          - erdos-1145
+          - green-25-upper
+          - erdos-573
+          - erdos-566
+          - erdos-1075
+          - erdos-332
+          - green-88
+          - oeis-46969-conjecture1
+          - erdos-1068
+          - erdos-597
+          - erdos-252
+          - erdos-790
+          - mo-235893
+          - erdos-917-three-dvd
+          - erdos-174
+          - erdos-676
+          - reed-omega-delta-chi-6-2
+          - arxiv-1701-08900-second-moment
+          - green-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Check Lean source requirements before builds
-        run: python3 green-84-ultraflat-mod/scripts/check-lean-sources.py
+        run: python3 "${{ matrix.project }}/scripts/check-lean-sources.py"
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          working-directory: green-84-ultraflat-mod
+          lake-package-directory: ${{ matrix.project }}
           build: true
 
-  comparator-green-84-ultraflat-mod:
-    name: Check green-84-ultraflat-mod with Comparator
+  comparator:
+    name: Comparator (${{ matrix.project }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - green-84-ultraflat-mod
+          - erdos-1066-higher-dim
+          - erdos-643-parts-i
+          - oeis-179524-conjecture3
+          - constant1a-mem-ico-c1a
+          - fuglede-dim-2
+          - oeis-190969-conjecture-1
+          - erdos-996
+          - erdos-569
+          - erdos-820-two-pow-upper
+          - erdos-872-parts-i
+          - erdos-876-parts-i
+          - balister-gyori-schelp
+          - erdos-1145
+          - green-25-upper
+          - erdos-573
+          - erdos-566
+          - erdos-1075
+          - erdos-332
+          - green-88
+          - oeis-46969-conjecture1
+          - erdos-1068
+          - erdos-597
+          - erdos-252
+          - erdos-790
+          - mo-235893
+          - erdos-917-three-dvd
+          - erdos-174
+          - erdos-676
+          - reed-omega-delta-chi-6-2
+          - arxiv-1701-08900-second-moment
+          - green-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          working-directory: green-84-ultraflat-mod
+          lake-package-directory: ${{ matrix.project }}
           build: false
       - name: Run Comparator
-        working-directory: green-84-ultraflat-mod
+        working-directory: ${{ matrix.project }}
         run: ./scripts/verify-comparator.sh

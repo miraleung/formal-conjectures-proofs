@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1145 (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 1145 (`Erdos1145.erdos_1145` in
+    google-deepmind/formal-conjectures), a conjecture of Erdős and Sárközy.
+    Constructs infinite sets A, B of natural numbers with a_n / b_n -> 1 such that
+    A + B contains all integers >= 16384 while the sum representation function
+    (1_A * 1_B)(n) is uniformly bounded above by 47005.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B34", "05A17"]
+
+sources:
+  - title: "Balanced additive complements with bounded representation functions"
+    authors:
+      - "W. Howe"
+      - "G. Huffman"
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    type: "preprint"
+    location: "https://www.erdosproblems.com/1145"
+    relationship: "formalizes"
+    note: "Disproves the Erdős-Sárközy balanced additive complement conjecture."
+  - title: "Erdős Problem 1145"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "András Sárközy"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/1145"
+    relationship: "background"
+    note: "Problem statement asking whether a_n / b_n -> 1 and cofinite A + B force limsup (1_A * 1_B)(n) = infinity."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1145.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos1145.erdos_1145 from google-deepmind/formal-conjectures (omitting test_implies_erdos_28)."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos1145.erdos_1145 using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). Auxiliary test_implies_erdos_28
+    is omitted to keep the standalone package independent of Erdős Problem 28.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Dyadic-block residue-capped construction with bijection pairing proving |a_i - b_i|^2 <= 25 * b_i and (1_A * 1_B)(n) <= 47005."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity and standard axioms only, and checked with
+    lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos1145"
+  statements:
+    - source: "Erdős and Sárközy, Erdős Problem 1145"
+      lean: "Erdos1145.erdos_1145"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact disproof matching FormalConjectures/ErdosProblems/1145.lean using Erdos1145Prop."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tao's Optimization Constant 1a (Sidon Autoconvolution Upper Bound)"
+  description: >-
+    Formal Lean 4 proof of `Constant1a.mem_Ico_c1a` from
+    google-deepmind/formal-conjectures (`FormalConjectures/OptimizationConstants/1a.lean`),
+    instantiating `Constant1a.mem_Ico_c1a.answer := 1.5028628` and proving
+    `1.5028628 ∈ Set.Ico C1a 1.5028628587` (improving the 1.5028628587 upper bound
+    of Together AI's EinsteinArena-new-SOTA). Uses a 30,000-bin nonnegative step
+    function supported on [-1/4, 1/4], a piecewise-linear tent-kernel bridge to the
+    continuous autoconvolution integral, and a block-packed Kronecker polynomial
+    multiplication certificate verified directly in the Lean kernel.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CA", "math.CO", "math.NT"]
+  msc2020: ["11B13", "42A85", "26D15"]
+
+sources:
+  - title: "30,000-bin step-function witness and block-packed Kronecker certificate for C_{1a} <= 1.5028628"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Tao's optimization constant 1a"
+    authors:
+      - "Terence Tao"
+    contributors:
+      - name: "Terence Tao"
+        role: "problem-proposer"
+    type: "webpage"
+    location: "https://teorth.github.io/optimizationproblems/constants/1a.html"
+    relationship: "background"
+    note: "Defines the Sidon autoconvolution constant C_{1a} and tracks upper and lower bounds."
+  - title: "Improved bounds on the supremum of autoconvolutions"
+    authors:
+      - "Máté Matolcsi"
+      - "Carlos Vinuesa"
+    type: "article"
+    location: "J. Math. Anal. Appl. 372 (2010), no. 2, 439-447; arXiv:0907.1379"
+    relationship: "background"
+    note: "Establishes the L^2 formulation of C_{1a} and early upper/lower bounds."
+  - title: "EinsteinArena-new-SOTA: State-of-the-art results on open math problems"
+    authors:
+      - "Together AI"
+    type: "code"
+    location: "https://github.com/togethercomputer/EinsteinArena-new-SOTA"
+    relationship: "background"
+    note: "Provides the previous benchmark upper bound 1.5028628587... improved by this formalization."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OptimizationConstants/1a.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Constant1a.mem_Ico_c1a from google-deepmind/formal-conjectures with concrete answer 1.5028628."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Constant1a.mem_Ico_c1a with concrete witness
+    Constant1a.mem_Ico_c1a.answer := 1.5028628 using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Other declarations in
+    FormalConjectures/OptimizationConstants/1a.lean (c1a_lower_bound,
+    c1a_upper_bound, mem_Ioc_c1a, c1a_eq) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted step-function optimization, Kronecker packing, and Lean 4 formalization with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Combined discrete step-function optimization (30,000 bins) with block-packed base-2^76 Kronecker polynomial verification and a measure-theoretic tent-kernel reduction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, certificate design, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for exact statement fidelity against FormalConjectures/OptimizationConstants/1a.lean,
+    standard axioms only, and checked with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Constant1a"
+  statements:
+    - source: "Tao's Optimization Problems, Constant 1a (upper bound improvement on C_{1a})"
+      lean: "Constant1a.mem_Ico_c1a"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OptimizationConstants/1a.lean with concrete witness Constant1a.mem_Ico_c1a.answer := 1.5028628."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

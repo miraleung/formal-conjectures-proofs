@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 643 (Part i) — Distinct Unions of Disjoint Edges"
+  description: >-
+    Formal Lean 4 proof of Erdős Problem 643 Part i (`Erdos643.erdos_643.parts.i`
+    in google-deepmind/formal-conjectures). Determines the exact asymptotic forcing
+    threshold f(n; t) for t-uniform hypergraphs on n vertices forcing two distinct
+    disjoint pairs of edges with the same union (A ∪ B = C ∪ D, A ∩ B = C ∩ D = ∅):
+    f(n; 1) ~ n, f(n; 2) ~ (1/2) n^(3/2) via projective-plane polarity graphs and
+    short-interval prime gaps (Newman's Tauberian theorem), f(n; 3) ~ choose(n, 2)
+    via a TriGraph discharging argument, and f(n; t) ~ choose(n, t-1) for all t >= 4
+    via local star potentials, Baranyai partitioning, and a bipartite deletion lemma.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D05", "05C65", "05C35", "11N05"]
+
+sources:
+  - title: "Unified asymptotic proof of Erdős Problem 643 across all uniformities t >= 1"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 643"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/643"
+    relationship: "background"
+    note: "Asks for the asymptotic behavior of the forcing threshold f(n; t) for two distinct disjoint edge pairs with the same union."
+  - title: "Hypergraphs in which all disjoint pairs have distinct unions"
+    authors:
+      - "Zoltán Füredi"
+    type: "article"
+    location: "Combinatorica 4 (1984), 161-168"
+    relationship: "background"
+    note: "Foundational bounds for hypergraphs avoiding repeated disjoint unions."
+  - title: "The maximum size of hypergraphs without generalized 4-cycles"
+    authors:
+      - "Oleg Pikhurko"
+      - "Jacques Verstraëte"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 116 (2009), 637-649"
+    relationship: "background"
+    note: "Extremal bounds on uniform hypergraphs avoiding generalized 4-cycles."
+  - title: "Extremal hypergraphs without generalized 4-cycles"
+    authors:
+      - "Hao Huang"
+      - "Jie Ma"
+      - "Tianchi Yang"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2609.37744"
+    relationship: "background"
+    note: "Determines the exact extremal number for t >= 4."
+  - title: "Extremal 3-uniform hypergraphs without generalized 4-cycles"
+    authors:
+      - "Leilei Zhang"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2610.34038"
+    relationship: "background"
+    note: "Proves the asymptotic upper bound choose(n, 2) for rank t = 3."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/643.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Erdos643.erdos_643.parts.i from google-deepmind/formal-conjectures with concrete answer function."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos643.erdos_643.parts.i for every uniformity
+    t >= 1 using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Modular decomposition into Newman prime-gap PNT, projective plane polarity graph for t = 2, local star potentials, Baranyai matrix rounding, bipartite deletion lemma for t >= 4, and TriGraph discharging for t = 3."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for exact statement fidelity against FormalConjectures/ErdosProblems/643.lean,
+    standard axioms only, and checked with lake comparator (Lean kernel, NanoDa,
+    and con-ron).
+
+alignment:
+  namespace: "Erdos643"
+  statements:
+    - source: "Erdős Problem 643 (Part i)"
+      lean: "Erdos643.erdos_643.parts.i"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/643.lean with concrete erdos_643.parts.i.answer."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

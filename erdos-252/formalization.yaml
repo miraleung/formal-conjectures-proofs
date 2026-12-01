@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 252 (Irrationality of ∑ σ_k(n) / n!)"
+  description: >-
+    Formal Lean 4 proof of Erdős Problem 252 (`Erdos252.erdos_252` and
+    `Erdos252.erdos_252.variants.k_ge_five` in google-deepmind/formal-conjectures).
+    Proves that ∑_{n≥0} σ_k(n)/n! is irrational for every k ≥ 1 (and in
+    particular for k ≥ 5), unconditionally without Schinzel's Hypothesis H or
+    the prime k-tuples conjecture, by combining a factorial-tail expansion,
+    Chinese Remainder Theorem prime-power grid congruences, and a progression
+    mean-value contradiction.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72", "11A25"]
+
+sources:
+  - title: "Unconditional proof of the irrationality of ∑ σ_k(n)/n! for all k ≥ 1"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 252"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/252"
+    relationship: "background"
+    note: "Asks whether ∑ σ_k(n)/n! is irrational for k ≥ 1 (and specifically k ≥ 5)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/252.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos252.erdos_252 and Erdos252.erdos_252.variants.k_ge_five from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos252.erdos_252 and
+    Erdos252.erdos_252.variants.k_ge_five using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Other variants in
+    FormalConjectures/ErdosProblems/252.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Iterative decomposition of the factorial tail expansion, CRT prime-power progression, and mean-value contradiction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/ErdosProblems/252.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos252"
+  statements:
+    - source: "Erdős Problem 252 (erdosproblems.com/252)"
+      lean: "Erdos252.erdos_252"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/252.lean."
+    - source: "Erdős Problem 252 (k ≥ 5 variant)"
+      lean: "Erdos252.erdos_252.variants.k_ge_five"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/252.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

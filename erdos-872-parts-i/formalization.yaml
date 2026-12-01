@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 872, Part (i) (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 872, part (i)
+    (`Erdos872.erdos_872.parts.i` in google-deepmind/formal-conjectures). Proves
+    that the Prolonger-first minimax game length L(n) of the primitive-set
+    saturation game on {2, ..., n} satisfies L(n) = o(n), refuting the existence
+    of any ε > 0 with L(n) >= ε * n for sufficiently large n. Uses an elementary
+    self-rough divisor covering theorem (via primorial periodicity, finite Euler
+    products, Mertens' upper bound, and Turán's second moment on ω(x)) paired
+    with a potential-function greedy root-cone sweep showing the asymptotic
+    game density halves at every step (c(b) <= c(b+1)/2).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D99", "11B83", "91A46"]
+
+sources:
+  - title: "Elementary self-rough cover and density-halving strategy proving L(n) = o(n) for Erdős Problem 872, part (i)"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Erdős Problem 872"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/872"
+    relationship: "background"
+    note: "Primitive-set saturation game on {2, ..., n}; part (i) asks whether L(n) >= ε n for some ε > 0."
+  - title: "Erdős Problem 872 Forum Discussion"
+    type: "website"
+    location: "https://www.erdosproblems.com/forum/thread/872"
+    relationship: "background"
+    note: "Fixes the Prolonger-first turn order and discusses L(n) = o(n) (Om Buddhdev, 2026)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/872.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos872.erdos_872.parts.i from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos872.erdos_872.parts.i using only
+    standard Lean axioms (propext, Classical.choice, Quot.sound). Other
+    theorems in FormalConjectures/ErdosProblems/872.lean (parts.ii,
+    variants.prime_question) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Decomposed into an elementary self-rough cover theorem (PartsIArith) and a robust game-envelope potential induction establishing c(b) <= c(b+1)/2 (PartsIDisproof)."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/ErdosProblems/872.lean,
+    standard axioms only, and verified with lake comparator (Lean kernel, NanoDa,
+    and con-ron).
+
+alignment:
+  namespace: "Erdos872"
+  statements:
+    - source: "Erdős Problem 872, part (i) (negative answer: L(n) = o(n))"
+      lean: "Erdos872.erdos_872.parts.i"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the negated question statement Erdos872.erdos_872.parts.i."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

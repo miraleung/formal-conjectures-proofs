@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 174 (Graham's Cospherical Conjecture)"
+  description: >-
+    Formal Lean 4 disproof of Graham's cospherical conjecture (`Erdos174.erdos_174.variants.graham` in google-deepmind/formal-conjectures): constructs a 7-point cospherical set in R^2 parametrized by a transcendental real r > 2 that is not Ramsey, following Pálvölgyi (arXiv:2609.23327).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05D10", "52C10"]
+
+sources:
+  - title: "Erdős Problem 174 (Graham's Cospherical Conjecture)"
+    authors: ["Ronald L. Graham", "Dömötör Pálvölgyi"]
+    type: "article"
+    location: "https://www.erdosproblems.com/174"
+    relationship: "background"
+    note: "Graham conjectured that every finite cospherical set in R^n is Ramsey; Pálvölgyi (arXiv:2609.23327) gave a 7-point cospherical counterexample."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/174.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Erdos174.erdos_174.variants.graham from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos174.erdos_174.variants.graham using only standard Lean axioms (propext, Classical.choice, Quot.sound). Other variants in FormalConjectures/ErdosProblems/174.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Iterative proof decomposition and Lean 4 / Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures, audited for statement fidelity
+    and standard axioms only, and checked with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos174"
+  statements:
+    - source: "erdosproblems.com/174 (Graham's conjecture, negated)"
+      lean: "Erdos174.erdos_174.variants.graham"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the disproved statement Erdos174.erdos_174.variants.graham using Erdos174.IsRamsey."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -5,11 +5,42 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems
+## Theorems (32 Palomar-Ready Projects)
 
-| Subdirectory | Theorem | Status | Formal Conjectures PR |
-| --- | --- | --- | --- |
-| [`green-84-ultraflat-mod/`](green-84-ultraflat-mod/README.md) | `Green84.green_84.variants.ultraflat_mod` | Proved | [#8717](https://github.com/google-deepmind/formal-conjectures/pull/8717) |
+| # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
+| ---: | --- | --- | --- | --- |
+| 1 | [`green-84-ultraflat-mod/`](green-84-ultraflat-mod/README.md) | `Green84.green_84.variants.ultraflat_mod` | Proved | [#8717](https://github.com/google-deepmind/formal-conjectures/pull/8717) |
+| 2 | [`erdos-1066-higher-dim/`](erdos-1066-higher-dim/README.md) | `Erdos1066.erdos_1066.variants.higher_dim` | Disproved | [#8862](https://github.com/google-deepmind/formal-conjectures/pull/8862) |
+| 3 | [`erdos-643-parts-i/`](erdos-643-parts-i/README.md) | `Erdos643.erdos_643.parts.i` | Proved | [#8864](https://github.com/google-deepmind/formal-conjectures/pull/8864) |
+| 4 | [`oeis-179524-conjecture3/`](oeis-179524-conjecture3/README.md) | `OeisA179524.conjecture3` | Proved | [#8865](https://github.com/google-deepmind/formal-conjectures/pull/8865) |
+| 5 | [`constant1a-mem-ico-c1a/`](constant1a-mem-ico-c1a/README.md) | `Constant1a.mem_Ico_c1a` | Proved | [#8866](https://github.com/google-deepmind/formal-conjectures/pull/8866) |
+| 6 | [`fuglede-dim-2/`](fuglede-dim-2/README.md) | `Fuglede.FugledeConjecture.variants.dim_2` | Disproved | [#8867](https://github.com/google-deepmind/formal-conjectures/pull/8867) |
+| 7 | [`oeis-190969-conjecture-1/`](oeis-190969-conjecture-1/README.md) | `OeisA190969.conjecture_1` | Proved | [#8868](https://github.com/google-deepmind/formal-conjectures/pull/8868) |
+| 8 | [`erdos-996/`](erdos-996/README.md) | `Erdos996.erdos_996` | Disproved | [#8869](https://github.com/google-deepmind/formal-conjectures/pull/8869) |
+| 9 | [`erdos-569/`](erdos-569/README.md) | `Erdos569.erdos_569` | Proved | [#8870](https://github.com/google-deepmind/formal-conjectures/pull/8870) |
+| 10 | [`erdos-820-two-pow-upper/`](erdos-820-two-pow-upper/README.md) | `Erdos820.erdos_820.variants.two_pow_upper` | Proved | [#8871](https://github.com/google-deepmind/formal-conjectures/pull/8871) |
+| 11 | [`erdos-872-parts-i/`](erdos-872-parts-i/README.md) | `Erdos872.erdos_872.parts.i` | Disproved | [#8872](https://github.com/google-deepmind/formal-conjectures/pull/8872) |
+| 12 | [`erdos-876-parts-i/`](erdos-876-parts-i/README.md) | `Erdos876.erdos_876.parts.i` | Disproved | [#8873](https://github.com/google-deepmind/formal-conjectures/pull/8873) |
+| 13 | [`balister-gyori-schelp/`](balister-gyori-schelp/README.md) | `Arxiv.«2607.08630».balister_gyori_schelp_conjecture` | Proved | [#8874](https://github.com/google-deepmind/formal-conjectures/pull/8874) |
+| 14 | [`erdos-1145/`](erdos-1145/README.md) | `Erdos1145.erdos_1145` | Disproved | [#8875](https://github.com/google-deepmind/formal-conjectures/pull/8875) |
+| 15 | [`green-25-upper/`](green-25-upper/README.md) | `Green25.green_25.upper` | Proved | [#8876](https://github.com/google-deepmind/formal-conjectures/pull/8876) |
+| 16 | [`erdos-573/`](erdos-573/README.md) | `Erdos573.erdos_573` | Disproved | [#8877](https://github.com/google-deepmind/formal-conjectures/pull/8877) |
+| 17 | [`erdos-566/`](erdos-566/README.md) | `Erdos566.erdos_566` | Disproved | [#8878](https://github.com/google-deepmind/formal-conjectures/pull/8878) |
+| 18 | [`erdos-1075/`](erdos-1075/README.md) | `Erdos1075.erdos_1075` | Disproved | [#8879](https://github.com/google-deepmind/formal-conjectures/pull/8879) |
+| 19 | [`erdos-332/`](erdos-332/README.md) | `Erdos332.erdos_332` | Proved | [#8880](https://github.com/google-deepmind/formal-conjectures/pull/8880) |
+| 20 | [`green-88/`](green-88/README.md) | `Green88.green_88` | Proved | `ws16/green-88` |
+| 21 | [`oeis-46969-conjecture1/`](oeis-46969-conjecture1/README.md) | `OeisA46969.conjecture1` | Proved | `ws17/oeis-46969` |
+| 22 | [`erdos-1068/`](erdos-1068/README.md) | `Erdos1068.erdos_1068` | Disproved | `ws18/erdos-1068` |
+| 23 | [`erdos-597/`](erdos-597/README.md) | `Erdos597.erdos_597` | Disproved | `ws19/erdos-597` |
+| 24 | [`erdos-252/`](erdos-252/README.md) | `Erdos252.erdos_252`, `Erdos252.erdos_252.variants.k_ge_five` | Disproved | `ws20/erdos-252` |
+| 25 | [`erdos-790/`](erdos-790/README.md) | `Erdos790.erdos_790.parts.iii`, `Erdos790.erdos_790.variants.near_linear` | Solved (2) | `ws21/erdos-790` |
+| 26 | [`mo-235893/`](mo-235893/README.md) | `Mathoverflow235893.mathoverflow_235893` | Disproved | `ws22/mo-235893` |
+| 27 | [`erdos-917-three-dvd/`](erdos-917-three-dvd/README.md) | `Erdos917.erdos_917.variants.three_dvd` | Disproved | `ws23/erdos-917` |
+| 28 | [`erdos-174/`](erdos-174/README.md) | `Erdos174.erdos_174.variants.graham` | Disproved | `ws24/erdos-174` |
+| 29 | [`erdos-676/`](erdos-676/README.md) | `Erdos676.erdos_676` | Disproved | `ws25/erdos-676` |
+| 30 | [`reed-omega-delta-chi-6-2/`](reed-omega-delta-chi-6-2/README.md) | `ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2` | Proved | `ws26/reed-6-2` |
+| 31 | [`arxiv-1701-08900-second-moment/`](arxiv-1701-08900-second-moment/README.md) | `Arxiv.«1701.08900».second_moment`, `Arxiv.«1701.08900».second_moment_one_extra_worker` | Disproved (2) | `ws27/second-moment` |
+| 32 | [`green-15/`](green-15/README.md) | `Green15.green_15` | Proved | `ws30/green-15` |
 
 ## Local Verification
 

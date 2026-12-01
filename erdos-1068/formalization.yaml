@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1068 (Countable Infinitely Connected Subgraphs)"
+  description: >-
+    Formal Lean 4 disproof in ZFC of Erdős Problem 1068 (`Erdos1068.erdos_1068` in google-deepmind/formal-conjectures): constructs a graph of chromatic cardinal aleph_1 having no countable (or arbitrary) infinitely connected induced subgraph.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C63", "05C40", "03E05"]
+
+sources:
+  - title: "Erdős Problem 1068"
+    authors: ["Paul Erdős"]
+    type: "article"
+    location: "https://www.erdosproblems.com/1068"
+    relationship: "background"
+    note: "Asks whether every graph with chromatic number aleph_1 contains a countable infinitely connected subgraph (disproved in ZFC)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1068.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Erdos1068.erdos_1068 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos1068.erdos_1068 using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Iterative proof decomposition and Lean 4 / Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures, audited for statement fidelity
+    and standard axioms only, and checked with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos1068"
+  statements:
+    - source: "erdosproblems.com/1068 (negated conjecture)"
+      lean: "Erdos1068.erdos_1068"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the disproved statement Erdos1068.erdos_1068 using SimpleGraph.chromaticCardinal and SimpleGraph.InfinitelyConnected."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

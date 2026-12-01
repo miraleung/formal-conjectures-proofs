@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Pittel's Second-Moment Conjecture for Nearly Balanced Markets"
+  description: >-
+    Formal Lean 4 disproof of Pittel's second-moment conjecture for stable
+    matchings in nearly balanced markets (`Arxiv.«1701.08900».second_moment` and
+    `Arxiv.«1701.08900».second_moment_one_extra_worker` in
+    google-deepmind/formal-conjectures). Shows that for n firms and n + 1 workers
+    with independent uniform strict preferences, E[S_n] = O(n / log n) while
+    E[S_n^2] = Omega(n^2 / log n), disproving E[S_n^2] = O((E[S_n])^2).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C70", "60C05", "91B68"]
+
+sources:
+  - title: "Pittel's second-moment conjecture for nearly balanced stable matching markets is false, and with one extra worker the true order is (log n)^2"
+    authors:
+      - "Tohid Atashbar"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "Shows E[S_n] = O(n / log n) and E[S_n^2] = Omega(n^2 / log n) for one extra worker."
+  - title: "On Likely Solutions of the Stable Matching Problem with Unequal Numbers of Men and Women"
+    authors:
+      - "Boris Pittel"
+    contributors:
+      - name: "Boris Pittel"
+        role: "problem-proposer"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1701.08900"
+    relationship: "background"
+    note: "Poses the unnumbered second-moment conjecture on page 7 following Theorem 1.3."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/1701.08900/SecondMoment.lean"
+    relationship: "builds-on"
+    note: "Disproves the exact statements Arxiv.1701.08900.second_moment and second_moment_one_extra_worker."
+
+status:
+  scope: >-
+    Complete sorry-free disproofs of Arxiv.«1701.08900».second_moment and
+    Arxiv.«1701.08900».second_moment_one_extra_worker using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Decomposed into beta/orthant integrals, permutation counting, first-moment integral upper bound, and second-moment combinatorial lower bound."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/Arxiv/1701.08900/SecondMoment.lean
+    and verified with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Arxiv.«1701.08900»"
+  statements:
+    - source: "Pittel (2017), arXiv:1701.08900, page 7 conjecture"
+      lean: "Arxiv.«1701.08900».second_moment"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated conjecture statement matching FormalConjectures/Arxiv/1701.08900/SecondMoment.lean."
+    - source: "Pittel (2017), one extra worker case"
+      lean: "Arxiv.«1701.08900».second_moment_one_extra_worker"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated conjecture statement for d_n = 1."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

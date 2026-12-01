@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179524 — Z.-W. Sun Congruence Conjecture 3"
+  description: >-
+    Formal Lean 4 proof of Z.-W. Sun's congruence conjecture 3 for OEIS A179524
+    (`OeisA179524.conjecture3` in google-deepmind/formal-conjectures). For any
+    prime p congruent to 11, 13, 17, or 19 mod 20, proves that the partial sum
+    sum_{k=0}^{p-1} a(k) is divisible by p^2, where
+    a(n) = sum_{k=0}^n (-4)^k C(n, k)^2 C(n - k, k)^2, using a quadratic
+    extension R[s]/(s^2 - 5), a formal power series endomorphism vanishing
+    argument mod p, a perturbed Clausen and 3rd-order hypergeometric ODE
+    identity mod p^2, and a binomial telescoping bridge.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "33C20"]
+
+sources:
+  - title: "Formal power series endomorphism, perturbed Clausen identity, and binomial telescoping proof of Z.-W. Sun's OEIS A179524 Conjecture 3"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    type: "preprint"
+    location: "https://arxiv.org/abs/0911.5665"
+    relationship: "background"
+    note: "Conjectures supercongruences mod p^2 for partial sums of a(n) = sum_{k=0}^n (-4)^k C(n, k)^2 C(n - k, k)^2 (OEIS A179524)."
+  - title: "OEIS Sequence A179524"
+    authors:
+      - "Zhi-Wei Sun"
+    type: "other"
+    location: "https://oeis.org/A179524"
+    relationship: "background"
+    note: "Records the sequence a(n) and Sun's July 1, 2010 congruence conjectures."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/179524.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement OeisA179524.conjecture3 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of OeisA179524.conjecture3 using only standard
+    Lean axioms (propext, Classical.choice, Quot.sound). Other conjectures in
+    FormalConjectures/OEIS/179524.lean (conjecture1, conjecture2, conjecture4,
+    conjecture5) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation and burst capsules"
+      prompting_notes: "Decomposed into quadratic ring Quad5 and Legendre symbol (-5/p) = -1, formal power series endomorphism vanishing mod p, perturbed Clausen 3rd-order ODE identity mod p^2, and binomial telescoping bridge."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/OEIS/179524.lean
+    and standard axioms only, and checked with lake comparator (Lean kernel,
+    NanoDa, and con-ron).
+
+alignment:
+  namespace: "OeisA179524"
+  statements:
+    - source: "Z.-W. Sun, OEIS A179524 / arXiv:0911.5665, Conjecture 3"
+      lean: "OeisA179524.conjecture3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/179524.lean using OeisA179524.a."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

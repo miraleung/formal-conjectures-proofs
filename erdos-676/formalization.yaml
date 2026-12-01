@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 676"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 676 (`Erdos676.erdos_676` in
+    google-deepmind/formal-conjectures). Shows that infinitely many positive
+    integers cannot be written in the form a * p^2 + b with p prime, a >= 1,
+    and 0 <= b < p, formalizing the sieve and second-moment argument of
+    Howe, Huffman, Kohlmeyer, and Kruer (arXiv:2611.00750).
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11A41", "11N05"]
+
+sources:
+  - title: "Infinitely many exceptions to a prime-square representation problem of Erdős"
+    authors:
+      - "W. Howe"
+      - "G. Huffman"
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.00750"
+    relationship: "formalizes"
+    note: "Disproves Erdős's question by showing infinitely many integers avoid all representations a * p^2 + b with 0 <= b < p."
+  - title: "Some unconventional problems in number theory"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/676"
+    relationship: "background"
+    note: "Poses Problem 676 in Math. Mag. (1979), 67-70."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/676.lean"
+    relationship: "builds-on"
+    note: "Disproves the exact statement Erdos676.erdos_676 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos676.erdos_676 using only standard
+    Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "Decomposed into Chebyshev/Mertens bounds, Fourier large-prime avoidance, CRT counting, two-position Selberg sieve, and second-moment variance bounds."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Audited for statement fidelity against FormalConjectures/ErdosProblems/676.lean
+    and verified with lake comparator (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Erdos676"
+  statements:
+    - source: "Erdős Problem 676 (erdosproblems.com/676)"
+      lean: "Erdos676.erdos_676"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated conjecture statement matching FormalConjectures/ErdosProblems/676.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph)"
+  description: >-
+    Formal Lean 4 proof of Ben Green's Open Problem 15 (`Green15.green_15` in
+    google-deepmind/formal-conjectures). Constructs an explicit 125-Lipschitz
+    function f : ℕ -> ℤ whose graph {(n, f(n))} in ℤ^2 contains no non-trivial
+    3-term arithmetic progressions, following Kohlmeyer and Kruer (2026) via a
+    4-uniform 6-letter substitution with base-3 endpoint tags and a finite-state
+    descent invariant.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10"]
+
+sources:
+  - title: "A Lipschitz integer graph without three-term arithmetic progressions"
+    authors:
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.15"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/15.lean"
+    relationship: "builds-on"
+    note: "Proves Green15.green_15."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Green15.green_15 using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Green15.green_15_ap4 is out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Jetski"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Cloudtop workstation"
+      prompting_notes: "4-uniform 6-letter substitution construction with finite-state invariant descent."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/GreensOpenProblems/15.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "Green15"
+  statements:
+    - source: "Green, 100 open problems (2024), Problem 15"
+      lean: "Green15.green_15"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/GreensOpenProblems/15.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
