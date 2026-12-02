@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of OEIS A248123 Conjecture (Catalan Divisibility mn | C(m+n))"
+  description: "Complete sorry-free Lean 4 proof of `OeisA248123.conjecture` in google-deepmind/formal-conjectures: for every positive integer n there exists m > 0 with gcd(m, n) = 1 and m * n | catalan (m + n). Avoids full PNT in arithmetic progressions by combining Kummer's carry theorem, CRT, an elementary binomial Chebyshev upper bound, Mathlib's LSeries_residueClass_lower_bound, and dyadic pigeonhole subdivision."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B65", "11N13", "05A10"]
+
+sources:
+  - title: "Original zero-PNT-in-AP proof of OEIS A248123 conjecture via Kummer carries and Dirichlet L-series"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "other"
+    note: "Constructs squarefree coprime m = p_1 * prod Q using Kummer carries, CRT, and Mathlib LSeries_residueClass_lower_bound."
+  - title: "OEIS A248123: Least m > 0 coprime to n such that mn divides C(m+n)"
+    type: "website"
+    location: "https://oeis.org/A248123"
+    relationship: "background"
+    note: "Conjecture asserting a(n) exists for every n > 0."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/248123.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement OeisA248123.conjecture."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Proof of OEIS A248123 Conjecture (Catalan Divisibility mn | C(m+n)) using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified with lake comparator."
+
+alignment:
+  namespace: "OeisA248123"
+  statements:
+    - source: "OEIS A248123 existence conjecture"
+      lean: "OeisA248123.conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/248123.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

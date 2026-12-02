@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv.\u00ab2507.17780\u00bb.tx_graffiti_conjecture_3"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.IsNIndepDominatingSet",
+    "SimpleGraph.indepDominationNumber",
+    "SimpleGraph.IsEdgeMatching",
+    "SimpleGraph.IsMaximalEdgeMatching",
+    "SimpleGraph.saturationNumber"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

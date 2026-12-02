@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of TxGraffiti Conjecture 3 (Independent Domination vs Saturation)"
+  description: "Formal Lean 4 disproof of TxGraffiti Conjecture 3 (`Arxiv.«2507.17780».tx_graffiti_conjecture_3` in google-deepmind/formal-conjectures). Constructs an explicit 50-vertex 3-regular graph from two symmetric 24-vertex (3,2)-SAT gadgets joined by a bridge edge with saturation number mu*(G) <= 15 and independent domination number i(G) >= 16, verified using pure kernel decide and standard Lean axioms only."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+sources:
+  - title: "Explicit 50-vertex cubic (3,2)-SAT gadget disproof of TxGraffiti Conjecture 3"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "other"
+    note: "50-vertex 3-regular counterexample with mu*(G) <= 15 and i(G) >= 16."
+  - title: "In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator"
+    authors:
+      - "Randy Davila"
+      - "Boris Brimkov"
+      - "Ryan Pepper"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2507.17780"
+    relationship: "background"
+    note: "Poses TxGraffiti Conjecture 3 (i(G) <= mu*(G) for r-regular graphs)."
+  - title: "Related 50-vertex cubic counterexamples for domination vs edge domination"
+    authors:
+      - "K. Afrasyab"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2609.10783"
+    relationship: "background"
+    note: "Related cubic counterexample constructions."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2507.17780/3.lean"
+    relationship: "formalizes"
+    note: "Disproves the exact statement Arxiv.«2507.17780».tx_graffiti_conjecture_3."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Disproof of TxGraffiti Conjecture 3 (Independent Domination vs Saturation) using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified with lake comparator."
+
+alignment:
+  namespace: "Arxiv.«2507.17780»"
+  statements:
+    - source: "Davila, Brimkov, Pepper (2025), arXiv:2507.17780, Conjecture 3"
+      lean: "Arxiv.«2507.17780».tx_graffiti_conjecture_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated statement matching FormalConjectures/Arxiv/2507.17780/3.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

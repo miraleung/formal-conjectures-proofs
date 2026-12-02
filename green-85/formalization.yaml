@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem)"
+  description: "Formal Lean 4 disproof of Green's Open Problem #85 (Carbery's rectangle problem, `Green85.green_85` in google-deepmind/formal-conjectures). Constructs open subsets A of [0,1]^2 via Kovač's characteristic-3 quadratic-tower construction with positive measure alpha whose every axis-parallel rectangle has area strictly less than c * alpha^2 for arbitrarily small c > 0."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CA", "math.CO"]
+  msc2020: ["28A75", "52A37"]
+
+sources:
+  - title: "Nontrivial bounds for Carbery's rectangle problem"
+    authors:
+      - "Vjekoslav Kovač"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "Characteristic-3 quadratic-tower construction refuting linear-in-alpha^2 rectangle area."
+  - title: "100 open problems (Problem 85)"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "preprint"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.85"
+    relationship: "background"
+    note: "Poses Carbery's rectangle problem (Problem 85)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/85.lean"
+    relationship: "formalizes"
+    note: "Disproves the exact statement Green85.green_85."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem) using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified with lake comparator."
+
+alignment:
+  namespace: "Green85"
+  statements:
+    - source: "Green (2024), 100 Open Problems, Problem 85"
+      lean: "Green85.green_85"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated statement matching FormalConjectures/GreensOpenProblems/85.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
