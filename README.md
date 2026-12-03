@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (37 Palomar-Ready Projects)
+## Theorems (38 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -46,6 +46,7 @@ self-contained Lake project per theorem subdirectory.
 | 35 | [`arxiv-2507-17780-3/`](arxiv-2507-17780-3/README.md) | `Arxiv.«2507.17780».tx_graffiti_conjecture_3` | Disproved | `ws35/arxiv-2507-17780-3` |
 | 36 | [`green-55/`](green-55/README.md) | `Green55.green_55` | Proved | `ws32/green-55` |
 | 37 | [`erdos-1173/`](erdos-1173/README.md) | `Erdos1173.erdos_1173` | Disproved | `ws39/erdos-1173` |
+| 38 | [`oeis-229232/`](oeis-229232/README.md) | `OeisA229232.conjecture_4`, `OeisA229232.conjecture_5` | Proved (2) | `ws36/oeis-229232` |
 
 ## Local Verification
 

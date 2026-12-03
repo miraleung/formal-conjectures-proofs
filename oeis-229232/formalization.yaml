@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A229232 Conjectures 4 and 5 (Primitive Circular Permutations of Finite Fields)"
+  description: >-
+    Formal Lean 4 proof of Zhi-Wei Sun's finite-field circular permutation
+    conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5` in
+    google-deepmind/formal-conjectures). Proves that for every finite field F
+    with q > 7 elements, there exist circular permutations of Fˣ whose adjacent
+    products minus 1 (conjecture_4) and plus 1 (conjecture_5) are all primitive
+    elements of F, combining Menger's theorem, the Chvátal–Erdős Hamiltonian
+    cycle criterion, multiplicative-character Jacobi-sum expander mixing, a
+    Cohen–Trudgian prime sieve for q ≥ 8100, a kernel-verified finite sieve for
+    7 < q < 8100, and explicit witness cycles for the 44 remaining fields.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11T30", "05C45"]
+
+sources:
+  - title: "Proof of Zhi-Wei Sun's finite-field primitive-product circular permutation conjectures"
+    type: "original-proof"
+    relationship: "other"
+  - title: "OEIS A229232"
+    authors:
+      - "Zhi-Wei Sun"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://oeis.org/A229232"
+    relationship: "background"
+    note: "Proposes Conjectures 4 and 5 on circular permutations of Fˣ with all a_i a_{i+1} ± 1 primitive for |F| > 7."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/229232.lean"
+    relationship: "builds-on"
+    note: "Proves OeisA229232.conjecture_4 and OeisA229232.conjecture_5 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free proof of OeisA229232.conjecture_4 and
+    OeisA229232.conjecture_5 using only standard Lean axioms (propext,
+    Classical.choice, Quot.sound). Conjectures 1 to 3 in
+    FormalConjectures/OEIS/229232.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Decomposed into graph theory (Menger + Chvátal–Erdős), character-sum expander mixing + Cohen–Trudgian sieve, kernel-verified small-field sieve, and 44 explicit cycles."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against FormalConjectures/OEIS/229232.lean, audited for
+    statement fidelity and standard axioms only, and checked with lake comparator
+    (Lean kernel, NanoDa, and con-ron).
+
+alignment:
+  namespace: "OeisA229232"
+  statements:
+    - source: "OEIS A229232 Conjecture 4 (Zhi-Wei Sun)"
+      lean: "OeisA229232.conjecture_4"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/229232.lean."
+    - source: "OEIS A229232 Conjecture 5 (Zhi-Wei Sun)"
+      lean: "OeisA229232.conjecture_5"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/OEIS/229232.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
