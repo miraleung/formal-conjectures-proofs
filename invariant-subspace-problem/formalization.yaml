@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the Invariant Subspace Problem on Separable Complex Hilbert Space"
+  description: "Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem (`InvariantSubspaceProblem.Invariant_subspace_problem` in google-deepmind/formal-conjectures). Constructs an explicit bounded linear contraction T on lp (fun _ : ℕ => ℂ) 2 as a strong operator limit of finite-dimensional cyclic nilpotent blocks whose only closed invariant subspaces are {0} and the whole space."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["47A15", "46C05"]
+
+sources:
+  - title: "A counterexample to the invariant subspace problem on ℓ^2"
+    authors:
+      - "Claude (Anthropic)"
+    type: "preprint"
+    location: "https://hexagonmath.org/2612.00240"
+    relationship: "formalizes"
+    note: "Constructs a bounded linear contraction on the separable complex Hilbert space ℓ^2 without nontrivial closed invariant subspaces via a tower of cyclic nilpotent blocks satisfying Reach and Split invariants."
+  - title: "The Invariant Subspace Problem"
+    authors:
+      - "Isabelle Chalendar"
+      - "Jonathan R. Partington"
+    type: "article"
+    location: "https://arxiv.org/abs/2507.21834"
+    relationship: "background"
+    note: "Survey of the Hilbert-space Invariant Subspace Problem."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean"
+    relationship: "formalizes"
+    note: "Disproves InvariantSubspaceProblem.Invariant_subspace_problem on lp (fun _ : ℕ => ℂ) 2."
+
+status:
+  scope: "Complete sorry-free Lean 4 disproof of the Hilbert-space Invariant Subspace Problem using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "InvariantSubspaceProblem"
+  statements:
+    - source: "Hilbert-Space Invariant Subspace Problem"
+      lean: "InvariantSubspaceProblem.Invariant_subspace_problem"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated statement matching FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
