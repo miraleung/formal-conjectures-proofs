@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos156.erdos_156"
+  ],
+  "definition_names": [
+    "IsSidon",
+    "Set.IsMaximalSidonSetIn",
+    "Erdos156.minMaximalSidonSet"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
