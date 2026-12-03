@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree)"
+  description: "Formal Lean 4 proof of Erdős Problem 911 (`Erdos911.erdos_911` in google-deepmind/formal-conjectures). Proves there exists f(x) with f(x)/x -> infinity and C_0 such that every finite graph G on n > 0 vertices with e(G) >= C*n (C >= C_0) satisfies r_hat(G) > f(C) * e(G), via polynomial degree regularization, local sparsity extraction, four-stage dense-block Lovasz Local Lemma component diversity, narrow-degree bounds, and bipartite incidence bounds."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10"]
+
+sources:
+  - title: "Size Ramsey Numbers at High Average Degree"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    type: "preprint"
+    location: "https://www.erdosproblems.com/911"
+    relationship: "formalizes"
+    note: "Formalizes the polynomial degree reduction, local sparsity core, refined entropy-block diversity, narrow-degree bound, bipartite incidence bound, and final assembly."
+  - title: "Some of my favourite problems which recently have been solved"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/911"
+    relationship: "background"
+    note: "Erdős (1982), 59-79. Poses Erdős Problem 911."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/911.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement Erdos911.erdos_911."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Erdős Problem 911 using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 4 hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative modular Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos911"
+  statements:
+    - source: "Erdős Problem 911"
+      lean: "Erdos911.erdos_911"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with FormalConjectures/ErdosProblems/911.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
