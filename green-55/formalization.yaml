@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Green's Open Problem 55 (Diagonal Gowers-Type Inverse Theorem)"
+  description: "Formal Lean 4 proof of Ben Green's Open Problem #55 (`Green55.green_55` in google-deepmind/formal-conjectures), the diagonal-direction inverse theorem for the averaged box norm on F_p^n x F_p^n for odd prime p. Formalizes Nevil Wrigley's proof (2611.00905v1) via finite averages, Hermitian matrix perturbation, cocycle stability, spectral spaces with pivoted Gram-Schmidt coordinates, separating covariant Hermitian fields, eigenbasis scalarization, and scalar coset approximation."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "05D10"]
+
+sources:
+  - title: "A diagonal Gowers-type inverse theorem"
+    authors:
+      - "Nevil Wrigley"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.00905"
+    relationship: "formalizes"
+    note: "Complete proof of the diagonal-direction inverse theorem (2611.00905v1) resolving Green's Open Problem 55."
+  - title: "100 open problems (Problem 55)"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "preprint"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.55"
+    relationship: "background"
+    note: "Poses the diagonal-direction inverse question (Problem 55)."
+  - title: "Partial difference equations over compact Abelian groups, I: modules of solutions"
+    authors:
+      - "Tim Austin"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1305.7269"
+    relationship: "background"
+    note: "Background on partial difference equations and the diagonal-direction inverse problem ([Au14, §1.3])."
+  - title: "An inverse theorem for the Gowers U^{s+1}[N]-norm"
+    authors:
+      - "Ben Green"
+      - "Terence Tao"
+      - "Tamar Ziegler"
+    type: "article"
+    relationship: "background"
+    note: "Annals of Mathematics (2012): 1231-1372 ([GTZ12, Conjecture 1.2])."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/55.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement Green55.green_55."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Ben Green's Open Problem 55 (Diagonal Gowers-Type Inverse Theorem) using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Green55"
+  statements:
+    - source: "Green (2024), 100 Open Problems, Problem 55"
+      lean: "Green55.green_55"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching FormalConjectures/GreensOpenProblems/55.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
