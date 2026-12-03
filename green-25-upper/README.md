@@ -60,12 +60,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
-## Literature Search & Provenance
+## Upstream Attribution & Provenance
 
-- **Problem statement:** Ben Green, *100 open problems* (2024), Problem 25.
-- **Prior work checked & extended:** P. Erdős, A. Sárközy, and V. T. Sós (1989), establishing the previous $N / \log N$ upper bound; I. Z. Ruzsa (2004).
-- **Novelty:** Unknown — while Green's Problem 25 lists $N / \log N$ as the baseline upper bound, no exhaustive search of recent additive combinatorics preprints was performed; no first-presentation or priority claim is made.
+- **Upstream Lean 4 formalization & proof:** Kenta Kitamura ([`KitaKen1/green-25-upper-bound`](https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4), commit `3a54a688dfc4d7b9c8990bbaeb1a124c075454e4`, Apache License 2.0). This package ports `lean/Green25UpperFC.lean` to Lean v4.35.0-rc2 and packages it for Palomar Comparator verification against `Green25.green_25.upper`. See [`NOTICE`](NOTICE) for full Apache-2.0 attribution details.
+- **Problem statement:** Ben Green, *100 open problems* (2024), Problem 25 ([`FormalConjectures/GreensOpenProblems/25.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/25.lean)).
+- **Background literature:** P. Erdős, A. Sárközy, and V. T. Sós (1989), *On a conjecture of Roth and some related problems I*, establishing the classical $N / \log N$ upper bound; I. Z. Ruzsa (2004).
 
 ## License
 
-Licensed under the [Apache License 2.0](../LICENSE).
+Licensed under the [Apache License 2.0](../LICENSE) (see [`NOTICE`](NOTICE) for upstream copyright and modification notices).

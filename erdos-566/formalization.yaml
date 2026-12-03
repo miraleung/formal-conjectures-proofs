@@ -1,101 +1,211 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: v0.4
+version: "v0.4"
+
 project:
-  name: Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)
-  description: Formal Lean 4 disproof of Erdős Problem 566 (`Erdos566.erdos_566` in google-deepmind/formal-conjectures).
-    Shows that there exists a locally sparse graph G (every induced subgraph on k >= 2 vertices has at
-    most 2k - 3 edges) which is not Ramsey size linear, following the sampled hypercube, empirical-entropy
-    profile counting, Krawtchouk spectral, and container construction of Howe, Huffman, Kohlmeyer, and
-    Kruer (2026).
+  name: "Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 566 (`Erdos566.erdos_566` in
+    google-deepmind/formal-conjectures). Shows that there exists a locally
+    sparse graph G (every induced subgraph on k >= 2 vertices has at most
+    2k - 3 edges) which is not Ramsey size linear, with R(G, K_{2^{570m}}) >
+    2^{1144m - 1} for all sufficiently large m. This package is a modular
+    Lean v4.35.0-rc2 port and Palomar Comparator packaging of the Apache-2.0
+    Lean 4.34.0 formalization (`Ghuffy1/erdos-566`, commit
+    ac0b12b5cb264a092ef1cdf6304760dcdc4b6328) by Will Howe, Grant Huffman,
+    Jensen Kohlmeyer, and Liam Kruer, accompanying their preprint
+    `hexagon:2611.00786v1` and adapting layered-graph and entropy-counting
+    helpers from OpenAI's `ten-proofs` (`CompactnessAndDegeneracy.lean`).
   authors:
-  - name: Mira Leung
-    github: miraleung
-  license: Apache-2.0
+    - name: "Will Howe"
+      github: "H0W4RD-dev"
+    - name: "Grant Huffman"
+      github: "Ghuffy1"
+    - name: "Jensen Kohlmeyer"
+      github: "JENW1N"
+    - name: "Liam Kruer"
+      github: "lkruer"
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+    - name: "Mira Leung"
+      github: "miraleung"
+
 classification:
-  arxiv:
-  - math.CO
-  msc2020:
-  - 05C55
-  - 05D40
-  - 05C35
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D40", "05C35"]
+
 sources:
-- title: A locally sparse graph with superlinear Ramsey growth
-  authors:
-  - W. Howe
-  - G. Huffman
-  - J. Kohlmeyer
-  - L. Kruer
-  type: preprint
-  location: https://www.erdosproblems.com/566
-  relationship: formalizes
-  note: Disproves Erdős Problem 566 by constructing a 2-degenerate (hence locally sparse) graph with superlinear
-    Ramsey growth via sampled hypercubes and Krawtchouk spectral bounds.
-- title: Ramsey size linear graphs
-  authors:
-  - Paul Erdős
-  - Ralph J. Faudree
-  - Cecil C. Rousseau
-  - Richard H. Schelp
-  contributors:
-  - name: Paul Erdős
-    role: problem-proposer
-  - name: Ralph J. Faudree
-    role: problem-proposer
-  - name: Cecil C. Rousseau
-    role: problem-proposer
-  - name: Richard H. Schelp
-    role: problem-proposer
-  type: article
-  location: Combin. Probab. Comput. 2 (1993), 389-399
-  relationship: background
-  note: Introduced Ramsey size linear graphs and asked whether every locally sparse graph (e(S) <= 2|S|
-    - 3 for |S| >= 2) is Ramsey size linear.
+  - title: "A locally sparse graph with superlinear Ramsey growth"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    id: "https://hexagonmath.org/2611.00786v1"
+    type: "preprint"
+    location: "Theorem 1.1; Sections 2-7 and Appendix A (https://hexagonmath.org/2611.00786v1)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Disproves Erdős Problem 566 (Hexagon preprint hexagon:2611.00786v1,
+      November 21, 2026) by constructing a fixed 2-degenerate bipartite (hence
+      locally sparse) graph G with R(G, K_{2^{570m}}) > 2^{1144m - 1} for all
+      sufficiently large m, using a sampled Hamming cube, conditional-entropy
+      profile counting, negative Krawtchouk spectral bounds, and
+      Kleitman-Winston independent-set containers. This repository ports and
+      splits the authors' accompanying Apache-2.0 Lean 4.34.0 formalization
+      (Ghuffy1/erdos-566) into Lean v4.35.0-rc2 modules.
+  - title: "Ramsey size linear graphs"
+    authors:
+      - "Paul Erdős"
+      - "Ralph J. Faudree"
+      - "Cecil C. Rousseau"
+      - "Richard H. Schelp"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Ralph J. Faudree"
+        role: "problem-proposer"
+      - name: "Cecil C. Rousseau"
+        role: "problem-proposer"
+      - name: "Richard H. Schelp"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1017/S096354830000078X"
+    type: "article"
+    location: "Combin. Probab. Comput. 2 (1993), no. 4, 389-399, Question 1 (p. 398)"
+    relationship: "background"
+    note: "Introduced Ramsey size linear graphs and asked whether every locally sparse graph (e(S) <= 2|S| - 3 for |S| >= 2) is Ramsey size linear."
+  - title: "Erdős Problem #566"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "editor"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/566"
+    type: "website"
+    location: "https://www.erdosproblems.com/566"
+    relationship: "background"
+    note: "Problem catalog entry recording Question 1 of Erdős, Faudree, Rousseau, and Schelp (1993) and linking to FormalConjectures/ErdosProblems/566.lean."
+  - title: "Ten advances in mathematics and theoretical computer science"
+    authors:
+      - "OpenAI"
+    id: "https://cdn.openai.com/pdf/ten-proofs-oai.pdf"
+    type: "preprint"
+    location: "Chapter 10, Theorem 1.2 (p. 237) and Sections 5-8 (pp. 242-248)"
+    relationship: "adapts"
+    note: >-
+      Supplies the prior layered 2-degenerate construction, finite-profile
+      entropy framework, and child-array counting ingredients adapted (via
+      Ghuffy1/erdos-566 from openai/ten-proofs CompactnessAndDegeneracy.lean,
+      Apache-2.0) with retuned binary-entropy parameters for the one-cube
+      Ramsey disproof.
+  - title: "Applications of graph containers in the Boolean lattice"
+    authors:
+      - "József Balogh"
+      - "Andrew Treglown"
+      - "Adam Zsolt Wagner"
+    id: "https://doi.org/10.1002/rsa.20666"
+    type: "article"
+    location: "Random Structures Algorithms 49 (2016), no. 4, 845-872, Section 3"
+    relationship: "background"
+    note: "Reference for the Kleitman-Winston maximum-degree independent-set container encoding used in Part3."
+
 related_formalizations:
-- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/566.lean
-  relationship: builds-on
-  note: Disproves the exact statement Erdos566.erdos_566 from google-deepmind/formal-conjectures.
+  - id: "https://github.com/Ghuffy1/erdos-566/tree/ac0b12b5cb264a092ef1cdf6304760dcdc4b6328"
+    relationship: "adapts"
+    note: >-
+      Directly ports and splits the Apache-2.0 licensed Lean 4.34.0
+      formalization Erdos566.lean by Will Howe, Grant Huffman, Jensen Kohlmeyer,
+      and Liam Kruer into Lean v4.35.0-rc2 modules (Erdos566/Part1.lean-Part3.lean)
+      with Palomar Comparator packaging targeting FormalConjectures/ErdosProblems/566.lean.
+  - id: "https://github.com/openai/ten-proofs"
+    relationship: "adapts"
+    note: >-
+      Upstream Apache-2.0 source (CompactnessAndDegeneracy.lean, git blob
+      0e973d50014e8c800af597ef699ef29b81e42fc6) for the layered 2-degenerate
+      parent-system construction and entropy-counting helpers adapted via
+      Ghuffy1/erdos-566.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/566.lean"
+    relationship: "builds-on"
+    note: "Disproves the exact statement Erdos566.erdos_566 from google-deepmind/formal-conjectures."
+
 status:
-  scope: Complete sorry-free proof of the disproof Erdos566.erdos_566 using only standard Lean axioms
-    (propext, Classical.choice, Quot.sound).
+  scope: >-
+    Complete sorry-free proof of the disproof Erdos566.erdos_566 using only
+    standard Lean axioms (propext, Classical.choice, Quot.sound).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
+
 automation:
   methods:
-  - method: agent
-    models:
-    - Gemini
-    framework: AI-assisted Lean 4 formalization workflow
-    tool_setup: AI-assisted Lean 4 formalization and proof engineering with Mathlib
-    cost:
-      wall_time: several hours
-      spend_usd: not tracked
-      hardware: standard Linux workstation
-    prompting_notes: Modular decomposition into 2-degenerate parent-system reduction and pair kernels
-      (Part1), finite-profile empirical entropy and Bernoulli sampling union bounds (Part2), and hypercube
-      Fourier/Krawtchouk spectral and container arguments (Part3).
-  spend_usd: not tracked
-  notes: Human-directed problem selection, decomposition, review, and verification combined with AI-assisted
-    Lean 4 proof drafting.
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "OpenAI ChatGPT (upstream Ghuffy1/erdos-566 development)"
+      tool_setup: "Human-directed Lean 4.34.0 mathematical development, formalization, and verification by Howe, Huffman, Kohlmeyer, and Kruer (see Ghuffy1/erdos-566 NOTICE and AUTHORS.md)"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "Upstream disproof construction and Lean 4.34.0 formalization in Ghuffy1/erdos-566."
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 porting and packaging workflow"
+      tool_setup: "AI-assisted Lean v4.35.0-rc2 module splitting, Mathlib API migration, and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Split Ghuffy1/erdos-566 Erdos566.lean into Part1-Part3 under 10,000 lines each, ported to Lean v4.35.0-rc2 module headers and Mathlib API updates, and aligned Challenge/Solution with FormalConjectures/ErdosProblems/566.lean."
+  spend_usd: "not tracked"
+  notes: >-
+    Combines the upstream human-directed, ChatGPT-assisted Lean 4.34.0
+    formalization in Ghuffy1/erdos-566 (Howe, Huffman, Kohlmeyer, and Kruer)
+    with human-directed, Gemini-assisted porting to Lean v4.35.0-rc2 modules
+    and Palomar Comparator packaging targeting google-deepmind/formal-conjectures.
+
 fidelity:
-  divergences: none known
+  divergences: >-
+    No mathematical divergence from Howe, Huffman, Kohlmeyer, and Kruer
+    (hexagon:2611.00786v1) or their Lean 4.34.0 formalization
+    (Ghuffy1/erdos-566, commit ac0b12b5cb264a092ef1cdf6304760dcdc4b6328). The
+    namespace `Erdos566.Retuned` and "retuned" entropy terminology come
+    verbatim from the upstream formalization (retuning the entropy constants
+    of OpenAI's ten-proofs Chapter 10). Changes in this package are strictly
+    structural and compatibility updates: splitting the 9,796-line source into
+    Erdos566/Part1.lean-Part3.lean, adding Lean v4.35.0-rc2 `module`/
+    `public import`/`@[expose] public section` headers and minor Mathlib
+    v4.35.0-rc2 lemma/tactic updates, and exposing `Erdos566.erdos_566` in
+    Challenge.lean/Solution.lean to match FormalConjectures/ErdosProblems/566.lean.
+
 review:
-  status: self-assessed
+  status: "self-assessed"
   reviewers:
-  - Mira Leung
-  notes: Audited locally for exact statement fidelity against FormalConjectures/ErdosProblems/566.lean,
-    zero sorry, and standard Lean axioms only (propext, Classical.choice, Quot.sound); independent kernel
-    verification is established by the Palomar mechanical verification report.
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for exact statement fidelity against
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/566.lean
+    and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean),
+    porting fidelity against Ghuffy1/erdos-566
+    (ac0b12b5cb264a092ef1cdf6304760dcdc4b6328), Apache-2.0 attribution and
+    NOTICE preservation, and absence of sorry or custom axioms in the proof
+    development. Mechanical kernel and comparator verification is established
+    by Palomar's recorded mechanical verification report.
+
 alignment:
-  namespace: Erdos566
+  namespace: "Erdos566"
   statements:
-  - source: Erdős, Faudree, Rousseau, and Schelp (1993), Erdős Problem 566 (disproof)
-    lean: Erdos566.erdos_566
-    module: Challenge
-    status: proved
-    note: Exact negated statement matching FormalConjectures/ErdosProblems/566.lean using inlined SimpleGraph.graphRamsey
-      and SimpleGraph.IsRamseySizeLinear.
-acknowledgements: Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate.
+    - source: "Howe, Huffman, Kohlmeyer, and Kruer (hexagon:2611.00786v1, Theorem 1.1), disproving Erdős, Faudree, Rousseau, and Schelp (1993), Question 1 (Erdős Problem 566)"
+      lean: "Erdos566.erdos_566"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negated statement matching FormalConjectures/ErdosProblems/566.lean using inlined SimpleGraph.graphRamsey and SimpleGraph.IsRamseySizeLinear, proved via Erdos566.original_statement_false."
+
+acknowledgements: >-
+  Substantive Lean 4 formalization authored by Will Howe, Grant Huffman,
+  Jensen Kohlmeyer, and Liam Kruer (Ghuffy1/erdos-566, Apache-2.0), adapting
+  CompactnessAndDegeneracy.lean from OpenAI's ten-proofs (Apache-2.0).
+  Packaged with Lean 4, Mathlib4, google-deepmind/formal-conjectures, and
+  PalomarTemplate.

@@ -1,108 +1,152 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: v0.4
+version: "v0.4"
+
 project:
-  name: Green's Open Problem 25 (Upper Bound)
-  description: Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25 (`Green25.green_25.upper`
-    in google-deepmind/formal-conjectures) with the explicit witness k(N) = ceil(N^(23/40)) = o(N / log
-    N). Shows that for all sufficiently large N, there exists a partition of {1, ..., N} into ceil(N^(23/40))
-    parts whose union of restricted sumsets A_i +^ A_i has size strictly less than N / 10, improving the
-    Erdős-Sárközy-Sós N / log N upper bound via linear F_2-colorings and an 8-bit carry-tree fractional-moment
-    certificate.
+  name: "Green's Open Problem 25 (Upper Bound)"
+  description: >-
+    Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25
+    (`Green25.green_25.upper` in google-deepmind/formal-conjectures) with the
+    explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). Shows that for all
+    sufficiently large N, there exists a partition of {1, ..., N} into
+    ceil(N^(23/40)) parts whose union of restricted sumsets A_i +^ A_i has size
+    strictly less than N / 10, improving the Erdős-Sárközy-Sós N / log N upper
+    bound via linear F_2-colorings and an 8-bit carry-tree fractional-moment
+    certificate. This package is a Lean v4.35.0-rc2 port and Palomar Comparator
+    packaging of Kenta Kitamura's Apache-2.0 Lean 4 formalization
+    (`KitaKen1/green-25-upper-bound`, commit
+    3a54a688dfc4d7b9c8990bbaeb1a124c075454e4).
   authors:
-  - name: Mira Leung
-    github: miraleung
-  license: Apache-2.0
+    - name: "Kenta Kitamura"
+      github: "KitaKen1"
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+    - name: "Mira Leung"
+      github: "miraleung"
+
 classification:
-  arxiv:
-  - math.CO
-  - math.NT
-  msc2020:
-  - 11B13
-  - 11B30
-  - 05D10
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "11B30", "05D10"]
+
 sources:
-- title: On a conjecture of Roth and some related problems I
-  authors:
-  - Pál Erdős
-  - András Sárközy
-  - Vera T. Sós
-  type: article
-  location: Irregularities of partitions, Springer Berlin Heidelberg (1989), 47-59
-  relationship: adapts
-  note: 'Establishes the classical N / log N upper bound and log log N lower bound for restricted sumsets
-    in partitions of [N]. This formalization improves the upper bound to ceil(N^(23/40)) = o(N / log N)
-    via F_2-linear colorings and an 8-bit carry-tree fractional-moment certificate. Literature search
-    and novelty status: checked Ben Green''s 100 Open Problems (2024, Problem 25), Erdős-Sárközy-Sós (1989),
-    and Ruzsa (2004). An exhaustive search of recent additive combinatorics preprints has not been performed,
-    so novelty of the N^(23/40) upper-bound argument is explicitly unknown and no first-presentation or
-    priority claim is made.'
-- title: 100 open problems
-  authors:
-  - Ben Green
-  contributors:
-  - name: Ben Green
-    role: problem-proposer
-  type: article
-  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25
-  relationship: background
-  note: Problem 25 asks for which k = k(N) every k-part partition of [N] has union of restricted sumsets
-    of size at least N/10; green_25.upper conjectures that the N / log N upper bound can be lowered.
-- title: A problem on restricted sumsets
-  authors:
-  - Imre Z. Ruzsa
-  type: article
-  location: Contemporary Mathematics 342 (2004), 245-248
-  relationship: background
-  note: Related work on restricted sumsets in partitions of [N].
+  - title: "A Lean proof of an improved upper bound for Green's Open Problem 25"
+    authors:
+      - "Kenta Kitamura"
+    id: "https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4"
+    type: "website"
+    location: "https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4 (README.md and lean/Green25UpperFC.lean)"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary upstream source authored by Kenta Kitamura (KitaKen1, September
+      2026, Apache-2.0) establishing the k(N) = ceil(N^(23/40)) = o(N / log N)
+      upper bound for Green's Open Problem 25 via F_2-linear colorings,
+      XOR-to-ternary carry multiplicity, and an 8-bit carry-tree
+      fractional-moment histogram certificate. This repository directly ports
+      KitaKen1's Lean 4 formalization (`lean/Green25UpperFC.lean`) to Lean
+      v4.35.0-rc2 and packages it for Palomar Comparator verification.
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    contributors:
+      - name: "Ben Green"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25"
+    relationship: "background"
+    note: "Problem 25 asks for which k = k(N) every k-part partition of [N] has union of restricted sumsets of size at least N/10; green_25.upper conjectures that the N / log N upper bound can be lowered."
+  - title: "On a conjecture of Roth and some related problems I"
+    authors:
+      - "Pál Erdős"
+      - "András Sárközy"
+      - "Vera T. Sós"
+    type: "article"
+    location: "Irregularities of partitions, Springer Berlin Heidelberg (1989), 47-59"
+    relationship: "background"
+    note: "Establishes the classical N / log N upper bound and log log N lower bound for restricted sumsets in partitions of [N]."
+  - title: "A problem on restricted sumsets"
+    authors:
+      - "Imre Z. Ruzsa"
+    type: "article"
+    location: "Contemporary Mathematics 342 (2004), 245-248"
+    relationship: "background"
+    note: "Related work on restricted sumsets in partitions of [N]."
+
 related_formalizations:
-- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/25.lean
-  relationship: builds-on
-  note: Proves Green25.green_25.upper from google-deepmind/formal-conjectures with concrete answer green_25.upper.answer
-    N = ceil(N^(23/40)).
+  - id: "https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4"
+    relationship: "adapts"
+    note: >-
+      Directly ports Kenta Kitamura's Apache-2.0 Lean 4 formalization
+      (`lean/Green25UpperFC.lean`, commit 3a54a688dfc4d7b9c8990bbaeb1a124c075454e4)
+      to Lean v4.35.0-rc2 modules with Palomar Comparator packaging targeting
+      `Green25.green_25.upper` in google-deepmind/formal-conjectures.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/25.lean"
+    relationship: "builds-on"
+    note: "Proves Green25.green_25.upper from google-deepmind/formal-conjectures with concrete answer green_25.upper.answer N = ceil(N^(23/40))."
+
 status:
-  scope: Complete sorry-free proof of Green25.green_25.upper with concrete witness green_25.upper.answer
-    N = ceil(N^(23/40)) using only standard Lean axioms (propext, Classical.choice, Quot.sound). Other
-    declarations in FormalConjectures/GreensOpenProblems/25.lean (green_25, green_25.lower, and variants.*)
-    are out of scope.
+  scope: >-
+    Complete sorry-free proof of Green25.green_25.upper with concrete witness
+    green_25.upper.answer N = ceil(N^(23/40)) using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). Other declarations in
+    FormalConjectures/GreensOpenProblems/25.lean (green_25, green_25.lower, and
+    variants.*) are out of scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
+
 automation:
   methods:
-  - method: agent
-    models:
-    - Gemini
-    framework: AI-assisted Lean 4 formalization workflow
-    tool_setup: AI-assisted Lean 4 formalization and proof engineering with Mathlib
-    cost:
-      wall_time: several hours
-      spend_usd: not tracked
-      hardware: standard Linux workstation
-    prompting_notes: Decomposed into carry-tree fractional moments, XOR-to-ternary digit multiplicity,
-      linear F_2-coloring collision averaging, 8-bit certified histogram contraction, dyadic and arbitrary-N
-      prefix restriction, and asymptotic o(N / log N) verification.
-  spend_usd: not tracked
-  notes: Human-directed problem selection, decomposition, review, and verification combined with AI-assisted
-    Lean 4 proof drafting.
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 porting and packaging workflow"
+      tool_setup: "AI-assisted Lean v4.35.0-rc2 module porting, Mathlib API migration, and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Ported KitaKen1/green-25-upper-bound (lean/Green25UpperFC.lean) to Lean v4.35.0-rc2 module headers and Mathlib v4.35.0-rc2 APIs, and aligned Challenge.lean/Solution.lean with FormalConjectures/GreensOpenProblems/25.lean."
+  spend_usd: "not tracked"
+  notes: >-
+    Substantive proof and Lean 4 formalization authored by Kenta Kitamura
+    (KitaKen1/green-25-upper-bound, Apache-2.0); human-directed,
+    Gemini-assisted porting to Lean v4.35.0-rc2 and Palomar Comparator
+    packaging by Mira Leung.
+
 fidelity:
-  divergences: none known
+  divergences: >-
+    No mathematical divergence from KitaKen1/green-25-upper-bound (commit
+    3a54a688dfc4d7b9c8990bbaeb1a124c075454e4). Changes in this package are
+    strictly structural and compatibility updates: adding Lean v4.35.0-rc2
+    `module`/`public import`/`@[expose] public section` headers and Mathlib
+    v4.35.0-rc2 API updates, and exposing `Green25.green_25.upper` via
+    Challenge.lean/Solution.lean to match FormalConjectures/GreensOpenProblems/25.lean.
+
 review:
-  status: self-assessed
+  status: "self-assessed"
   reviewers:
-  - Mira Leung
-  notes: Audited locally for exact statement fidelity against FormalConjectures/GreensOpenProblems/25.lean,
-    zero sorry, and standard Lean axioms only (propext, Classical.choice, Quot.sound); independent kernel
-    verification is established by the Palomar mechanical verification report.
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for exact statement fidelity against
+    google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/25.lean),
+    porting fidelity against KitaKen1/green-25-upper-bound
+    (3a54a688dfc4d7b9c8990bbaeb1a124c075454e4), Apache-2.0 attribution and
+    NOTICE preservation, zero sorry, and standard Lean axioms only (propext,
+    Classical.choice, Quot.sound); independent kernel verification is
+    established by the Palomar mechanical verification report.
+
 alignment:
-  namespace: Green25
+  namespace: "Green25"
   statements:
-  - source: Green, 100 open problems (2024), Problem 25 (upper bound)
-    lean: Green25.green_25.upper
-    module: Challenge
-    status: proved
-    note: Exact match to FormalConjectures/GreensOpenProblems/25.lean with inlined Finset.restrictedSumset,
-      Green25.Property25, Green25.bestUpper, and concrete Green25.green_25.upper.answer N = ceil(N^(23/40)).
-acknowledgements: Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate.
+    - source: "Green, 100 open problems (2024), Problem 25 (upper bound); Kenta Kitamura (KitaKen1/green-25-upper-bound, 2026)"
+      lean: "Green25.green_25.upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/GreensOpenProblems/25.lean with inlined Finset.restrictedSumset, Green25.Property25, Green25.bestUpper, and concrete Green25.green_25.upper.answer N = ceil(N^(23/40))."
+
+acknowledgements: >-
+  Substantive Lean 4 formalization authored by Kenta Kitamura
+  (KitaKen1/green-25-upper-bound, Apache-2.0). Packaged with Lean 4, Mathlib4,
+  google-deepmind/formal-conjectures, and PalomarTemplate.

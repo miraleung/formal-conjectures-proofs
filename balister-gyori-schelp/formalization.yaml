@@ -91,7 +91,12 @@ automation:
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: >-
+    Namespace canonicalized from `Arxiv.«2607.08630»` to `Arxiv2607_08630` in
+    `Challenge.lean`, `Solution.lean`, and `comparator.json` because Palomar's
+    comparator declaration-name validator rejects guillemet-escaped identifier
+    components; the theorem signature and types are identical to
+    `FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean`.
 
 review:
   status: "self-assessed"
@@ -106,12 +111,12 @@ review:
     comparator verification is left to Palomar's recorded verification run.
 
 alignment:
-  namespace: "Arxiv.«2607.08630»"
+  namespace: "Arxiv2607_08630"
   statements:
     - source: "Balister, Győri, and Schelp (2011); Zabokritskiy (2026, arXiv:2607.08630 Conjecture 1; proved in arXiv:2611.32557)"
-      lean: "Arxiv.«2607.08630».balister_gyori_schelp_conjecture"
+      lean: "Arxiv2607_08630.balister_gyori_schelp_conjecture"
       module: "Challenge"
       status: "proved"
-      note: "Exact match to FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean using inlined 𝔽 and 𝔽₂."
+      note: "Exact statement match to Arxiv.«2607.08630».balister_gyori_schelp_conjecture in FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean using canonical namespace Arxiv2607_08630 and inlined 𝔽, 𝔽₂."
 
 acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

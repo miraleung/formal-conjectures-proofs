@@ -2,10 +2,11 @@
 version: v0.4
 project:
   name: Erdős Problem 573 (Disproof)
-  description: Formal Lean 4 disproof of Erdős Problem 573 (`Erdos573.erdos_573` in google-deepmind/formal-conjectures),
-    a problem of Erdős and Simonovits asking whether ex(n; {C_3, C_4}) ~ (n/2)^(3/2). Constructs an infinite
-    family of {C_3, C_4}-free affine-equation graphs over GF(659^(h+1)) with a shared-root reciprocal-label
-    partition whose edge density strictly exceeds (n/2)^(3/2) by a uniform factor > 25001/25000.
+  description: Clean-room Lean 4 disproof of Erdős Problem 573 (`Erdos573.erdos_573` in
+    google-deepmind/formal-conjectures), a problem of Erdős and Simonovits asking whether
+    ex(n; {C_3, C_4}) ~ (n/2)^(3/2). Constructs an infinite family of {C_3, C_4}-free
+    affine-equation graphs over GF(659^(h+1)) with a shared-root 7-label reciprocal partition
+    whose edge count exceeds (25001/25000) * (n/2)^(3/2) for all h >= 1.
   authors:
   - name: Mira Leung
     github: miraleung
@@ -26,20 +27,30 @@ sources:
   - G. Huffman
   - J. Kohlmeyer
   - L. Kruer
+  id: hexagon:2611.00749v1
   type: preprint
-  location: https://www.erdosproblems.com/573
+  location: https://hexagonmath.org/2611.00749v1
   relationship: formalizes
-  note: Disproves ex(n; {C_3, C_4}) ~ (n/2)^(3/2) via an explicit affine construction over GF(659^(h+1))
-    (Howe, Huffman, Kohlmeyer, and Kruer, hexagon:2611.00749v1, 2026; linked via erdosproblems.com/573).
+  license: CC-BY-4.0
+  author_endorsement: not-contacted
+  note: Clean-room Lean 4 formalization of the finite-field affine-equation counterexample over
+    GF(659^(h+1)) disproving ex(n; {C_3, C_4}) ~ (n/2)^(3/2).
+- title: Erdős Problem 573
+  authors:
+  - Thomas Bloom
+  type: website
+  location: https://www.erdosproblems.com/573
+  relationship: background
+  note: Problem statement and historical context for Erdős Problem 573.
 - title: Density of Balanced 3-Partite Graphs without 3-Cycles or 4-Cycles
   authors:
   - Z. Lv
   - M. Lu
   - C. Fang
   type: article
-  location: 'Electronic Journal of Combinatorics 29(4) (2022), #P4.44'
+  location: https://doi.org/10.37236/10958
   relationship: background
-  note: Provides the underlying affine-equation {C_3, C_4}-free graph framework.
+  note: "Electronic Journal of Combinatorics 29(4) (2022), #P4.44; provides the underlying affine-equation {C_3, C_4}-free graph framework."
 - title: Compactness results in extremal graph theory
   authors:
   - Paul Erdős
@@ -57,10 +68,14 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/573.lean
   relationship: builds-on
   note: Disproves Erdos573.erdos_573 from google-deepmind/formal-conjectures.
+- id: https://github.com/Ghuffy1/erdos-573/tree/75b87c642d5800f5ce45564236ecf065820c9eb1
+  relationship: independent
+  note: Independent prior Lean 4 formalization of the same mathematical counterexample by the
+    paper authors; no code was copied or adapted into this clean-room formalization.
 status:
-  scope: Complete sorry-free disproof of Erdos573.erdos_573 using only standard Lean axioms (propext,
-    Classical.choice, Quot.sound). Other solved variants in FormalConjectures/ErdosProblems/573.lean (c4_c5,
-    kst) are out of scope.
+  scope: Complete sorry-free clean-room disproof of Erdos573.erdos_573 using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). Other solved variants in
+    FormalConjectures/ErdosProblems/573.lean (c4_c5, kst) are out of scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -75,24 +90,27 @@ automation:
       wall_time: several hours
       spend_usd: not tracked
       hardware: standard Linux workstation
-    prompting_notes: Finite-field GF(659^(h+1)) affine-equation graph with 47-element multiplicative subgroup
-      and 7-label reciprocal partition.
+    prompting_notes: Clean-room 5-module decomposition over GF(659^(h+1)) with FieldData
+      (order-47 subgroup and 39 internal label pairs), AffineGraph (shared-root affine-equation
+      graph), CycleFree (C_3 and C_4 exclusion), Counting (vertex card (1307r - 1)q and edge
+      lower bound (428875r^2 - 658r)q), and Asymptotics (uniform > 25001/25000 density gap).
   spend_usd: not tracked
-  notes: Human-directed problem selection, decomposition, review, and verification combined with AI-assisted
-    Lean 4 proof drafting.
+  notes: Human-directed problem selection, clean-room decomposition, review, and verification
+    combined with AI-assisted Lean 4 proof drafting.
 fidelity:
   divergences: none known
 review:
   status: self-assessed
   reviewers:
   - Mira Leung
-  notes: Audited locally for exact statement fidelity against FormalConjectures/ErdosProblems/573.lean,
-    zero sorry, and standard Lean axioms only (propext, Classical.choice, Quot.sound); independent kernel
-    verification is established by the Palomar mechanical verification report.
+  notes: Self-assessed for exact statement fidelity against
+    FormalConjectures/ErdosProblems/573.lean, zero sorrys, standard Lean axioms only (propext,
+    Classical.choice, Quot.sound), and clean Lean 4 build (`lake --wfail build Erdos573 Solution`).
+    Mechanical comparator verification is left to Palomar's recorded verification run.
 alignment:
   namespace: Erdos573
   statements:
-  - source: Erdős and Simonovits, Erdős Problem 573
+  - source: Erdős and Simonovits, Erdős Problem 573; Howe, Huffman, Kohlmeyer, and Kruer (hexagon:2611.00749v1)
     lean: Erdos573.erdos_573
     module: Challenge
     status: proved

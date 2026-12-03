@@ -1,5 +1,8 @@
 /-
-Copyright 2026 The Formal Conjectures Authors and Mira Leung.
+Copyright 2026 Kenta Kitamura (KitaKen1).
+Portions from google-deepmind/formal-conjectures, Copyright 2025-2026 The Formal Conjectures Authors.
+Lean v4.35.0-rc2 port and Palomar Comparator packaging by Mira Leung (2026).
+See NOTICE for upstream attribution details.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -20,6 +23,10 @@ public import Mathlib
 
 /-!
 # Proof of Green's Open Problem 25 (Upper Bound)
+
+Ports the Apache-2.0 Lean 4 proof from `KitaKen1/green-25-upper-bound`
+(commit `3a54a688dfc4d7b9c8990bbaeb1a124c075454e4`, Kenta Kitamura) to Lean v4.35.0-rc2
+for Palomar Comparator verification against `Green25.green_25.upper`.
 
 Constructs an explicit coloring of `[N]` into `k(N) = ⌈N^(23/40)⌉ = o(N / log N)` parts
 whose union of restricted sumsets has size strictly less than `N / 10` for all sufficiently

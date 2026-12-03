@@ -32,9 +32,10 @@ the disproved statement `Erdos566.erdos_566` in
 *References:*
 - [erdosproblems.com/566](https://www.erdosproblems.com/566)
 - [EFRS93] Erdős, Faudree, Rousseau and Schelp, _Ramsey size linear graphs_,
-  Combin. Probab. Comput. 2 (1993), 389–399.
-- [HHKK26] Howe, W., Huffman, G., Kohlmeyer, J., and Kruer, L.,
-  _A locally sparse graph with superlinear Ramsey growth_ (2026).
+  Combin. Probab. Comput. 2 (1993), no. 4, 389–399.
+- [HHKK26] Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer,
+  _A locally sparse graph with superlinear Ramsey growth_,
+  Hexagon preprint `hexagon:2611.00786v1` (https://hexagonmath.org/2611.00786v1), November 2026.
 -/
 
 @[expose] public section

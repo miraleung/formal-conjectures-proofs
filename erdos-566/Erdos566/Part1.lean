@@ -1,5 +1,9 @@
 /-
-Copyright 2026 The Formal Conjectures Authors and Mira Leung.
+Copyright 2026 Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer.
+Portions adapted from OpenAI (ten-proofs, CompactnessAndDegeneracy.lean,
+git blob 0e973d50014e8c800af597ef699ef29b81e42fc6, Apache-2.0).
+Lean v4.35.0-rc2 module split and Formal Conjectures packaging by Mira Leung.
+See NOTICE for upstream attribution details.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

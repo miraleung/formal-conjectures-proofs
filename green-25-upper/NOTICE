@@ -1,0 +1,22 @@
+Green's Open Problem 25 (Upper Bound) — Lean v4.35.0-rc2 Port and Palomar Packaging
+
+Substantive Lean 4 formalization ported from:
+  https://github.com/KitaKen1/green-25-upper-bound (commit 3a54a688dfc4d7b9c8990bbaeb1a124c075454e4)
+  Licensed under the Apache License, Version 2.0.
+  Author:
+    Kenta Kitamura (GitHub: KitaKen1).
+  Upstream source files:
+    lean/Green25UpperFC.lean and lean4web/Green25UpperLean4Web.lean.
+
+The canonical problem formulation in Challenge.lean and Green25Upper/Defs.lean
+includes definitions from google-deepmind/formal-conjectures
+(FormalConjectures/GreensOpenProblems/25.lean),
+Copyright 2025-2026 The Formal Conjectures Authors, Apache License 2.0.
+
+Modifications in this package (Mira Leung, 2026):
+  - Ported lean/Green25UpperFC.lean to Lean v4.35.0-rc2 module headers
+    (`module`, `public import`, `@[expose] public section`) and Mathlib
+    v4.35.0-rc2 APIs.
+  - Added Palomar Comparator packaging (Challenge.lean, Solution.lean,
+    Green25Upper/Defs.lean, comparator.json, formalization.yaml) targeting
+    `Green25.green_25.upper` with `k(N) = ⌈N^(23/40)⌉`.

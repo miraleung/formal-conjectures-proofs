@@ -76,8 +76,11 @@ review:
   reviewers:
     - "Mira Leung"
   notes: >-
-    Audited for statement fidelity against FormalConjectures/Paper/ReedOmegaDeltaChi.lean
-    and verified with lake comparator (Lean kernel, NanoDa, and con-ron).
+    Self-assessed for statement fidelity against
+    FormalConjectures/Paper/ReedOmegaDeltaChi.lean, zero sorry, standard Lean
+    axioms only (propext, Classical.choice, Quot.sound), and clean Lean 4 build.
+    Independent kernel and comparator verification is established by Palomar's
+    recorded mechanical verification report.
 
 alignment:
   namespace: "ReedOmegaDeltaChi"

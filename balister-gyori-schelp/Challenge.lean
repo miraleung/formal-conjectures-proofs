@@ -42,7 +42,7 @@ abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
 /-- `𝔽₂ n` is the vector space $\mathbb{F}_2^n$. -/
 abbrev 𝔽₂ (n : ℕ) := 𝔽 2 n
 
-namespace Arxiv.«2607.08630»
+namespace Arxiv2607_08630
 
 /--
 The **Balister–Győri–Schelp conjecture** ([Conjecture 1](https://arxiv.org/pdf/2607.08630#page=6)):
@@ -60,4 +60,4 @@ theorem balister_gyori_schelp_conjecture (s : ℕ) (hs : 2 ≤ s)
       ∀ i, e (i, 0) + e (i, 1) = v i := by
   sorry
 
-end Arxiv.«2607.08630»
+end Arxiv2607_08630

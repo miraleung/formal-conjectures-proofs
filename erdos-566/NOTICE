@@ -1,0 +1,30 @@
+Erdős Problem 566 — Lean v4.35.0-rc2 Port and Palomar Packaging
+
+Substantive Lean 4 formalization ported from:
+  https://github.com/Ghuffy1/erdos-566 (commit ac0b12b5cb264a092ef1cdf6304760dcdc4b6328)
+  Licensed under the Apache License, Version 2.0.
+  Authors designated for equal contribution credit:
+    Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer.
+  Accompanying preprint:
+    A locally sparse graph with superlinear Ramsey growth,
+    Hexagon preprint hexagon:2611.00786v1 (https://hexagonmath.org/2611.00786v1).
+
+Upstream NOTICE retained from Ghuffy1/erdos-566:
+  This project includes adaptations of source from OpenAI's ten-proofs project
+  (https://github.com/openai/ten-proofs), CompactnessAndDegeneracy.lean,
+  git blob 0e973d50014e8c800af597ef699ef29b81e42fc6, Apache License 2.0.
+  OpenAI's ChatGPT assisted with the upstream mathematical development,
+  formalization, verification, exposition, and preparation of Ghuffy1/erdos-566.
+
+The canonical problem formulation in Challenge.lean and Erdos566/Defs.lean
+includes definitions from google-deepmind/formal-conjectures
+(FormalConjectures/ErdosProblems/566.lean and
+FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean),
+Copyright 2025-2026 The Formal Conjectures Authors, Apache License 2.0.
+
+Modifications in this package (Mira Leung, 2026):
+  - Split Erdos566.lean into Erdos566/Part1.lean, Part2.lean, and Part3.lean
+    (each under 10,000 physical lines).
+  - Ported to Lean v4.35.0-rc2 module headers and Mathlib v4.35.0-rc2 APIs.
+  - Added Palomar Comparator packaging (Challenge.lean, Solution.lean,
+    comparator.json, formalization.yaml).

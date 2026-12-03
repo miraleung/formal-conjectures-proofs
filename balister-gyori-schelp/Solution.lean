@@ -23,14 +23,15 @@ import BalisterGyoriSchelp
 /-!
 # Proved Solution
 
-Connects `Arxiv.«2607.08630».balister_gyori_schelp_conjecture` (matching
-`Challenge.lean` and `FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean`)
+Connects `Arxiv2607_08630.balister_gyori_schelp_conjecture` (matching
+`Challenge.lean` and `Arxiv.«2607.08630».balister_gyori_schelp_conjecture` in
+`FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean`)
 to the complete proof in `BalisterGyoriSchelp`.
 -/
 
 @[expose] public section
 
-namespace Arxiv.«2607.08630»
+namespace Arxiv2607_08630
 
 theorem balister_gyori_schelp_conjecture (s : ℕ) (hs : 2 ≤ s)
     (v : Fin (2 ^ (s - 1)) → 𝔽₂ s)
@@ -38,6 +39,6 @@ theorem balister_gyori_schelp_conjecture (s : ℕ) (hs : 2 ≤ s)
     (hv_sum : ∑ i, v i = 0) :
     ∃ e : Fin (2 ^ (s - 1)) × Fin 2 ≃ 𝔽₂ s,
       ∀ i, e (i, 0) + e (i, 1) = v i :=
-  Bridge.prove_bgs s hs v hv_nonzero hv_sum
+  Arxiv.«2607.08630».Bridge.prove_bgs s hs v hv_nonzero hv_sum
 
-end Arxiv.«2607.08630»
+end Arxiv2607_08630

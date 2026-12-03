@@ -31,8 +31,9 @@ forcing the certificate coefficient to be nonzero and hence realizing the desire
 ## Repository Layout
 
 - `Challenge.lean` — small statement-only surface (Mathlib-only imports) declaring
-  `𝔽`, `𝔽₂`, and `Arxiv.«2607.08630».balister_gyori_schelp_conjecture`.
-- `Solution.lean` — connects `Arxiv.«2607.08630».balister_gyori_schelp_conjecture` to the full proof.
+  `𝔽`, `𝔽₂`, and `Arxiv2607_08630.balister_gyori_schelp_conjecture` (canonicalized namespace for
+  `Arxiv.«2607.08630».balister_gyori_schelp_conjecture` per Palomar comparator identifier rules).
+- `Solution.lean` — connects `Arxiv2607_08630.balister_gyori_schelp_conjecture` to the full proof.
 - `BalisterGyoriSchelp/Defs.lean` — shared definitions `𝔽` and `𝔽₂` matching `Challenge.lean`.
 - `BalisterGyoriSchelp/Part1.lean` — squarefree polynomial ring, Pfaffian–determinant identity,
   signed translations, matching certificate, and trace formula.
