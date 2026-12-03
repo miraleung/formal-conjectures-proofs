@@ -60,6 +60,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** Ben Green, *100 open problems* (2024), Problem 25.
+- **Prior work checked & extended:** P. Erdős, A. Sárközy, and V. T. Sós (1989), establishing the previous $N / \log N$ upper bound; I. Z. Ruzsa (2004).
+- **Novelty:** Unknown — while Green's Problem 25 lists $N / \log N$ as the baseline upper bound, no exhaustive search of recent additive combinatorics preprints was performed; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE).

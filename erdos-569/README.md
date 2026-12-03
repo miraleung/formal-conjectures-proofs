@@ -46,6 +46,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** Erdős, Faudree, Rousseau, and Schelp (1993); `erdosproblems.com/569`.
+- **Prior work adapted:** S. Cambie, A. Freschi, P. Morawski, K. Petrova, and A. Pokrovskiy, *Ramsey number of a cycle versus a graph of a given size* (`arXiv:2601.10238`, 2026), alongside Häggkvist's path-bipartite lemma.
+- **Novelty:** Unknown — this is a source-based Lean 4 formalization adapting prior reductions; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`

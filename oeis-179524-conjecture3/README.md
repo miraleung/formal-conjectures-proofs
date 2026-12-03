@@ -60,6 +60,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Provenance & Literature Status
+
+- **Conjecture origin:** Posed by Zhi-Wei Sun (July 1, 2010) in [OEIS A179524](https://oeis.org/A179524) and [arXiv:0911.5665](https://arxiv.org/abs/0911.5665) (*Open Conjectures on Congruences*).
+- **Standard ingredients vs. formalization:** The Lean 4 proof builds on standard ingredients—quadratic reciprocity for $(-5/p) = -1$ (via Mathlib), Clausen's classical 1828 hypergeometric identity and 3rd-order linear ODE, and binomial telescoping—combined with an explicit $\mathrm{Quad5}(\mathbb{F}_p)$ power-series endomorphism argument and a $\bmod p^2$ perturbed Clausen comparison.
+- **Novelty status:** While `arXiv:0911.5665` and `OEIS A179524` state the conjecture without proof, an exhaustive search of subsequent supercongruence literature citing them has not been completed. Mathematical novelty and priority are unknown, and no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the Apache License 2.0 (matching `google-deepmind/formal-conjectures`

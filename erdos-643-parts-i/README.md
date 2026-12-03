@@ -61,6 +61,13 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** Paul Erdős, Problem 643 (`erdosproblems.com/643`).
+- **Prior work adapted:** Z. Füredi (1984) for foundational bounds and $t = 2$; H. Huang, J. Ma, and T. Yang (`arXiv:2609.37744`, 2026) for $t \ge 4$; L. Zhang (`arXiv:2610.34038`, 2026) for $t = 3$; background context from O. Pikhurko and J. Verstraëte (2009).
+- **Y. Liu (2026) citation:** `Challenge.lean` also lists Y. Liu, *Extremal Uniform Hypergraphs with Distinct Unions of Disjoint Edges* (2026) on the same problem; no exhaustive comparison against Y. Liu (2026) has been performed, so its exact mathematical relationship to this formalization is unknown.
+- **Novelty:** Unknown — this project is a source-based Lean 4 formalization adapting prior work across uniformities; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`

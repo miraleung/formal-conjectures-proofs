@@ -43,6 +43,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** Erdős Problem 1066, reported in R. Pollack, *Increasing the minimum distance of a set of points*, J. Combin. Theory Ser. A 40 (1985), 450 (`erdosproblems.com/1066`).
+- **Construction adapted:** A. R. Calderbank, P. J. Cameron, W. M. Kantor, and J. J. Seidel, *Z4-Kerdock codes, orthogonal spreads, and extremal Euclidean line-sets*, Proc. London Math. Soc. (3) 75 (1997), 436–480.
+- **Novelty:** Unknown — no exhaustive search of the extremal geometry or coding-theory literature was performed, so this application may already be known to specialists. No first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE).

@@ -42,6 +42,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** P. Erdős (1974), *Remarks on some problems in number theory*; `erdosproblems.com/820`.
+- **Classical bound adapted:** S. Wigert (1907), *Sur l'ordre de grandeur du nombre des diviseurs d'un entier*, combined with multiplicative-order prime-divisor sieve estimates.
+- **Novelty:** Unknown — no exhaustive search of the analytic number theory literature was performed; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE).

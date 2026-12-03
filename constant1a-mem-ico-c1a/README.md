@@ -62,6 +62,11 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem & benchmark checked:** Terence Tao's Optimization Constants page (`constants/1a.html`), Matolcsi–Vinuesa (2010), and Together AI's `EinsteinArena-new-SOTA` benchmark upper bound (`1.5028628587...`).
+- **Verification note:** Independent kernel checks are established by the Palomar mechanical verification report.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`

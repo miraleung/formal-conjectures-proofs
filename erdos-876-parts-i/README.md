@@ -51,6 +51,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Problem statement:** P. Erdős (1998); J.-M. Deshouillers, P. Erdős, and G. Melfi (1999); `erdosproblems.com/876`.
+- **Prior work adapted:** S. A. Burr and P. Erdős, *Completeness properties of perturbed sequences* (1985), combined with Rademacher digit splitting, Eggleston countability, and a finite-sum Hartman/Griesmer thick-sumset Fourier contradiction.
+- **Novelty:** Unknown — no exhaustive search of the additive combinatorics literature was performed; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`

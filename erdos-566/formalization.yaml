@@ -1,104 +1,101 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)"
-  description: >-
-    Formal Lean 4 disproof of Erdős Problem 566 (`Erdos566.erdos_566` in
-    google-deepmind/formal-conjectures). Shows that there exists a locally
-    sparse graph G (every induced subgraph on k >= 2 vertices has at most
-    2k - 3 edges) which is not Ramsey size linear, following the sampled
-    hypercube, empirical-entropy profile counting, Krawtchouk spectral, and
-    container construction of Howe, Huffman, Kohlmeyer, and Kruer (2026).
+  name: Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)
+  description: Formal Lean 4 disproof of Erdős Problem 566 (`Erdos566.erdos_566` in google-deepmind/formal-conjectures).
+    Shows that there exists a locally sparse graph G (every induced subgraph on k >= 2 vertices has at
+    most 2k - 3 edges) which is not Ramsey size linear, following the sampled hypercube, empirical-entropy
+    profile counting, Krawtchouk spectral, and container construction of Howe, Huffman, Kohlmeyer, and
+    Kruer (2026).
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
-  license: "Apache-2.0"
+  - name: Mira Leung
+    github: miraleung
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
-
+  - name: Mira Leung
+    github: miraleung
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C55", "05D40", "05C35"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C55
+  - 05D40
+  - 05C35
 sources:
-  - title: "A locally sparse graph with superlinear Ramsey growth"
-    authors:
-      - "W. Howe"
-      - "G. Huffman"
-      - "J. Kohlmeyer"
-      - "L. Kruer"
-    type: "preprint"
-    location: "https://www.erdosproblems.com/566"
-    relationship: "formalizes"
-    note: "Disproves Erdős Problem 566 by constructing a 2-degenerate (hence locally sparse) graph with superlinear Ramsey growth via sampled hypercubes and Krawtchouk spectral bounds."
-  - title: "Ramsey size linear graphs"
-    authors:
-      - "Paul Erdős"
-      - "Ralph J. Faudree"
-      - "Cecil C. Rousseau"
-      - "Richard H. Schelp"
-    contributors:
-      - name: "Paul Erdős"
-        role: "problem-proposer"
-      - name: "Ralph J. Faudree"
-        role: "problem-proposer"
-      - name: "Cecil C. Rousseau"
-        role: "problem-proposer"
-      - name: "Richard H. Schelp"
-        role: "problem-proposer"
-    type: "article"
-    location: "Combin. Probab. Comput. 2 (1993), 389-399"
-    relationship: "background"
-    note: "Introduced Ramsey size linear graphs and asked whether every locally sparse graph (e(S) <= 2|S| - 3 for |S| >= 2) is Ramsey size linear."
-
+- title: A locally sparse graph with superlinear Ramsey growth
+  authors:
+  - W. Howe
+  - G. Huffman
+  - J. Kohlmeyer
+  - L. Kruer
+  type: preprint
+  location: https://www.erdosproblems.com/566
+  relationship: formalizes
+  note: Disproves Erdős Problem 566 by constructing a 2-degenerate (hence locally sparse) graph with superlinear
+    Ramsey growth via sampled hypercubes and Krawtchouk spectral bounds.
+- title: Ramsey size linear graphs
+  authors:
+  - Paul Erdős
+  - Ralph J. Faudree
+  - Cecil C. Rousseau
+  - Richard H. Schelp
+  contributors:
+  - name: Paul Erdős
+    role: problem-proposer
+  - name: Ralph J. Faudree
+    role: problem-proposer
+  - name: Cecil C. Rousseau
+    role: problem-proposer
+  - name: Richard H. Schelp
+    role: problem-proposer
+  type: article
+  location: Combin. Probab. Comput. 2 (1993), 389-399
+  relationship: background
+  note: Introduced Ramsey size linear graphs and asked whether every locally sparse graph (e(S) <= 2|S|
+    - 3 for |S| >= 2) is Ramsey size linear.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/566.lean"
-    relationship: "builds-on"
-    note: "Disproves the exact statement Erdos566.erdos_566 from google-deepmind/formal-conjectures."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/566.lean
+  relationship: builds-on
+  note: Disproves the exact statement Erdos566.erdos_566 from google-deepmind/formal-conjectures.
 status:
-  scope: >-
-    Complete sorry-free proof of the disproof Erdos566.erdos_566 using only
-    standard Lean axioms (propext, Classical.choice, Quot.sound).
+  scope: Complete sorry-free proof of the disproof Erdos566.erdos_566 using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models: ["Gemini"]
-      framework: "AI-assisted Lean 4 formalization workflow"
-      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
-      cost:
-        wall_time: "several hours"
-        spend_usd: "not tracked"
-        hardware: "standard Linux workstation"
-      prompting_notes: "Modular decomposition into 2-degenerate parent-system reduction and pair kernels (Part1), finite-profile empirical entropy and Bernoulli sampling union bounds (Part2), and hypercube Fourier/Krawtchouk spectral and container arguments (Part3)."
-  spend_usd: "not tracked"
-  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
-
+  - method: agent
+    models:
+    - Gemini
+    framework: AI-assisted Lean 4 formalization workflow
+    tool_setup: AI-assisted Lean 4 formalization and proof engineering with Mathlib
+    cost:
+      wall_time: several hours
+      spend_usd: not tracked
+      hardware: standard Linux workstation
+    prompting_notes: Modular decomposition into 2-degenerate parent-system reduction and pair kernels
+      (Part1), finite-profile empirical entropy and Bernoulli sampling union bounds (Part2), and hypercube
+      Fourier/Krawtchouk spectral and container arguments (Part3).
+  spend_usd: not tracked
+  notes: Human-directed problem selection, decomposition, review, and verification combined with AI-assisted
+    Lean 4 proof drafting.
 fidelity:
-  divergences: "none known"
-
+  divergences: none known
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Mira Leung"
-  notes: >-
-    Audited for statement fidelity against google-deepmind/formal-conjectures
-    and standard axioms only, and verified with lake comparator (Lean kernel,
-    NanoDa, and con-ron).
-
+  - Mira Leung
+  notes: Audited locally for exact statement fidelity against FormalConjectures/ErdosProblems/566.lean,
+    zero sorry, and standard Lean axioms only (propext, Classical.choice, Quot.sound); independent kernel
+    verification is established by the Palomar mechanical verification report.
 alignment:
-  namespace: "Erdos566"
+  namespace: Erdos566
   statements:
-    - source: "Erdős, Faudree, Rousseau, and Schelp (1993), Erdős Problem 566 (disproof)"
-      lean: "Erdos566.erdos_566"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact negated statement matching FormalConjectures/ErdosProblems/566.lean using inlined SimpleGraph.graphRamsey and SimpleGraph.IsRamseySizeLinear."
-
-acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
+  - source: Erdős, Faudree, Rousseau, and Schelp (1993), Erdős Problem 566 (disproof)
+    lean: Erdos566.erdos_566
+    module: Challenge
+    status: proved
+    note: Exact negated statement matching FormalConjectures/ErdosProblems/566.lean using inlined SimpleGraph.graphRamsey
+      and SimpleGraph.IsRamseySizeLinear.
+acknowledgements: Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate.

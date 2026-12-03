@@ -58,6 +58,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Conjecture origin:** Posed by Zhi-Wei Sun (March 13, 2013) in [OEIS A190969](https://oeis.org/A190969) and [arXiv:1211.1588](https://arxiv.org/abs/1211.1588).
+- **Classical ingredients adapted:** Clausen's hypergeometric square identity (1828), Landen-type differential operators for inert primes in $\mathbb{Q}(\sqrt{-7})$, and explicit CM endomorphisms of the Legendre family with Hensel lifting for split primes.
+- **Novelty:** Unknown — while `arXiv:1211.1588` and `OEIS A190969` state the conjecture without proof, no exhaustive search of subsequent supercongruence literature was performed. No first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`

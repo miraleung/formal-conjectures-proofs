@@ -51,6 +51,12 @@ lake build
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
 
+## Literature Search & Provenance
+
+- **Conjecture origin:** P. N. Balister, E. Győri, and R. H. Schelp (2011), *European J. Combin.* 32(4), 533–537; restated in A. L. Zabokritskiy (`arXiv:2607.08630`, 2026).
+- **Proof source adapted:** A. L. Zabokritskiy, *A Proof of the Balister–Győri–Schelp Conjecture on Perfect Matchings with Prescribed Differences* (`arXiv:2611.32557`, 2026), using Pfaffians, signed translation matrices, spanning-tree expansions, and 2-adic valuation parity.
+- **Novelty:** Source-based Lean 4 formalization; no first-presentation or priority claim is made.
+
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (matching `google-deepmind/formal-conjectures`
