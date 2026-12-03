@@ -14,10 +14,16 @@ $$e(i, 0) + e(i, 1) = v_i \qquad (\forall i \in \operatorname{Fin}(2^{s-1})).$$
 
 ## Proof Idea
 
+This repository formalizes the proof of Aryeh Lev Zabokritskiy (Yohananov),
+*A Proof of the Balister–Győri–Schelp Conjecture on Perfect Matchings with Prescribed Differences*
+([arXiv:2611.32557](https://arxiv.org/abs/2611.32557)), resolving the conjecture of Balister, Győri,
+and Schelp ([European J. Combin. 32(4), 533–537, 2011](https://doi.org/10.1016/j.ejc.2010.11.008);
+stated as Conjecture 1 in [arXiv:2607.08630](https://arxiv.org/abs/2607.08630)).
+
 The proof encodes perfect matchings with prescribed differences inside the squarefree polynomial
 ring $\mathbb{Q}[t_1, \dots, t_M]/(t_1^2, \dots, t_M^2)$ via a signed-translation Pfaffian
-certificate (`Part1`). Using signed translation matrices and an even-flag factorization (`Part2`),
-the logarithm/trace expansion is expressed as a sum over spanning trees and forests with controlled
+certificate (`Part1`). Using signed translation matrices and an even-flag adapted basis (`Part2`),
+the logarithm/trace expansion is expressed as a sum over binary trees and forests with controlled
 $2$-adic valuations (`Part3`). A parity and base-count analysis (`Part4`) shows that the unique
 minimizing partition has strictly smaller $2$-adic valuation than all other partitions (`Bridge`),
 forcing the certificate coefficient to be nonzero and hence realizing the desired matching.
@@ -30,8 +36,8 @@ forcing the certificate coefficient to be nonzero and hence realizing the desire
 - `BalisterGyoriSchelp/Defs.lean` — shared definitions `𝔽` and `𝔽₂` matching `Challenge.lean`.
 - `BalisterGyoriSchelp/Part1.lean` — squarefree polynomial ring, Pfaffian–determinant identity,
   signed translations, matching certificate, and trace formula.
-- `BalisterGyoriSchelp/Part2.lean` — signed translation matrices and even-flag factorization.
-- `BalisterGyoriSchelp/Part3.lean` — spanning trees, tree sums, forests, and $2$-adic valuations.
+- `BalisterGyoriSchelp/Part2.lean` — signed translation matrices and even-flag adapted basis.
+- `BalisterGyoriSchelp/Part3.lean` — binary trees, tree sums, forests, and $2$-adic valuations.
 - `BalisterGyoriSchelp/Part4.lean` — pair lemmas, step parity, and base count parity.
 - `BalisterGyoriSchelp/Bridge.lean` — combines Parts 1–4 into `Arxiv.«2607.08630».Bridge.prove_bgs`.
 - `comparator.json` & `scripts/verify-comparator.sh` — Palomar Comparator configuration and
@@ -50,12 +56,6 @@ lake build
 
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
-
-## Literature Search & Provenance
-
-- **Conjecture origin:** P. N. Balister, E. Győri, and R. H. Schelp (2011), *European J. Combin.* 32(4), 533–537; restated in A. L. Zabokritskiy (`arXiv:2607.08630`, 2026).
-- **Proof source adapted:** A. L. Zabokritskiy, *A Proof of the Balister–Győri–Schelp Conjecture on Perfect Matchings with Prescribed Differences* (`arXiv:2611.32557`, 2026), using Pfaffians, signed translation matrices, spanning-tree expansions, and 2-adic valuation parity.
-- **Novelty:** Source-based Lean 4 formalization; no first-presentation or priority claim is made.
 
 ## License
 

@@ -20,11 +20,15 @@ Assuming such an infinite subset-sum-free set $A$ exists:
    disjoint pieces $(U, B_1, B_2, R, C_{\mathrm{irr}})$ providing full modular coverage, two
    syndetic subset-sum sets, an infinite remainder $R$, and an infinite irrational-killing set
    $C_{\mathrm{irr}}$.
-2. **Hartman / Griesmer thick-sumset contradiction (`Erdos876PartB`)**: constructing finite
-   probability weights on $\mathrm{subsetSums}(U)$ (killing rational frequencies) and
-   $\mathrm{subsetSums}(C_{\mathrm{irr}})$ (killing irrational frequencies) and applying a
-   self-contained finite-sum Parseval / Griesmer lemma forces $\mathrm{subsetSums}(B \cap (0, r))$
-   to hit elements of $R$, contradicting `IsSubsetSumFree B`.
+2. **Hartman / Griesmer thick-sumset contradiction (`Erdos876PartB`)**: adapting the
+   strong-completeness Fourier/Hartman machinery of Steve Fan (`arXiv:2607.14071`, Lemma 2.6),
+   we construct finite probability weights on $\mathrm{subsetSums}(U)$ (killing rational
+   frequencies) and $\mathrm{subsetSums}(C_{\mathrm{irr}})$ (killing irrational frequencies) and
+   apply a self-contained finite-sum Parseval / Griesmer thickness lemma to force
+   $\mathrm{subsetSums}(B \cap (0, r))$ to hit elements of $R$, contradicting `IsSubsetSumFree B`.
+
+See `formalization.yaml` for full bibliographic references and provenance notes (no
+first-presentation or priority claim is made).
 
 ## Repository Layout
 
@@ -50,12 +54,6 @@ lake build
 
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://submit.palomar-registry.org/.
-
-## Literature Search & Provenance
-
-- **Problem statement:** P. Erdős (1998); J.-M. Deshouillers, P. Erdős, and G. Melfi (1999); `erdosproblems.com/876`.
-- **Prior work adapted:** S. A. Burr and P. Erdős, *Completeness properties of perturbed sequences* (1985), combined with Rademacher digit splitting, Eggleston countability, and a finite-sum Hartman/Griesmer thick-sumset Fourier contradiction.
-- **Novelty:** Unknown — no exhaustive search of the additive combinatorics literature was performed; no first-presentation or priority claim is made.
 
 ## License
 

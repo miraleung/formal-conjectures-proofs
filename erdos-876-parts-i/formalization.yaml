@@ -1,112 +1,183 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: v0.4
+version: "v0.4"
+
 project:
-  name: Erdős Problem 876, Part (i) (Disproof)
-  description: Formal Lean 4 disproof of Erdős Problem 876, part (i) (`Erdos876.erdos_876.parts.i` in
-    google-deepmind/formal-conjectures). Proves that no infinite subset-sum-free set A = {a_1 < a_2 <
-    ...} of positive integers can satisfy a_{n+1} - a_n < n for all sufficiently large n. Combines modular
-    subset-sum covers, finite divisibility reduction, dyadic growth and irrational-angle L1 divergence,
-    Rademacher binary-digit splits, Eggleston countability, Burr-Erdős syndeticity, and a self-contained
-    Hartman/Griesmer thick-sumset Fourier contradiction.
+  name: "Erdős Problem 876, Part (i) (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdős Problem 876, part (i)
+    (`Erdos876.erdos_876.parts.i` in google-deepmind/formal-conjectures). Proves
+    that no infinite subset-sum-free set A = {a_1 < a_2 < ...} of positive
+    integers can satisfy a_{n+1} - a_n < n for all sufficiently large n.
+    Adapts Steve Fan's strong-completeness Fourier/Hartman machinery
+    (arXiv:2607.14071), John T. Griesmer's thick-sumset framework, H. G.
+    Eggleston's countability lemma, and Burr-Erdős syndeticity, combined with
+    modular subset-sum covers, finite divisibility reduction, dyadic growth and
+    irrational-angle L1 divergence, and Rademacher binary-digit splits.
   authors:
-  - name: Mira Leung
-    github: miraleung
-  license: Apache-2.0
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+    - name: "Mira Leung"
+      github: "miraleung"
+
 classification:
-  arxiv:
-  - math.NT
-  - math.CO
-  msc2020:
-  - 11B13
-  - 11B75
-  - 11K70
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75", "11K70"]
+
 sources:
-- title: Completeness properties of perturbed sequences
-  authors:
-  - Stefan A. Burr
-  - Paul Erdős
-  type: article
-  location: J. Number Theory 20 (1985), 119-133
-  relationship: adapts
-  note: 'Adapts Burr-Erdős syndeticity/completeness methods together with Rademacher binary-digit splitting,
-    Eggleston countability, and a finite-sum Hartman/Griesmer thick-sumset Fourier argument to disprove
-    Erdos876.erdos_876.parts.i. Literature search and novelty status: checked erdosproblems.com/876, Erdős
-    (1998), and Deshouillers-Erdős-Melfi (1999). No exhaustive search of the additive combinatorics literature
-    was performed, so novelty is explicitly unknown and no first-presentation or priority claim is made.'
-- title: Erdős Problem 876
-  authors:
-  - Paul Erdős
-  contributors:
-  - name: Paul Erdős
-    role: problem-proposer
-  type: website
-  location: https://www.erdosproblems.com/876
-  relationship: background
-  note: Part (i) asks whether an infinite subset-sum-free set A can satisfy a_{n+1} - a_n < n for all
-    large n.
-- title: Some of my new and almost new problems and results in combinatorial number theory
-  authors:
-  - Paul Erdős
-  type: article
-  location: Number theory (Eger, 1996), de Gruyter (1998), 169-180
-  relationship: background
-  note: Poses the gap question a_{n+1} - a_n < n for sum-free sequences.
-- title: On a question about sum-free sequences
-  authors:
-  - Jean-Marc Deshouillers
-  - Paul Erdős
-  - Giuseppe Melfi
-  type: article
-  location: Discrete Math. 200 (1999), 49-54
-  relationship: background
-  note: Constructs sum-free sequences with a_{n+1}/a_n -> 1 and a_n << n^{3+δ}.
+  - title: "Strongly complete sets and a conjecture of Erdős"
+    authors:
+      - "Steve Fan"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.14071"
+    relationship: "adapts"
+    note: >-
+      Adapts Fan's strong-completeness partition-and-Fourier architecture—specifically
+      the Hartman-uniformly-distributed irrational-frequency killer construction
+      (Fan, Lemma 2.6, formalized in Erdos876PartsI/Proof.lean) combined with
+      modular rational killing and a thick-sumset contradiction—together with a
+      finite divisibility reduction, polynomial dyadic-growth lower bound, and
+      Rademacher binary-digit splitting to disprove Erdős Problem 876, part (i).
+      Literature search and novelty status: we checked erdosproblems.com/876,
+      Erdős (1962, 1998), Burr-Erdős (1981), Deshouillers-Erdős-Melfi (1999),
+      Eggleston (1952), Griesmer (2012, 2026), Fan (arXiv:2607.14071), and
+      recent sum-free gap literature including Samuel Korsky's independent
+      late-2026 preprint (hexagon:2612.00286v1), which also resolves Erdős
+      Problem 876 negatively via an integral criterion. An exhaustive search of
+      all literature has not been performed; novelty is not claimed, and no
+      first-presentation or priority claim is made.
+  - title: "Discrete sumsets with one large summand"
+    authors:
+      - "John T. Griesmer"
+    type: "article"
+    location: "Forum of Mathematics, Sigma 14 (2026), e56 (arXiv:2507.10512)"
+    relationship: "adapts"
+    note: >-
+      Adapts Griesmer's thick-sumset / Hartman-uniform-distribution Fourier
+      framework (see also Griesmer, Sumsets of dense sets and sparse sets,
+      Israel J. Math. 190 (2012), 229-252) as a self-contained finite-sum
+      Parseval thickness lemma (griesmer_thick_interval) showing that the sumset
+      of a syndetic set and the support of a Hartman sequence contains long
+      intervals.
+  - title: "Sets of fractional dimensions which occur in some problems of number theory"
+    authors:
+      - "H. G. Eggleston"
+    type: "article"
+    location: "Proc. London Math. Soc. (2) 54 (1952), 42-93"
+    relationship: "adapts"
+    note: >-
+      Adapts Eggleston's countability argument to prove that H2(V) = {theta :
+      sum_{v in V} ||v * theta||^2 < infty} is countable whenever V meets every
+      sufficiently large dyadic interval (countable_H2_of_dyadic_nonempty).
+  - title: "Completeness properties of perturbed sequences"
+    authors:
+      - "Stefan A. Burr"
+      - "Paul Erdős"
+    type: "article"
+    location: "J. Number Theory 13 (1981), no. 4, 446-455"
+    relationship: "adapts"
+    note: >-
+      Adapts the Burr-Erdős prefix-sum completeness/syndeticity criterion to
+      prove that subsetSums S is syndetic whenever S contains at least two
+      elements in every sufficiently large dyadic interval
+      (burr_erdos_prefix_approx, syndetic_subsetSums_of_two_per_dyadic).
+  - title: "An Integral Criterion for Gaps in Sum-Free Sequences"
+    authors:
+      - "Samuel Korsky"
+    type: "preprint"
+    location: "hexagon:2612.00286v1"
+    relationship: "background"
+    note: >-
+      Independent late-2026 preprint establishing an integral criterion for gaps
+      in infinite sum-free sequences that also resolves Erdős Problem 876,
+      part (i) negatively. This formalization was developed independently via
+      the Fan-Griesmer-Hartman completeness route rather than Korsky's integral
+      criterion, and makes no priority or first-presentation claim.
+  - title: "Erdős Problem 876"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/876"
+    relationship: "background"
+    note: "Part (i) asks whether an infinite subset-sum-free set A can satisfy a_{n+1} - a_n < n for all large n."
+  - title: "Some remarks on number theory. III"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Mat. Lapok 13 (1962), 28-38"
+    relationship: "background"
+    note: "Cited as [Er62c] in Challenge.lean; proves that infinite sum-free sets have asymptotic density zero and initiates the study of their growth and gaps."
+  - title: "Some of my new and almost new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Number theory (Eger, 1996), de Gruyter (1998), 169-180"
+    relationship: "background"
+    note: "Cited as [Er98] in Challenge.lean; poses the gap question a_{n+1} - a_n < n for sum-free sequences."
+  - title: "On a question about sum-free sequences"
+    authors:
+      - "Jean-Marc Deshouillers"
+      - "Paul Erdős"
+      - "Giuseppe Melfi"
+    type: "article"
+    location: "Discrete Math. 200 (1999), 49-54"
+    relationship: "background"
+    note: "Cited as [DEM99] in Challenge.lean; constructs sum-free sequences with a_{n+1}/a_n -> 1 and a_n << n^{3+δ}."
+
 related_formalizations:
-- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/876.lean
-  relationship: builds-on
-  note: Disproves Erdos876.erdos_876.parts.i from google-deepmind/formal-conjectures.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/876.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos876.erdos_876.parts.i from google-deepmind/formal-conjectures."
+
 status:
-  scope: Complete sorry-free disproof of Erdos876.erdos_876.parts.i using only standard Lean axioms (propext,
-    Classical.choice, Quot.sound). Part (ii) and variants in FormalConjectures/ErdosProblems/876.lean
-    are out of scope.
+  scope: >-
+    Complete sorry-free disproof of Erdos876.erdos_876.parts.i using only
+    standard Lean axioms (propext, Classical.choice, Quot.sound). Part (ii)
+    and variants in FormalConjectures/ErdosProblems/876.lean are out of scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
+
 automation:
   methods:
-  - method: agent
-    models:
-    - Gemini
-    framework: AI-assisted Lean 4 formalization workflow
-    tool_setup: AI-assisted Lean 4 formalization and proof engineering with Mathlib
-    cost:
-      wall_time: several hours
-      spend_usd: not tracked
-      hardware: standard Linux workstation
-    prompting_notes: Decomposed into five-way partition (modular cover, divisibility reduction, dyadic
-      growth, Rademacher splits, Eggleston countability, Burr-Erdős syndeticity) and Hartman-measure /
-      Griesmer thick-sumset contradiction.
-  spend_usd: not tracked
-  notes: Human-directed problem selection, decomposition, review, and verification combined with AI-assisted
-    Lean 4 proof drafting.
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Decomposed into five-way partition (modular cover, divisibility reduction, dyadic growth, Rademacher splits, Eggleston countability, Burr-Erdős syndeticity) and Hartman-measure / Griesmer thick-sumset contradiction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
+
 fidelity:
-  divergences: none known
+  divergences: "none known"
+
 review:
-  status: self-assessed
+  status: "self-assessed"
   reviewers:
-  - Mira Leung
-  notes: Audited locally for exact statement fidelity against FormalConjectures/ErdosProblems/876.lean,
-    zero sorry, and standard Lean axioms only (propext, Classical.choice, Quot.sound); independent kernel
-    verification is established by the Palomar mechanical verification report.
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/876.lean),
+    zero sorry declarations in Solution.lean and Erdos876PartsI/, standard Lean
+    axioms only (propext, Classical.choice, Quot.sound), and local Lean 4 build
+    success. Independent kernel verification is left to Palomar's recorded
+    mechanical verification report.
+
 alignment:
-  namespace: Erdos876
+  namespace: "Erdos876"
   statements:
-  - source: Erdős Problem 876, part (i) (negative answer)
-    lean: Erdos876.erdos_876.parts.i
-    module: Challenge
-    status: proved
-    note: Exact match to the negated question statement Erdos876.erdos_876.parts.i using subsetSums, IsSubsetSumFree,
-      and gap.
-acknowledgements: Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate.
+    - source: "Erdős Problem 876, part (i) (negative answer)"
+      lean: "Erdos876.erdos_876.parts.i"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the negated question statement Erdos876.erdos_876.parts.i using subsetSums, IsSubsetSumFree, and gap."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
