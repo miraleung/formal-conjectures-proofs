@@ -22,9 +22,22 @@ classification:
   msc2020: ["52C10", "05C69"]
 
 sources:
-  - title: "Finite-field spherical two-distance disproof of the higher-dimensional Erdős Problem 1066"
-    type: "original-proof"
-    relationship: "other"
+  - title: "Z4-Kerdock codes, orthogonal spreads, and extremal Euclidean line-sets"
+    authors:
+      - "A. R. Calderbank"
+      - "P. J. Cameron"
+      - "W. M. Kantor"
+      - "J. J. Seidel"
+    type: "article"
+    location: "Proc. London Math. Soc. (3) 75 (1997), no. 2, 436-480"
+    relationship: "adapts"
+    note: >-
+      Adapts the finite-field GF(2^(2t+1)) trace-character spherical two-distance / Kerdock-type
+      real mutually unbiased basis construction together with a negative-inner-product simplex
+      independence bound to disprove Erdos1066.erdos_1066.variants.higher_dim. No exhaustive
+      literature search has been performed, so novelty of applying this construction to Erdős
+      Problem 1066 against the full literature is unknown and no first-presentation or priority
+      claim is made.
   - title: "Increasing the minimum distance of a set of points"
     authors:
       - "Richard Pollack"
@@ -54,12 +67,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Finite-field GF(2^(2t+1)) trace construction embedded in Euclidean space with inner-product independence bound."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

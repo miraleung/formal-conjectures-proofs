@@ -29,7 +29,7 @@ sources:
       - "Tao Zhang"
     type: "preprint"
     location: "https://arxiv.org/abs/2607.15632"
-    relationship: "primary"
+    relationship: "formalizes"
     note: "Constructs an explicit 60-point spectral non-tiling subset of Z_60 x Z_12 (Section 4) and proves a finite-to-infinite transference theorem (Proposition 2.1) yielding a bounded spectral non-tiling union of unit squares in R^2."
   - title: "Commuting self-adjoint partial differential operators and a group theoretic problem"
     authors:
@@ -62,12 +62,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Modular decomposition into the analytic square-union bridge in R^2, the explicit 60-point spectral non-tiling construction in Z_60 x Z_12, and the quantitative finite-to-infinite block-lift transference theorem."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

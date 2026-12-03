@@ -25,6 +25,11 @@ sources:
   - title: "Sieve and divisor-bound upper estimate for K(n) in Erdős Problem 820"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof combining multiplicative-order prime-divisor sieve estimates with
+      an explicit Wigert-type asymptotic divisor bound. No exhaustive literature search has been
+      performed, so novelty against prior print or preprint literature is unknown and no
+      first-presentation or priority claim is made.
   - title: "Remarks on some problems in number theory"
     authors:
       - "Paul Erdős"
@@ -54,12 +59,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Sieve bound K(n) <= exp(50 * tau(n) * (log n)^2) combined with the Wigert-type asymptotic divisor bound tau(n) <= exp((log 2 + delta) * log n / log log n)."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

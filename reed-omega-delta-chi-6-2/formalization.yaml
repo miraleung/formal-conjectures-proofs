@@ -58,12 +58,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into maximal bipartite subgraph optimality, two odd-cycle forests, contact bounds, degree-2 Haxell independent transversal, and compactness."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

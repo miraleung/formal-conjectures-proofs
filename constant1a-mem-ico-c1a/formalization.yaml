@@ -74,12 +74,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted step-function optimization, Kronecker packing, and Lean 4 formalization with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Combined discrete step-function optimization (30,000 bins) with block-packed base-2^76 Kronecker polynomial verification and a measure-theoretic tent-kernel reduction."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, certificate design, review, and verification combined with AI-assisted Lean 4 proof drafting."

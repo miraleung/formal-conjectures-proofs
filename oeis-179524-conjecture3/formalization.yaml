@@ -65,12 +65,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into quadratic ring Quad5 and Legendre symbol (-5/p) = -1, formal power series endomorphism vanishing mod p, perturbed Clausen 3rd-order ODE identity mod p^2, and binomial telescoping bridge."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

@@ -27,6 +27,12 @@ sources:
   - title: "Clausen-identity and CM-endomorphism proof of Zhi-Wei Sun's OEIS A190969 mod p^2 supercongruence"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof combining Clausen's classical hypergeometric identity, Landen-type
+      differential operators for inert primes in Q(sqrt(-7)), and explicit CM endomorphisms of the
+      Legendre elliptic curve family with Hensel lifting for split primes. No exhaustive literature
+      search has been performed, so novelty against prior print or preprint literature on
+      Ramanujan-type supercongruences is unknown and no first-presentation or priority claim is made.
   - title: "Conjectures involving primes and quadratic forms"
     authors:
       - "Zhi-Wei Sun"
@@ -61,12 +67,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into small primes (p = 3, 5, 7), quadratic extension Q(sqrt(-7)), Clausen polynomial identity, inert-prime Landen operator proof, Euclidean ring Z[(1+sqrt(-7))/2], explicit CM endomorphisms, palindromic duality, and Hensel-lifted split-prime congruence."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

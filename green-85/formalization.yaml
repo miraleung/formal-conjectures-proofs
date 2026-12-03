@@ -36,7 +36,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/85.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Disproves the exact statement Green85.green_85."
 
 status:

@@ -27,6 +27,11 @@ sources:
   - title: "Squarefree-polynomial Pfaffian and 2-adic valuation proof of the Balister–Győri–Schelp conjecture"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof via squarefree-polynomial Pfaffian-determinant identities, signed
+      translation matrices, spanning-tree/forest expansions, and 2-adic valuation parity analysis.
+      No exhaustive literature search has been performed, so novelty against prior print or preprint
+      literature is unknown and no first-presentation or priority claim is made.
   - title: "Coloring vertices and edges of a graph by nonempty subsets of a set"
     authors:
       - "Paul N. Balister"
@@ -68,12 +73,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Modular decomposition into squarefree polynomial Pfaffian identities (Part1), signed translation even-flag algebra (Part2), tree/forest expansions and 2-adic valuations (Part3), parity base counts (Part4), and final bridge assembly."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

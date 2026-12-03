@@ -31,7 +31,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/248123.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Proves the exact statement OeisA248123.conjecture."
 
 status:

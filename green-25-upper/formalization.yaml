@@ -28,6 +28,11 @@ sources:
   - title: "Linear F_2-coloring and 8-bit carry-tree fractional-moment upper bound for Green's Open Problem 25"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof combining linear F_2-colorings, XOR-to-ternary digit multiplicity,
+      and an 8-bit carry-tree fractional-moment histogram certificate. No exhaustive literature
+      search has been performed, so novelty against prior print or preprint literature is unknown
+      and no first-presentation or priority claim is made.
   - title: "100 open problems"
     authors:
       - "Ben Green"
@@ -75,12 +80,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into carry-tree fractional moments, XOR-to-ternary digit multiplicity, linear F_2-coloring collision averaging, 8-bit certified histogram contraction, dyadic and arbitrary-N prefix restriction, and asymptotic o(N / log N) verification."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

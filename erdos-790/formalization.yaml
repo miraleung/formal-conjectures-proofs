@@ -64,12 +64,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation"
+        hardware: "standard Linux workstation"
       prompting_notes: "Dyadic binning and cut-distance decomposition for distinct-subset-sum-free subsets."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."

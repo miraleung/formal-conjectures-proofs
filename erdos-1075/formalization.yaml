@@ -31,7 +31,7 @@ sources:
       - "Qiyuan Gu"
     type: "article"
     location: "https://arxiv.org/abs/2611.01428"
-    relationship: "primary"
+    relationship: "formalizes"
     note: "Provides the explicit 5-uniform hypergraphs G_n, Lagrangian upper bound (Lemmas 4, 5, 6 and Proposition 2), and unbalanced blow-up counterexamples B_{n,M} formalized here (hexagon:2611.01428v1)."
   - title: "On extremal problems of graphs and generalized graphs"
     authors:
@@ -68,12 +68,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Structured decomposition into Gu's Lemma 4 (telescoping potential psi), Lemma 5 (two-sequence quadratic-defect bound), Lemma 6 (linear polynomial bound), Proposition 2 (cyclic-to-linear reduction), and the 5-uniform blow-up construction B_{n,M}."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

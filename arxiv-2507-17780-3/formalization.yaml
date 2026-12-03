@@ -42,7 +42,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2507.17780/3.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Disproves the exact statement Arxiv.«2507.17780».tx_graffiti_conjecture_3."
 
 status:

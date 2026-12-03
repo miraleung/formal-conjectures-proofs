@@ -28,6 +28,11 @@ sources:
   - title: "Five-way partition and Griesmer thick-sumset disproof of Erdős Problem 876, part (i)"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 disproof combining Rademacher binary-digit splitting, Eggleston
+      countability, Burr-Erdős syndeticity, and a finite-sum Hartman/Griesmer thick-sumset Fourier
+      argument. No exhaustive literature search has been performed, so novelty against prior print
+      or preprint literature is unknown and no first-presentation or priority claim is made.
   - title: "Erdős Problem 876"
     authors:
       - "Paul Erdős"
@@ -73,12 +78,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into five-way partition (modular cover, divisibility reduction, dyadic growth, Rademacher splits, Eggleston countability, Burr-Erdős syndeticity) and Hartman-measure / Griesmer thick-sumset contradiction."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

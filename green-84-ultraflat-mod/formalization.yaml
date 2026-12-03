@@ -24,9 +24,29 @@ classification:
   msc2020: ["11L40", "11B13", "42A05"]
 
 sources:
-  - title: "Bose-Chowla discrete-log construction and Stepanov proof of Katz's bound for Green's Open Problem 84 (modular ultraflat variant)"
-    type: "original-proof"
-    relationship: "other"
+  - title: "An estimate for character sums"
+    authors:
+      - "Nicholas M. Katz"
+    type: "article"
+    location: "J. Amer. Math. Soc. 2 (1989), no. 2, 197-200"
+    relationship: "adapts"
+    note: >-
+      Adapts Katz's 2 * sqrt(p) character-sum estimate on affine lines in finite field extensions
+      (proved self-containedly here via Stepanov's polynomial method) to bound the nontrivial
+      modular Fourier coefficients of discrete-logarithm subsets. Novelty of combining this bound
+      with the Bose-Chowla construction for Green's Problem 84 against the full mathematical
+      literature has not been exhaustively verified (unknown whether this argument has appeared
+      previously in print; no first-presentation or priority claim is made).
+  - title: "Theorems in the additive theory of numbers"
+    authors:
+      - "R. C. Bose"
+      - "S. Chowla"
+    type: "article"
+    location: "Comment. Math. Helv. 37 (1962/63), 141-147"
+    relationship: "adapts"
+    note: >-
+      Adapts the Bose-Chowla discrete-logarithm construction of subsets of Z/(p^3 - 1)Z from
+      affine lines in F_{p^3} to obtain sets A_q of size p ~ q^(1/3).
   - title: "100 open problems"
     authors:
       - "Ben Green"
@@ -37,13 +57,6 @@ sources:
     location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.84"
     relationship: "background"
     note: "Problem 84 asks whether there exist infinitely many moduli q and subsets A subset Z/qZ of size ~ q^(1/3) with all nontrivial Fourier coefficients O(q^(1/6))."
-  - title: "An estimate for character sums"
-    authors:
-      - "Nicholas M. Katz"
-    type: "article"
-    location: "J. Amer. Math. Soc. 2 (1989), no. 2, 197-200"
-    relationship: "background"
-    note: "Provides the 2 * sqrt(p) character sum estimate on affine lines in finite field extensions, proved here via Stepanov's polynomial method."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/84.lean"
@@ -64,12 +77,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Iterative decomposition into Stepanov's method, Euler-Newton identities, Gauss sums, splitting-field trace bridge, and Katz's character sum bound."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."

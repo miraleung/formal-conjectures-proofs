@@ -27,6 +27,11 @@ sources:
   - title: "Sharp Ramsey size-linearity constant R(C_{2k+1}, H) <= (2k + 1) m for Erdős Problem 569"
     type: "original-proof"
     relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof combining standard coloring/path-containment builders, Häggkvist's
+      path-vs-complete-bipartite lemma, Cambie-Freschi structural reductions, and second-neighborhood
+      degree estimates. No exhaustive literature search has been performed, so novelty against prior
+      print or preprint literature is unknown and no first-presentation or priority claim is made.
   - title: "Erdős Problem 569"
     authors:
       - "Paul Erdős"
@@ -66,12 +71,12 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Jetski"
+      framework: "AI-assisted Lean 4 formalization workflow"
       tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
-        hardware: "Cloudtop workstation and burst capsules"
+        hardware: "standard Linux workstation"
       prompting_notes: "Decomposed into coloring/path-containment helpers, Häggkvist's lemma, Cambie-Freschi reductions, second-neighborhood estimates, and main induction on m."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
