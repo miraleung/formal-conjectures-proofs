@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1173.erdos_1173"
+  ],
+  "definition_names": [
+    "Cardinal.GCH",
+    "Erdos1173.IsSetMapping",
+    "Erdos1173.IsFreeSet"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

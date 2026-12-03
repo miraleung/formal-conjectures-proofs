@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Erdős Problem 1173 under GCH (Set Mappings on ω_{ω+1})"
+  description: "Formal Lean 4 disproof of Erdős–Hajnal Problem 1173 (`Erdos1173.erdos_1173` in google-deepmind/formal-conjectures). Under GCH (in fact 2^{ℵ_ω} = ℵ_{ω+1}), constructs a self-avoiding set mapping f : ω_{ω+1} -> [ω_{ω+1}]^{<= ℵ_ω} with pairwise intersections of size < ℵ_ω that admits no free set of cardinality ℵ_{ω+1}."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03E05", "03E50"]
+
+sources:
+  - title: "A set mapping with small intersections and no large free set"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    type: "preprint"
+    location: "https://hexagonmath.org/2611.00784"
+    relationship: "formalizes"
+    note: "Constructs under 2^μ = μ^+ (for uncountable μ of countable cofinality) a set mapping on μ^+ with almost-disjoint values and no free set of size μ^+, resolving Erdős–Hajnal Problem 1173 under GCH."
+  - title: "Unsolved and solved problems in set theory"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "András Hajnal"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/1173"
+    relationship: "background"
+    note: "Poses Erdős–Hajnal Problem 1173 ([EH74])."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1173.lean"
+    relationship: "formalizes"
+    note: "Proves the exact negated statement Erdos1173.erdos_1173 under GCH."
+
+status:
+  scope: "Complete sorry-free Lean 4 disproof of Erdős Problem 1173 under GCH using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos1173"
+  statements:
+    - source: "Erdős–Hajnal (1974), Problem 1173"
+      lean: "Erdos1173.erdos_1173"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching FormalConjectures/ErdosProblems/1173.lean (disproved under GCH)."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
