@@ -33,10 +33,14 @@ sources:
     note: >-
       Adapts Katz's 2 * sqrt(p) character-sum estimate on affine lines in finite field extensions
       (proved self-containedly here via Stepanov's polynomial method) to bound the nontrivial
-      modular Fourier coefficients of discrete-logarithm subsets. Novelty of combining this bound
-      with the Bose-Chowla construction for Green's Problem 84 against the full mathematical
-      literature has not been exhaustively verified (unknown whether this argument has appeared
-      previously in print; no first-presentation or priority claim is made).
+      modular Fourier coefficients of discrete-logarithm subsets. Literature search and novelty
+      status: we checked Ben Green's "100 open problems" (2024, Problem 84), Bose-Chowla (1962/63),
+      Katz (1989), and standard ultraflat/Littlewood polynomial literature (Kahane 1980,
+      Bombieri-Bourgain 2009). While no published proof of this exact q = p^3 - 1 modular O(q^{1/6})
+      variant was located in those sources, an exhaustive search of all analytic number theory
+      literature has not been performed; novelty is explicitly unknown (both ingredients are
+      classical and the combination may be known to specialists), and no first-presentation or
+      priority claim is made.
   - title: "Theorems in the additive theory of numbers"
     authors:
       - "R. C. Bose"

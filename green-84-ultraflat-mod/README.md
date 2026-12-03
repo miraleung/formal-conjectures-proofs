@@ -25,8 +25,15 @@ pulls back to a nontrivial multiplicative character $\chi$ of $\mathbb{F}_{p^3}^
 $$\left|\sum_{a \in A_q} e\!\left(\frac{ar}{q}\right)\right|
 = \left|\sum_{x \in \mathbb{F}_p} \chi(x + g)\right| \le 2\sqrt{p} \le 3 q^{1/6}$$
 
-by Katz's character sum estimate, proved self-containedly here via Stepanov's auxiliary polynomial
-method, Euler–Newton power sums, Gauss sums, and splitting-field trace identities.
+by Katz's character sum estimate, proved self-containedly here via Stepanov's method, Euler–Newton power sums, Gauss sums, and splitting-field trace identities.
+
+## Literature Search & Provenance
+
+- **Problem statement:** Ben Green, *100 open problems* (2024), Problem 84.
+- **Construction adapted:** R. C. Bose and S. Chowla, *Theorems in the additive theory of numbers*, Comment. Math. Helv. 37 (1962/63), 141–147 (discrete logarithms of affine lines in $\mathbb{F}_{p^3}^\times$).
+- **Character-sum bound adapted:** N. M. Katz, *An estimate for character sums*, J. Amer. Math. Soc. 2 (1989), no. 2, 197–200 (proved self-containedly here via Stepanov's method).
+- **Related ultraflat literature checked:** Classical unimodular ultraflat polynomial results on $S^1$ (Kahane 1980; Bombieri–Bourgain 2009), which address dense $\pm 1$ / unimodular polynomials rather than sparse $0/1$ indicator subsets of $\mathbb{Z}/q\mathbb{Z}$.
+- **Novelty:** Unknown — no exhaustive search of the full analytic number theory literature was performed, and because both the Bose–Chowla construction and Katz's bound are classical, this argument may already be known to specialists or have appeared in prior literature. No first-presentation or priority claim is made.
 
 ## Repository Layout
 
