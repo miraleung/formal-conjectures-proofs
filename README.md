@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (40 Palomar-Ready Projects)
+## Theorems (41 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ self-contained Lake project per theorem subdirectory.
 | 38 | [`oeis-229232/`](oeis-229232/README.md) | `OeisA229232.conjecture_4`, `OeisA229232.conjecture_5` | Proved (2) | `ws36/oeis-229232` |
 | 39 | [`erdos-156/`](erdos-156/README.md) | `Erdos156.erdos_156` | Proved | `ws37/erdos-156` |
 | 40 | [`invariant-subspace-problem/`](invariant-subspace-problem/README.md) | `InvariantSubspaceProblem.Invariant_subspace_problem` | Disproved | `ws41/invariant-subspace-problem` |
+| 41 | [`arxiv-2501-03234/`](arxiv-2501-03234/README.md) | `Arxiv.«2501.03234».conjecture_4_4` | Proved | `ws40/arxiv-2501-03234` |
 
 ## Local Verification
 

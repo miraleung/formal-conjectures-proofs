@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of arXiv:2501.03234 Conjecture 4.4 (Theta Arithmetic Sum Growth)"
+  description: "Formal Lean 4 proof of Conjecture 4.4 of Berndt, Bhat, Meyer, Xie, and Zaharescu (`Arxiv.«2501.03234».conjecture_4_4` in google-deepmind/formal-conjectures). Proves that for every n in N, S(k) > n * k for all sufficiently large odd primes k via cotangent/digamma decomposition and exponential-sum bounds."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "11L05", "11F20"]
+
+sources:
+  - title: "An asymptotic formula and an explicit positivity bound for the theta arithmetic sum"
+    authors:
+      - "Robert Renneson"
+    type: "preprint"
+    location: "https://hexagonmath.org/2611.01493"
+    relationship: "formalizes"
+    note: "Proves S(p) = (1/2) p log p + O(p (log p)^(3/4) (log log p)^2) and S(p) > (2/5) p log p for log log p >= 250, implying Conjecture 4.4."
+  - title: "The theta arithmetic sum and its positivity"
+    authors:
+      - "Bruce C. Berndt"
+      - "D. Bhat"
+      - "J. Meyer"
+      - "K. Xie"
+      - "Alexandru Zaharescu"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2501.03234"
+    relationship: "background"
+    note: "Poses Conjecture 4.4."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement Arxiv.«2501.03234».conjecture_4_4."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of arXiv:2501.03234 Conjecture 4.4 using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Arxiv.«2501.03234»"
+  statements:
+    - source: "Berndt et al. (2025), Conjecture 4.4"
+      lean: "Arxiv.«2501.03234».conjecture_4_4"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
