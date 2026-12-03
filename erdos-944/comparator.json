@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos944.erdos_944"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsCriticalEdges",
+    "SimpleGraph.Subgraph.IsCriticalVerts",
+    "SimpleGraph.Subgraph.IsCriticalVertex",
+    "SimpleGraph.IsCritical",
+    "Erdos944.SimpleGraph.IsErdos944"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

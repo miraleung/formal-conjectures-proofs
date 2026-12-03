@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality)"
+  description: "Formal Lean 4 proof of Erdős Problem 944 (`Erdos944.erdos_944` in google-deepmind/formal-conjectures). Constructs, for every k ≥ 4 and r ≥ 1, a k-vertex-critical graph in which every critical set of edges has cardinality strictly greater than r, combining the cyclic Cayley/ZMod(n) construction with CRT character-deficit rigidity for k = 4 (Kruer–Kohlmeyer) and circulant Cayley-graph constructions for k ≥ 5 (Skottová–Steiner)."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Vertex-critical graphs far from edge-criticality for k = 4"
+    authors:
+      - "Liam Kruer"
+      - "Jensen Kohlmeyer"
+    type: "preprint"
+    location: "https://www.erdosproblems.com/944"
+    relationship: "formalizes"
+    note: "Resolves the k = 4 case of Erdős Problem 944 for all r ≥ 1 via cyclic graphs over ZMod n with CRT character-deficit bounds."
+  - title: "Vertex-critical graphs far from edge-criticality"
+    authors:
+      - "Tereza Skottová"
+      - "Raphael Steiner"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2508.08703"
+    relationship: "formalizes"
+    note: "Resolves Erdős Problem 944 for all k ≥ 5 and r ≥ 1 via circulant graph constructions."
+  - title: "On the chromatic number of graphs and set-systems"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/944"
+    relationship: "background"
+    note: "Poses Erdős Problem 944 (Dirac–Erdős problem)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/944.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement Erdos944.erdos_944."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Erdős Problem 944 using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos944"
+  statements:
+    - source: "Erdős Problem 944"
+      lean: "Erdos944.erdos_944"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching FormalConjectures/ErdosProblems/944.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
