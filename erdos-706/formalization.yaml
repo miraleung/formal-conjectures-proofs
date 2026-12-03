@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Erdős Problem 706 (Chromatic Number of Multi-Distance Plane Graphs)"
+  description: "Formal Lean 4 disproof of Erdős Problem 706 (`Erdos706.erdos_706` in google-deepmind/formal-conjectures). Refutes the polynomial bound L(r) ≤ r^C for finite planar distance graphs with r forbidden positive distances by establishing Haar rigidity for wild rotation-invariant probability measures on the compact dual of the algebraic plane, transferring finite colorings to spectral measures, and applying an elementary Bessel J_0 certificate along geometrically separated distances A = {160000^i : 0 ≤ i < r}."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["05C15", "52C10"]
+
+sources:
+  - title: "Erdős Problem 706 and Uniform Multiscale Refinements"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    type: "preprint"
+    location: "https://www.erdosproblems.com/706"
+    relationship: "formalizes"
+    note: "Exposition of the OpenAI–Galán argument combining character rigidity on the dual of the algebraic plane, spectral transfer from finite colorings, and Bukh's separated-distance Bessel J_0 certificate."
+  - title: "On the combinatorial problems which I would most like to see solved"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/706"
+    relationship: "background"
+    note: "Combinatorica (1981), 25-42. Poses Erdős Problem 706."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/706.lean"
+    relationship: "formalizes"
+    note: "Disproves the exact statement Erdos706.erdos_706 (negation of the polynomial chromatic bound)."
+
+status:
+  scope: "Complete sorry-free Lean 4 disproof of Erdős Problem 706 using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 4 hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative modular Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos706"
+  statements:
+    - source: "Erdős Problem 706"
+      lean: "Erdos706.erdos_706"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negation of FormalConjectures/ErdosProblems/706.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
