@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (45 Palomar-Ready Projects)
+## Theorems (46 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -54,6 +54,7 @@ self-contained Lake project per theorem subdirectory.
 | 43 | [`erdos-706/`](erdos-706/README.md) | `Erdos706.erdos_706` | Disproved | `ws38/erdos-706` |
 | 44 | [`erdos-911/`](erdos-911/README.md) | `Erdos911.erdos_911` | Proved | `ws44/erdos-911` |
 | 45 | [`erdos-60/`](erdos-60/README.md) | `Erdos60.erdos_60` | Disproved | `ws45/erdos-60` |
+| 46 | [`erdos-1062/`](erdos-1062/README.md) | `Erdos1062.erdos_1062.parts.ii` | Proved | `ws43/erdos-1062` |
 
 ## Local Verification
 

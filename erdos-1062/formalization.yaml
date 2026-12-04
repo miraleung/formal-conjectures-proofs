@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Erdős Problem 1062 Part (ii) (Limiting Density and Irrationality of Fork-Free Sets)"
+  description: "Formal Lean 4 proof of Erdős Problem 1062 part (ii) (`Erdos1062.erdos_1062.parts.ii` in google-deepmind/formal-conjectures). Proves that the maximal size f(n) of a fork-free subset of {1, ..., n} satisfies f(n) = U(n) for all n >= 1, that the limiting density c = lim_{n -> infinity} f(n)/n exists, and that c is irrational via {2,3}-grid decomposition, certified lower-bound matching, irrational rotation analysis, and a self-contained three-place Rational Subspace Theorem."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11J87"]
+
+sources:
+  - title: "Erdős Problem 1062 (Limiting Density and Irrationality of Fork-Free Sets)"
+    authors:
+      - "Liam Kruer"
+      - "Jensen Kohlmeyer"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.00774"
+    relationship: "formalizes"
+    note: "Formalizes the {2,3}-grid upper bound, certified matching lower bound f(n) = U(n), limiting density c, irrational rotation reduction, and three-place rational Subspace Theorem."
+  - title: "Erdős Problem 1062"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    location: "https://www.erdosproblems.com/1062"
+    relationship: "background"
+    note: "Poses whether lim f(n)/n exists and is irrational for fork-free subsets of {1, ..., n}."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1062.lean"
+    relationship: "formalizes"
+    note: "Proves the exact statement Erdos1062.erdos_1062.parts.ii."
+
+status:
+  scope: "Complete sorry-free Lean 4 proof of Erdős Problem 1062 part (ii) using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 10 hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative modular Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos1062"
+  statements:
+    - source: "Erdős Problem 1062 (part ii)"
+      lean: "Erdos1062.erdos_1062.parts.ii"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with FormalConjectures/ErdosProblems/1062.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
