@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4))"
+  description: "Formal Lean 4 disproof of Erdős Problem 60 (`Erdos60.erdos_60` in google-deepmind/formal-conjectures). Refutes the Erdős–Simonovits conjecture that every sufficiently large n-vertex graph with more than ex(n; C_4) edges contains at least c * sqrt(n) copies of C_4 by analyzing C_4-free extremal graphs on n = q^2 + q + 2 vertices along q = 4^k via polarity splitting, He–Ma–Yang stability, deficiency propagation, maximal zero-codegree packing, symmetric binary matrix completion, and cycle-transition trace lower bounds."
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38"]
+
+sources:
+  - title: "Some extremal results on 4-cycles"
+    authors:
+      - "Jie Ma"
+      - "Jian He"
+      - "Tianying Yang"
+    type: "article"
+    location: "https://www.erdosproblems.com/60"
+    relationship: "background"
+    note: "Journal of Combinatorial Theory, Series B (2021). Establishes stability and supersaturation for C_4-free graphs on q^2 + q + 1 vertices."
+  - title: "Erdős Problem 60"
+    authors:
+      - "Paul Erdős"
+      - "Miklós Simonovits"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Miklós Simonovits"
+        role: "problem-proposer"
+    type: "other"
+    location: "https://www.erdosproblems.com/60"
+    relationship: "background"
+    note: "Poses the C_4 supersaturation conjecture above ex(n; C_4)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/60.lean"
+    relationship: "formalizes"
+    note: "Disproves the exact statement Erdos60.erdos_60 (negation of the c * sqrt(n) C_4 supersaturation bound)."
+
+status:
+  scope: "Complete sorry-free Lean 4 disproof of Erdős Problem 60 using standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI coding agent"
+      tool_setup: "AI-assisted Lean 4 formalization with Mathlib4"
+      cost:
+        wall_time: "under 12 hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative modular Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+
+alignment:
+  namespace: "Erdos60"
+  statements:
+    - source: "Erdős Problem 60"
+      lean: "Erdos60.erdos_60"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negation of FormalConjectures/ErdosProblems/60.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
