@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green31.green_31.upper",
+    "Green31.green_31.variants.upper_eventually"
+  ],
+  "definition_names": [
+    "Green31.green_31.upper.answer",
+    "Green31.green_31.variants.upper_eventually.answer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
