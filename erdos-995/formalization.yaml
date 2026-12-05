@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 995 (Disproof)"
+  description: >-
+    Formal Lean 4 disproof of Erdos995.erdos_995 from google-deepmind/formal-conjectures
+    constructing a Hadamard lacunary sequence n_j = 2^(m_j) and a mean-zero L^2([0,1])
+    function f via mutually independent dyadic spike stages such that the partial sums
+    exceed (k + 2) * N_k * sqrt(log(log N_k)) infinitely often on a set of measure >= 1/2.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.NT", "math.CA", "math.PR"]
+  msc2020: ["11K38", "42A55"]
+
+sources:
+  - title: "Erdős Problem 995"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/995"
+    relationship: "background"
+    note: "Asks whether S_N(alpha) = o(N sqrt(log log N)) a.e. for every lacunary sequence and mean-zero f in L^2([0,1])."
+  - title: "On the strong law of large numbers"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "https://doi.org/10.2307/1990437"
+    relationship: "background"
+    note: "Trans. Amer. Math. Soc. 67 (1949), 329-334; background lower bound for lacunary fractional-part sums."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/995.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos995.erdos_995 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free disproof of Erdos995.erdos_995 using only standard Lean axioms
+    (propext, Classical.choice, Quot.sound). The sibling variant erdos_lower_bound in
+    995.lean is out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization and Palomar packaging workflow"
+      tool_setup: "Clean-room Lean 4 formalization and Lean v4.35.0-rc2 Palomar Comparator packaging"
+      cost:
+        wall_time: "under 2 hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Constructed an explicit recursively scheduled dyadic spike series in L^2([0,1]) with exact dyadic independence on [0,1) and packaged for Lean v4.35.0-rc2 Comparator verification."
+  spend_usd: "not tracked"
+  notes: "Original clean-room Lean 4 formalization directed by Mira Leung."
+
+fidelity:
+  divergences: >-
+    Exact statement match to the negation of Erdos995.erdos_995 in
+    FormalConjectures/ErdosProblems/995.lean, inlining IsLacunary verbatim from
+    FormalConjecturesForMathlib/NumberTheory/Lacunary.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures with zero sorry,
+    zero warnings, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and local 3-kernel Comparator verification (Lean, nanoda, con-ron).
+
+alignment:
+  namespace: "Erdos995"
+  statements:
+    - source: "Erdős Problem 995 (erdosproblems.com/995)"
+      lean: "Erdos995.erdos_995"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the negation of Erdos995.erdos_995 in FormalConjectures/ErdosProblems/995.lean."
+
+acknowledgements: >-
+  Packaged with Lean 4, Mathlib4, google-deepmind/formal-conjectures, and
+  PalomarTemplate.
