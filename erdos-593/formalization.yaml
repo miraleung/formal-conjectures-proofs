@@ -1,0 +1,22 @@
+version: "v0.4"
+project:
+  title: "Resolution of Erdős Problem 593 (Obligatory 3-Uniform Hypergraphs)"
+  description: >-
+    Complete Lean 4 formalization resolving Erdős Problem 593 ($500 prize) and
+    five companion theorems: a finite 3-uniform hypergraph appears in every
+    uncountably chromatic 3-uniform hypergraph if and only if it is linear,
+    every hyperedge touches a bridge in its Levi graph, and it has no odd
+    Berge cycle.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-593"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "05C65"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/593"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."

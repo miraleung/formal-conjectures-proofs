@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos593.erdos_593",
+    "Erdos593.erdos_593.variants.obligatory_implies_two_colorable",
+    "Erdos593.erdos_593.variants.two_colorable_implies_obligatory",
+    "Erdos593.erdos_593.variants.common_pair_not_obligatory",
+    "Erdos593.erdos_593.variants.graph_case_bipartite_obligatory",
+    "Erdos593.erdos_593.variants.graph_case_no_odd_cycle"
+  ],
+  "definition_names": [
+    "Erdos593.erdos_593.answer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
