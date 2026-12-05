@@ -1,0 +1,20 @@
+version: "v0.4"
+project:
+  title: "Proof of Erdős Problem 308 for All N >= 1"
+  description: >-
+    Formalization of Erdős Problem 308 for all N >= 1, proving that the set of
+    positive integers representable as sums of distinct unit fractions with
+    denominators in {1, ..., N} always equals an initial interval {1, ..., m}.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-308-all"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11D68"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/308"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
