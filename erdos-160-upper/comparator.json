@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos160.erdos_160.better_upper",
+    "Erdos160.erdos_160.known_upper"
+  ],
+  "definition_names": [
+    "Erdos160.erdos_160.better_upper.answer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

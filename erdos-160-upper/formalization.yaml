@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 160 (Improved Upper Bound)"
+  description: >-
+    Formal Lean 4 proof of Erdos160.erdos_160.better_upper and
+    Erdos160.erdos_160.known_upper from google-deepmind/formal-conjectures
+    showing h(n) = O(n^(log 7 / log 19)) = o(n^(2/3)) via an explicit
+    base-19 digitwise lift of a 7-coloring of Z/19Z in which every nontrivial
+    4-term arithmetic progression receives at least 3 distinct colors.
+  authors:
+    - name: "Mira Leung"
+      github: "miraleung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Mira Leung"
+      github: "miraleung"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "Erdős Problem 160"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/160"
+    relationship: "background"
+    note: "Problem 160 asks for improved upper and lower bounds on h(n), the minimum number of colors needed to color {1, ..., n} so every 4-term arithmetic progression uses at least 3 distinct colors."
+  - title: "An Improved Upper Bound for Colorings Without Symmetrically Colored k-Term Arithmetic Progressions"
+    authors:
+      - "Ruizhe Shi"
+      - "Yiqi Dong"
+    type: "preprint"
+    id: "arXiv:2607.20752"
+    location: "https://arxiv.org/abs/2607.20752"
+    relationship: "background"
+    note: "Background literature on improved upper bounds for Erdős Problem 160; this formalization uses an elementary self-contained base-19 7-coloring proof yielding O(n^(log 7 / log 19)) = o(n^(2/3))."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/160.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos160.erdos_160.better_upper and Erdos160.erdos_160.known_upper from google-deepmind/formal-conjectures with concrete witness erdos_160.better_upper.answer n = n ^ (Real.log 7 / Real.log 19)."
+
+status:
+  scope: >-
+    Complete sorry-free proof of Erdos160.erdos_160.better_upper (with concrete
+    witness n ^ (Real.log 7 / Real.log 19)) and Erdos160.erdos_160.known_upper
+    using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+    Lower-bound declarations (better_lower, variants.known_lower) in
+    FormalConjectures/ErdosProblems/160.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization and Palomar packaging workflow"
+      tool_setup: "Clean-room Lean 4 formalization and Lean v4.35.0-rc2 Palomar Comparator packaging"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Designed an elementary base-19 digitwise 7-coloring proof achieving h(n) <= 7 * n^(log 7 / log 19) = o(n^(2/3)) and packaged for Lean v4.35.0-rc2 Comparator verification."
+  spend_usd: "not tracked"
+  notes: "Original clean-room Lean 4 formalization directed by Mira Leung."
+
+fidelity:
+  divergences: >-
+    Exact statement match to Erdos160.erdos_160.better_upper and
+    Erdos160.erdos_160.known_upper in FormalConjectures/ErdosProblems/160.lean,
+    inlining Set.IsAPOfLengthWith and Set.IsAPOfLength verbatim from
+    FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified against google-deepmind/formal-conjectures with zero sorry,
+    zero warnings, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and local 3-kernel Comparator verification (Lean, nanoda, con-ron).
+
+alignment:
+  namespace: "Erdos160"
+  statements:
+    - source: "Erdős Problem 160 (erdosproblems.com/160)"
+      lean: "Erdos160.erdos_160.better_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/160.lean with concrete answer n ^ (Real.log 7 / Real.log 19)."
+    - source: "Erdős Problem 160 (known upper bound)"
+      lean: "Erdos160.erdos_160.known_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/160.lean."
+
+acknowledgements: >-
+  Packaged with Lean 4, Mathlib4, google-deepmind/formal-conjectures, and
+  PalomarTemplate.
