@@ -1,0 +1,23 @@
+version: "v0.4"
+project:
+  title: "Proof of Erdős Problem 81 (Clique Edge-Partitions of Chordal Graphs)"
+  description: >-
+    Lean 4 proof of Erdős Problem 81 (Erdos-Ordman-Zalcstein conjecture),
+    showing that there exists an absolute constant C such that the edges of
+    every chordal graph on n vertices can be partitioned into at most
+    n^2 / 6 + C * n cliques, via Dirac's theorem, fractional LP duality,
+    Galvin's list edge-coloring, Szemeredi regularity, and a weighted Rodl nibble.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-81"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "05C70"
+    - "05C35"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/81"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
