@@ -1,0 +1,20 @@
+version: "v0.4"
+project:
+  title: "Improved Subexponential Upper Bound for Erdős Problem 1063"
+  description: >-
+    Formalization of a subexponential upper bound for Erdős Problem 1063,
+    proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1))
+    via a pigeonhole congruence witness and p-adic valuation analysis.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1063-upper"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11B65"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/1063"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
