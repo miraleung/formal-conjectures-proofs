@@ -1,0 +1,23 @@
+version: "v0.4"
+project:
+  title: "Proof of Erdős Problem 1201 (Greatest Prime Factor of Consecutive Products)"
+  description: >-
+    Unconditional Lean 4 proof of Erdős Problem 1201 and its epsilon = 1/2
+    corollary, establishing that for every epsilon, eta > 0 there exists k such
+    that the lower asymptotic density of n with P(n(n+1)...(n+k)) > n^(1-epsilon)
+    is at least 1 - eta, via Matomaki-Radziwill / Ramare short-interval variance,
+    van der Corput exponential sums, and Halasz-Montgomery large values.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1201"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11N25"
+    - "11N37"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/1201"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."

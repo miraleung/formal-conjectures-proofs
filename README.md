@@ -60,6 +60,7 @@ self-contained Lake project per theorem subdirectory.
 | 49 | [`erdos-36-upper/`](erdos-36-upper/README.md) | `Erdos36.erdos_36.variants.upper` | Proved | `ws60/erdos-36-upper` |
 | 50 | [`erdos-1063-upper/`](erdos-1063-upper/README.md) | `Erdos1063.erdos_1063.better_upper` | Proved | `ws49/erdos-1063-upper` |
 | 51 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | `ws58/erdos-620` |
+| 52 | [`erdos-1201/`](erdos-1201/README.md) | `Erdos1201.erdos_1201` | Proved | `ws54/erdos-1201` |
 
 ## Local Verification
 
