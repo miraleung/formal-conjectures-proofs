@@ -38,8 +38,8 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean"
-    relationship: "formalizes"
-    note: "Proves the exact statement Arxiv.«2501.03234».conjecture_4_4."
+    relationship: "builds-on"
+    note: "Proves the exact statement Arxiv.«2501.03234».conjecture_4_4 (canonicalized to Arxiv2501_03234 for Palomar Comparator)."
 
 status:
   scope: "Complete sorry-free Lean 4 proof of arXiv:2501.03234 Conjecture 4.4 using standard axioms only."
@@ -62,21 +62,26 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: >-
+    Namespace canonicalized from `Arxiv.«2501.03234»` to `Arxiv2501_03234` in
+    `Challenge.lean`, `Solution.lean`, and `comparator.json` because Palomar's
+    comparator declaration-name validator rejects guillemet-escaped identifier
+    components; the definitions `S'`, `S` and theorem signature `conjecture_4_4`
+    are identical to `FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean`.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Mira Leung"
-  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified against Challenge.lean."
+  notes: "Self-assessed for statement fidelity against FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean, zero sorry, standard axioms only, and clean Lean 4 build. Mechanical comparator verification is left to Palomar's recorded verification run."
 
 alignment:
-  namespace: "Arxiv.«2501.03234»"
+  namespace: "Arxiv2501_03234"
   statements:
     - source: "Berndt et al. (2025), Conjecture 4.4"
-      lean: "Arxiv.«2501.03234».conjecture_4_4"
+      lean: "Arxiv2501_03234.conjecture_4_4"
       module: "Challenge"
       status: "proved"
-      note: "Exact statement matching FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean."
+      note: "Exact statement match to Arxiv.«2501.03234».conjecture_4_4 in FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean under canonical namespace Arxiv2501_03234."
 
 acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

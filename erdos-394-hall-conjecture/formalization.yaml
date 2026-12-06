@@ -1,23 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Disproof of Erdős Problem 394 (Erdős-Hall Conjecture)"
+  name: "Disproof of Erdős Problem 394 (Erdős–Hall Conjecture)"
   description: >-
-    Unconditional Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture,
-    proving at c = 2/3 < log 2 that the partial sum of t_2(n) for 1 <= n <= x is
-    at least x^2 / (log x)^(2/3) for all sufficiently large x via an elementary
-    Selberg sieve Brun-Titchmarsh bound and large-deviation counting on smooth-ish
-    prime products.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-394-hall-conjecture"
+    Unconditional Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture
+    from google-deepmind/formal-conjectures, proving at c = 2/3 < log 2 that the
+    partial sum of t_2(n) for 1 <= n <= x is not o(x^2 / (log x)^c) via an
+    elementary Selberg sieve Brun–Titchmarsh bound and large-deviation counting
+    on smooth-ish prime products.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11N37"
-    - "11N36"
-  problem_status: "disproved"
-  source_reference: "https://www.erdosproblems.com/394"
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "11N36"]
+
+sources:
+  - title: "Erdős Problem 394 (Erdős–Hall Conjecture)"
+    authors:
+      - "Paul Erdős"
+      - "Richard R. Hall"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Richard R. Hall"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/394"
+    relationship: "background"
+    note: "Conjectured that sum_{n <= x} t_2(n) = o(x^2 / (log x)^c) for every c < log 2."
+  - title: "Disproof of the Erdős–Hall conjecture at c = 2/3 < log 2"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 disproof using a Selberg sieve Brun–Titchmarsh bound and large-deviation prime-product counting."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/394.lean"
+    relationship: "builds-on"
+    note: "Disproves Erdos394.erdos_394.variants.hall_conjecture from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound). Other
+    declarations in FormalConjectures/ErdosProblems/394.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Formalized the Selberg sieve bound and prime-product lower bound in Erdos394/HallDisproof.lean."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact negated statement matching Erdos394.erdos_394.variants.hall_conjecture in FormalConjectures/ErdosProblems/394.lean."
+
 review:
-  notes: "Clean-room Lean 4 disproof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/394.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos394"
+  statements:
+    - source: "Erdős Problem 394, Erdős–Hall conjecture (erdosproblems.com/394)"
+      lean: "Erdos394.erdos_394.variants.hall_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negation of FormalConjectures/ErdosProblems/394.lean's hall_conjecture."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

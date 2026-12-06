@@ -1,24 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families)"
+  name: "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families)"
   description: >-
-    Unconditional Lean 4 proof of Erdős Problem 1183 part (iii), establishing
-    that for every real c and sufficiently large n, every 2-colouring of the
-    subsets of {1,...,n} contains a monochromatic union-closed family of size
-    greater than n^c, while for every epsilon > 0 and sufficiently large n,
-    there exists a 2-colouring in which every monochromatic union-closed family
-    has size less than (1 + epsilon)^n.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1183-parts-iii"
+    Unconditional Lean 4 proof of Erdos1183.erdos_1183.parts.iii from
+    google-deepmind/formal-conjectures, establishing that for every real c and
+    sufficiently large n, every 2-colouring of the subsets of {1,...,n} contains
+    a monochromatic union-closed family of size greater than n^c, while for every
+    epsilon > 0 and sufficiently large n, there exists a 2-colouring in which
+    every monochromatic union-closed family has size less than (1 + epsilon)^n.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "05D10"
-    - "05D05"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/1183"
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05D05"]
+
+sources:
+  - title: "Erdős Problem 1183"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/1183"
+    relationship: "background"
+    note: "Part (iii) asks for superpolynomial lower bounds and subexponential upper bounds on F(n), the guaranteed size of a monochromatic union-closed family in any 2-colouring of P({1,...,n})."
+  - title: "Superpolynomial lower and subexponential upper bounds for monochromatic union-closed families"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 proof combining an inductive k-cube Ramsey double-counting lower bound with a periodic cardinality-band VC-dimension / Sauer–Shelah upper bound."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1183.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1183.erdos_1183.parts.iii from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1183.erdos_1183.parts.iii using
+    standard Lean axioms only (propext, Classical.choice, Quot.sound). Other
+    parts of Erdős Problem 1183 are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Split into Erdos1183/Lower.lean (k-cube Ramsey double-counting) and Erdos1183/Upper.lean (periodic band 2-colouring and Sauer–Shelah bound)."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact statement match to Erdos1183.erdos_1183.parts.iii in FormalConjectures/ErdosProblems/1183.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1183.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos1183"
+  statements:
+    - source: "Erdős Problem 1183 Part (iii) (erdosproblems.com/1183)"
+      lean: "Erdos1183.erdos_1183.parts.iii"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/1183.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

@@ -1,21 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Improved Upper Bound for Erdős Problem 36 (Minimum Overlap Problem)"
+  name: "Improved Upper Bound for Erdős Problem 36 (Minimum Overlap Problem)"
   description: >-
-    Formalization of an improved upper bound for Erdős Problem 36, proving
-    limsup M(n)/n <= 342807127/900000000 < 0.380926853433087 via a 90-step
-    rational density profile certified in the Lean kernel by Kronecker
-    polynomial packing and elementary finite Bernoulli concentration.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-36-upper"
+    Formal Lean 4 proof of Erdos36.erdos_36.variants.upper from
+    google-deepmind/formal-conjectures, proving limsup M(n)/n <=
+    342807127/900000000 < 0.380926853433087 with concrete witness
+    erdos_36.variants.upper.answer = 342807127 / 900000000 via a 90-step rational
+    density profile certified in the Lean kernel by Kronecker polynomial packing
+    and elementary finite Bernoulli concentration.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11B30"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/36"
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30", "11B75"]
+
+sources:
+  - title: "Erdős Problem 36 (Minimum Overlap Problem)"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/36"
+    relationship: "background"
+    note: "Minimum overlap problem asking for improved upper bounds on limsup M(n)/n below the previous 0.380926853433087 benchmark."
+  - title: "Certified 90-step rational density profile improving the minimum overlap upper bound"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 proof certifying limsup M(n)/n <= 342807127/900000000 (~0.3808968078) via Kronecker polynomial packing and finite Bernoulli concentration."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/36.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos36.erdos_36.variants.upper with witness Erdos36.erdos_36.variants.upper.answer = 342807127 / 900000000."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos36.erdos_36.variants.upper using
+    standard Lean axioms only (propext, Classical.choice, Quot.sound). Lower-bound
+    variants in FormalConjectures/ErdosProblems/36.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Separated finite Bernoulli concentration (Ws60Prob), step-function bridge (Ws60Bridge), and Kronecker certificate verification (Ws60CertLib/Ws60Cert)."
+  spend_usd: "not tracked"
+  notes: "Human-directed optimization, verification, and clean-room Lean 4 proof engineering."
+
+fidelity:
+  divergences: "Exact statement match to Erdos36.erdos_36.variants.upper in FormalConjectures/ErdosProblems/36.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/36.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos36"
+  statements:
+    - source: "Erdős Problem 36 upper bound (erdosproblems.com/36)"
+      lean: "Erdos36.erdos_36.variants.upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/36.lean with answer 342807127 / 900000000 < 0.380926853433087."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

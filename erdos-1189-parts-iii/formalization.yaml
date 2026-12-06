@@ -1,21 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of Erdős Problem 1189 Part (iii) (Maximum Reciprocal Sum of Irreducible Covering Sets)"
+  name: "Proof of Erdős Problem 1189 Part (iii) (Maximum Reciprocal Sum of Irreducible Covering Sets)"
   description: >-
-    Unconditional Lean 4 proof of Erdős Problem 1189 part (iii), establishing
-    that maxReciprocalSum k = Theta(log k) for irreducible covering sets of
-    size k, with answer fun k => Real.log (k : Real).
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1189-parts-iii"
+    Unconditional Lean 4 proof of Erdos1189.erdos_1189.parts.iii from
+    google-deepmind/formal-conjectures, establishing that maxReciprocalSum k =
+    Theta(log k) over irreducible covering sets of size k, with concrete witness
+    erdos_1189.parts.iii.answer k = Real.log k.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11B25"
-    - "11A07"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/1189"
+  arxiv: ["math.NT"]
+  msc2020: ["11B25", "11A07"]
+
+sources:
+  - title: "Erdős Problem 1189"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/1189"
+    relationship: "background"
+    note: "Part (iii) asks for the asymptotic order of growth of the maximum reciprocal sum over irreducible covering systems of size k."
+  - title: "Asymptotic order of the maximum reciprocal sum of irreducible covering sets"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 proof establishing maxReciprocalSum =Θ[atTop] (fun k => Real.log k)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1189.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1189.erdos_1189.parts.iii with witness Erdos1189.erdos_1189.parts.iii.answer k = Real.log k."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1189.erdos_1189.parts.iii using
+    standard Lean axioms only (propext, Classical.choice, Quot.sound). Other
+    parts of Erdős Problem 1189 are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Formalized the upper and lower Theta(log k) bounds in Erdos1189/Proof.lean and bridged to Solution.lean."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact statement match to Erdos1189.erdos_1189.parts.iii in FormalConjectures/ErdosProblems/1189.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1189.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos1189"
+  statements:
+    - source: "Erdős Problem 1189 Part (iii) (erdosproblems.com/1189)"
+      lean: "Erdos1189.erdos_1189.parts.iii"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/1189.lean with answer fun k => Real.log (k : ℝ)."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

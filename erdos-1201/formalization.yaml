@@ -1,23 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of Erdős Problem 1201 (Greatest Prime Factor of Consecutive Products)"
+  name: "Proof of Erdős Problem 1201 (Greatest Prime Factor of Consecutive Products)"
   description: >-
-    Unconditional Lean 4 proof of Erdős Problem 1201 and its epsilon = 1/2
-    corollary, establishing that for every epsilon, eta > 0 there exists k such
-    that the lower asymptotic density of n with P(n(n+1)...(n+k)) > n^(1-epsilon)
-    is at least 1 - eta, via Matomaki-Radziwill / Ramare short-interval variance,
-    van der Corput exponential sums, and Halasz-Montgomery large values.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1201"
+    Unconditional Lean 4 proof of Erdos1201.erdos_1201 and
+    Erdos1201.erdos_1201.variants.epsilon_half from
+    google-deepmind/formal-conjectures, establishing that for every epsilon, eta > 0
+    there exists k such that the lower asymptotic density of n with
+    P(n(n+1)...(n+k)) > n^(1-epsilon) is at least 1 - eta, via Matomäki–Radziwiłł /
+    Ramaré short-interval variance, van der Corput exponential sums, and
+    Halász–Montgomery large values.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11N25"
-    - "11N37"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/1201"
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11N37"]
+
+sources:
+  - title: "Erdős Problem 1201"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/1201"
+    relationship: "background"
+    note: "Asks whether for every epsilon, eta > 0 there exists k such that P(n(n+1)...(n+k)) > n^(1-epsilon) holds on a set of lower density at least 1 - eta."
+  - title: "Greatest prime factor of consecutive integer products via short-interval variance"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 formalization combining Ramaré ladder variance, Parseval/MVT bounds, van der Corput exponential sums, and Halász–Montgomery large-value estimates."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1201.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1201.erdos_1201 and Erdos1201.erdos_1201.variants.epsilon_half."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1201.erdos_1201 and its epsilon = 1/2
+    corollary Erdos1201.erdos_1201.variants.epsilon_half using standard Lean axioms
+    only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Decomposed analytic number theory argument into 10 modules under Erdos1201/ covering primes, cofactor setup, Parseval, MVT, exponential sums, Halász–Montgomery, Ramaré ladder, and final assembly."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact statement match to Erdos1201.erdos_1201 and Erdos1201.erdos_1201.variants.epsilon_half in FormalConjectures/ErdosProblems/1201.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1201.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos1201"
+  statements:
+    - source: "Erdős Problem 1201 (erdosproblems.com/1201)"
+      lean: "Erdos1201.erdos_1201"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/1201.lean."
+    - source: "Erdős Problem 1201 (epsilon = 1/2 variant)"
+      lean: "Erdos1201.erdos_1201.variants.epsilon_half"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct specialization of Erdos1201.erdos_1201 at epsilon = 1/2."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

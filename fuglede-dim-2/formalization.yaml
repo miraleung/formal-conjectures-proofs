@@ -2,11 +2,13 @@
 version: v0.4
 project:
   name: Disproof of Fuglede's Conjecture in Dimension Two
-  description: Formal Lean 4 disproof of 2-dimensional Fuglede's conjecture (`Fuglede.FugledeConjecture.variants.dim_2`
-    in google-deepmind/formal-conjectures). Constructs an explicit 60-point spectral non-tiling subset
-    A_plus of Z_60 x Z_12 with orthogonal spectrum Lambda_plus (following Tao Zhang, arXiv:2607.15632),
-    transfers it via block lifting with k = 97 to a finite subset of Z^2 that is spectral in R^2 (as a
-    union of unit squares) yet fails to tile R^2 by translations.
+  description: Formal Lean 4 disproof of 2-dimensional Fuglede's conjecture (`Fuglede.FugledeConjecture.variants.dim_2`,
+    establishing `¬ FugledeConjectureFor 2` in google-deepmind/formal-conjectures). The compared
+    Challenge theorem proves `¬ FugledeConjectureFor 2`, refuting the equivalence between spectrality
+    and translational tiling for bounded measurable subsets of R^2 of positive measure. Internally,
+    the proof follows Tao Zhang (arXiv:2607.15632) by constructing a 60-point subset A_plus of
+    Z_60 x Z_12 with orthogonal spectrum Lambda_plus and transferring it via block lifting (k = 97)
+    to a union of unit squares in R^2 to derive `¬ FugledeConjectureFor 2`.
   authors:
   - name: Mira Leung
     github: miraleung

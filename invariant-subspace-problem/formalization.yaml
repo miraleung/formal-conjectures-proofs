@@ -35,7 +35,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Disproves InvariantSubspaceProblem.Invariant_subspace_problem on lp (fun _ : ℕ => ℂ) 2."
 
 status:

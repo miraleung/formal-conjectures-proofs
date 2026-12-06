@@ -25,10 +25,13 @@ classification:
 sources:
   - title: "A Lipschitz integer graph without three-term arithmetic progressions"
     authors:
-      - "J. Kohlmeyer"
-      - "L. Kruer"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
     type: "preprint"
+    location: "https://liamkruer.com/assets/work/conjectures/problems/green-15/paper/proof.pdf"
     relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Preprint dated September 10, 2026 (indexed at https://liamkruer.com/). Clean-room Lean 4 formalization of the 4-uniform 6-letter substitution construction."
   - title: "100 open problems"
     authors:
       - "Ben Green"

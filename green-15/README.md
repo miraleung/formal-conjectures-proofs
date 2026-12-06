@@ -6,7 +6,9 @@ Lean 4 formalization proving `Green15.green_15` from
 
 Constructs an explicit $125$-Lipschitz function $f : \mathbb{N} \to \mathbb{Z}$ whose graph
 $\{(n, f(n)) : n \in \mathbb{N}\} \subseteq \mathbb{Z}^2$ contains no non-trivial 3-term arithmetic
-progressions, following Kohlmeyer and Kruer (2026).
+progressions, formalizing Jensen Kohlmeyer and Liam Kruer,
+[*A Lipschitz integer graph without three-term arithmetic progressions*](https://liamkruer.com/assets/work/conjectures/problems/green-15/paper/proof.pdf)
+(September 10, 2026; indexed at [liamkruer.com](https://liamkruer.com/)).
 
 ## Repository Layout
 

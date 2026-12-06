@@ -42,7 +42,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/60.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Disproves the exact statement Erdos60.erdos_60 (negation of the c * sqrt(n) C_4 supersaturation bound)."
 
 status:

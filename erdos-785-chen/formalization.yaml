@@ -1,23 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of Chen's Conjecture on Additive Complements (Erdős Problem 785)"
+  name: "Proof of Chen's Conjecture on Additive Complements (Erdős Problem 785)"
   description: >-
-    Unconditional Lean 4 proof of Chen's conjecture on additive complements
-    (Erdős Problem 785 variant), establishing that for infinite sets of positive
-    integers A and B forming an additive complement with limsup A(x)B(x)/x < 3/2,
-    the excess A(x)B(x) - x diverges to infinity, following Zihan Zhang's
-    discrete convolution and gap propagation argument (arXiv:2610.29963).
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-785-chen"
+    Unconditional Lean 4 proof of Erdos785.erdos_785.variants.chen_conjecture
+    from google-deepmind/formal-conjectures, establishing that for infinite sets
+    of positive integers A and B forming an additive complement with
+    limsup A(x)B(x)/x < 3/2, the excess A(x)B(x) - x diverges to infinity,
+    formalizing Zihan Zhang's discrete convolution and gap propagation argument
+    (arXiv:2610.29963).
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11B13"
-    - "11B34"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/785"
+  arxiv: ["math.NT"]
+  msc2020: ["11B13", "11B34"]
+
+sources:
+  - title: "A sharp bound for additive complements"
+    authors:
+      - "Zihan Zhang"
+    id: "arXiv:2610.29963"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2610.29963"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves Chen's conjecture on additive complements via discrete convolution and gap propagation."
+  - title: "Erdős Problem 785"
+    authors:
+      - "Paul Erdős"
+      - "Yong-Gao Chen"
+    contributors:
+      - name: "Yong-Gao Chen"
+        role: "problem-proposer"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/785"
+    relationship: "background"
+    note: "States Chen's conjecture on additive complements with limsup A(x)B(x)/x < 3/2."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/785.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos785.erdos_785.variants.chen_conjecture verbatim from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos785.erdos_785.variants.chen_conjecture
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound). Other
+    declarations in FormalConjectures/ErdosProblems/785.lean are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Formalized Zhang's discrete convolution and gap propagation proof in Erdos785/Proof.lean."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact statement match to Erdos785.erdos_785.variants.chen_conjecture in FormalConjectures/ErdosProblems/785.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/785.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos785"
+  statements:
+    - source: "Zihan Zhang (arXiv:2610.29963); Erdős Problem 785 (Chen's conjecture)"
+      lean: "Erdos785.erdos_785.variants.chen_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/785.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

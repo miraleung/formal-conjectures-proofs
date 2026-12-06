@@ -40,7 +40,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/706.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Disproves the exact statement Erdos706.erdos_706 (negation of the polynomial chromatic bound)."
 
 status:

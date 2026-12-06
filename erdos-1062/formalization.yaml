@@ -38,7 +38,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1062.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Proves the exact statement Erdos1062.erdos_1062.parts.ii."
 
 status:

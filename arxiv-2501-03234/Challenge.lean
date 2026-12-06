@@ -28,7 +28,7 @@ Statement-only surface for Palomar Comparator verification, matching
 
 @[expose] public section
 
-namespace Arxiv.«2501.03234»
+namespace Arxiv2501_03234
 
 /-- Inner parity sum `S'(h, k)`. -/
 def S' (h k : ℕ) : ℤ :=
@@ -45,4 +45,4 @@ theorem conjecture_4_4 (n : ℕ) :
     ∀ᶠ (k : ℕ) in Filter.atTop, k.Prime → Odd k → n * k < S k := by
   sorry
 
-end Arxiv.«2501.03234»
+end Arxiv2501_03234

@@ -1,20 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Improved Subexponential Upper Bound for Erdős Problem 1063"
+  name: "Improved Subexponential Upper Bound for Erdős Problem 1063"
   description: >-
-    Formalization of a subexponential upper bound for Erdős Problem 1063,
-    proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1))
-    via a pigeonhole congruence witness and p-adic valuation analysis.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1063-upper"
+    Formal Lean 4 proof of Erdos1063.erdos_1063.better_upper from
+    google-deepmind/formal-conjectures, proving the subexponential upper bound
+    n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1)) with concrete
+    witness erdos_1063.better_upper.answer k = exp(12 k log log k / log k) via a
+    pigeonhole congruence witness and p-adic valuation analysis.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11B65"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/1063"
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B65", "11A05"]
+
+sources:
+  - title: "Erdős Problem 1063"
+    authors:
+      - "Paul Erdős"
+      - "John L. Selfridge"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "John L. Selfridge"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/1063"
+    relationship: "background"
+    note: "Asks for estimates on n_k, the least m >= 2k such that all but at most one of m - i (0 <= i < k) divide C(m, k), improving Cambie's upper bound k * lcm(1, ..., k - 1)."
+  - title: "Subexponential upper bound for Erdős Problem 1063 via pigeonhole congruences"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 formalization proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1))."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1063.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1063.erdos_1063.better_upper with witness Erdos1063.erdos_1063.better_upper.answer."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1063.erdos_1063.better_upper with
+    concrete answer function exp(12 k log log k / log k), using standard Lean
+    axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Modularized divisibility and p-adic valuation bounds into Erdos1063/Ws49Defs.lean, Ws49Divisibility.lean, and Ws49Bounds.lean."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, verification, and clean-room Lean 4 proof engineering."
+
+fidelity:
+  divergences: "Exact statement match to Erdos1063.erdos_1063.better_upper in FormalConjectures/ErdosProblems/1063.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1063.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos1063"
+  statements:
+    - source: "Erdős Problem 1063 (erdosproblems.com/1063)"
+      lean: "Erdos1063.erdos_1063.better_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/1063.lean with answer exp(12 k log log k / log k)."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

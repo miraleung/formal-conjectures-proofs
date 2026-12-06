@@ -6,15 +6,15 @@ project:
   description: >-
     Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25
     (`Green25.green_25.upper` in google-deepmind/formal-conjectures) with the
-    explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). Shows that for all
-    sufficiently large N, there exists a partition of {1, ..., N} into
-    ceil(N^(23/40)) parts whose union of restricted sumsets A_i +^ A_i has size
-    strictly less than N / 10, improving the Erdős-Sárközy-Sós N / log N upper
-    bound via linear F_2-colorings and an 8-bit carry-tree fractional-moment
-    certificate. This package is a Lean v4.35.0-rc2 port and Palomar Comparator
-    packaging of Kenta Kitamura's Apache-2.0 Lean 4 formalization
-    (`KitaKen1/green-25-upper-bound`, commit
-    3a54a688dfc4d7b9c8990bbaeb1a124c075454e4).
+    explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). The compared theorem
+    establishes `¬ ∀ᶠ N, Property25 (k N) N` — i.e., that for infinitely many N,
+    there exists a partition of {1, ..., N} into ceil(N^(23/40)) parts whose
+    union of restricted sumsets A_i +^ A_i has size strictly less than N / 10 —
+    improving the Erdős-Sárközy-Sós N / log N upper bound via linear
+    F_2-colorings and an 8-bit carry-tree fractional-moment certificate. This
+    package is a Lean v4.35.0-rc2 port and Palomar Comparator packaging of Kenta
+    Kitamura's Apache-2.0 Lean 4 formalization (`KitaKen1/green-25-upper-bound`,
+    commit 3a54a688dfc4d7b9c8990bbaeb1a124c075454e4).
   authors:
     - name: "Kenta Kitamura"
       github: "KitaKen1"
@@ -90,7 +90,10 @@ status:
   scope: >-
     Complete sorry-free proof of Green25.green_25.upper with concrete witness
     green_25.upper.answer N = ceil(N^(23/40)) using only standard Lean axioms
-    (propext, Classical.choice, Quot.sound). Other declarations in
+    (propext, Classical.choice, Quot.sound). The compared Challenge statement
+    establishes `¬ ∀ᶠ N, Property25 (k N) N` (counterexample partitions for
+    infinitely many N) together with `k(N) = o(N / log N)` and eventually
+    `1 ≤ k(N) ≤ N`. Other declarations in
     FormalConjectures/GreensOpenProblems/25.lean (green_25, green_25.lower, and
     variants.*) are out of scope.
   sorry_count: 0

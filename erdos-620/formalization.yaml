@@ -1,23 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of Erdős Problem 620 (Erdős-Rogers Function f_{3,4}(n))"
+  name: "Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n))"
   description: >-
-    Unconditional Lean 4 proof of Erdős Problem 620 determining the order of
-    growth of the Erdős-Rogers function f_{3,4}(n) = Theta(sqrt(n log n)),
-    combining the Morris-Sahasrabudhe-Verstraete K_4-free upper-bound
-    construction with a self-contained finite-sum formalization of the
-    Ajtai-Erdős-Komlos-Szemeredi logarithmic independence bound.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-620"
+    Unconditional Lean 4 proof of Erdos620.erdos_620 from
+    google-deepmind/formal-conjectures determining the order of growth of the
+    Erdős–Rogers function f_{3,4}(n) = Theta(sqrt(n log n)) with witness
+    erdos_620.answer n = Real.sqrt (n * Real.log n), combining a K_4-free
+    upper-bound graph construction with a self-contained finite-sum formalization
+    of the Ajtai–Erdős–Komlós–Szemerédi logarithmic independence bound.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "05C35"
-    - "05D10"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/620"
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05D10"]
+
+sources:
+  - title: "Erdős Problem 620"
+    authors:
+      - "Paul Erdős"
+      - "C. A. Rogers"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "C. A. Rogers"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/620"
+    relationship: "background"
+    note: "Asks for the asymptotic order of growth of f_{3,4}(n), the largest guaranteed triangle-free induced subgraph of an n-vertex K_4-free graph."
+  - title: "A proof of the Erdős–Rogers problem for K_4"
+    authors:
+      - "Robert Morris"
+      - "Julian Sahasrabudhe"
+      - "Jacques Verstraete"
+    type: "preprint"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Provides the K_4-free upper-bound construction establishing f_{3,4}(n) = O(sqrt(n log n)), paired here with the Ajtai–Erdős–Komlós–Szemerédi lower bound."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/620.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos620.erdos_620 with witness Erdos620.erdos_620.answer n = Real.sqrt (n * Real.log n)."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos620.erdos_620 establishing both the
+    O(sqrt(n log n)) upper bound and Omega(sqrt(n log n)) lower bound using
+    standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: "Structured into Erdos620/AEKS*.lean for the lower bound and GraphConst/ProbBase/Section5*/UpperAssembly.lean for the upper bound."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, verification, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: "Exact statement match to Erdos620.erdos_620 in FormalConjectures/ErdosProblems/620.lean."
+
 review:
-  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/620.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+
+alignment:
+  namespace: "Erdos620"
+  statements:
+    - source: "Erdős Problem 620 (erdosproblems.com/620)"
+      lean: "Erdos620.erdos_620"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/620.lean with answer fun n => Real.sqrt ((n : ℝ) * Real.log n)."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."

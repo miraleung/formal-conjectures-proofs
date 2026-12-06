@@ -77,9 +77,10 @@ review:
   reviewers:
     - "Mira Leung"
   notes: >-
-    Verified against FormalConjectures/OEIS/229232.lean, audited for
-    statement fidelity and standard axioms only, and checked with lake comparator
-    (Lean kernel, NanoDa, and con-ron).
+    Self-assessed for statement fidelity against FormalConjectures/OEIS/229232.lean,
+    zero sorry, standard Lean axioms only (propext, Classical.choice, Quot.sound),
+    and clean Lean 4 build. Independent kernel and comparator verification is
+    established by Palomar's recorded mechanical verification report.
 
 alignment:
   namespace: "OeisA229232"

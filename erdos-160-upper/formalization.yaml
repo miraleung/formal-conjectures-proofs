@@ -84,9 +84,10 @@ review:
   reviewers:
     - "Mira Leung"
   notes: >-
-    Verified against google-deepmind/formal-conjectures with zero sorry,
-    zero warnings, standard Lean axioms only (propext, Classical.choice,
-    Quot.sound), and local 3-kernel Comparator verification (Lean, nanoda, con-ron).
+    Self-assessed for statement fidelity against google-deepmind/formal-conjectures,
+    zero sorry, zero warnings, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and clean Lean 4 build. Independent kernel and comparator
+    verification is established by Palomar's recorded mechanical verification report.
 
 alignment:
   namespace: "Erdos160"

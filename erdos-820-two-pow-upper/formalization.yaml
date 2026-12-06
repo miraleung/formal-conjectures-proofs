@@ -3,9 +3,11 @@ version: v0.4
 project:
   name: Erdős Problem 820 (Power-of-Two Upper Bound Variant)
   description: Formal Lean 4 proof of the power-of-two upper bound variant of Erdős Problem 820 (`Erdos820.erdos_820.variants.two_pow_upper`
-    in google-deepmind/formal-conjectures). Proves that with c = log 2, for every epsilon > 0 and all
-    sufficiently large n, the smallest integer k >= 2 with gcd(k^n - 1, 2^n - 1) = 1 satisfies K(n) <
-    exp(n^((c + epsilon) / log log n)).
+    in google-deepmind/formal-conjectures). The compared Challenge theorem proves that there exists
+    an unspecified positive constant c > 0 such that for every epsilon > 0 and all sufficiently large
+    n, the smallest integer k >= 2 with gcd(k^n - 1, 2^n - 1) = 1 satisfies K(n) <
+    exp(n^((c + epsilon) / log log n)). Internally, the proof witnesses the existential with a
+    Wigert-type divisor bound and sieve estimate.
   authors:
   - name: Mira Leung
     github: miraleung
@@ -28,11 +30,11 @@ sources:
   location: Ark. Mat. Astron. Fys. 3 (1907), no. 18, 1-9
   relationship: adapts
   note: 'Adapts Wigert''s classical asymptotic upper bound on the divisor function tau(n) together with
-    multiplicative-order prime-divisor sieve estimates to prove K(n) < exp(n^((log 2 + eps) / log log
-    n)) for Erdos820.erdos_820.variants.two_pow_upper. Literature search and novelty status: checked Erdős
-    (1974) and erdosproblems.com/820; no exhaustive search of the analytic number theory literature was
-    performed, so novelty of this upper-bound argument is explicitly unknown and no first-presentation
-    or priority claim is made.'
+    multiplicative-order prime-divisor sieve estimates to prove the existential bound ∃ c > 0, ∀ ε > 0,
+    ∀ᶠ n, K(n) < exp(n^((c + ε) / log log n)) for Erdos820.erdos_820.variants.two_pow_upper. Literature
+    search and novelty status: checked Erdős (1974) and erdosproblems.com/820; no exhaustive search of
+    the analytic number theory literature was performed, so novelty of this upper-bound argument is
+    explicitly unknown and no first-presentation or priority claim is made.'
 - title: Remarks on some problems in number theory
   authors:
   - Paul Erdős

@@ -52,7 +52,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/55.lean"
-    relationship: "formalizes"
+    relationship: "builds-on"
     note: "Proves the exact statement Green55.green_55."
 
 status:

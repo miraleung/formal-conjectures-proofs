@@ -8,12 +8,16 @@ from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/f
 
 ## Theorem
 
-There exists a bounded, Lebesgue-measurable subset $\Omega \subset \mathbb{R}^2$ of positive
-measure that is **spectral** (`isSpectral Ω`, i.e. $L^2(\Omega)$ admits an orthogonal basis of
-exponential characters) yet **does not tile $\mathbb{R}^2$ by translations**
-(`¬ tilesByTranslation Ω`), refuting 2-dimensional Fuglede's conjecture:
+The compared theorem `Fuglede.FugledeConjecture.variants.dim_2` establishes the negation of
+2-dimensional Fuglede's conjecture:
 
-$$\neg\,\mathrm{FugledeConjectureFor}\;2.$$
+$$\neg\,\mathrm{FugledeConjectureFor}\;2,$$
+
+refuting the equivalence `isSpectral Ω ↔ tilesByTranslation Ω` over bounded, Lebesgue-measurable
+subsets $\Omega \subset \mathbb{R}^2$ of positive measure. Internally, the proof realizes this
+negation by exhibiting a union of unit squares in $\mathbb{R}^2$ that is spectral yet does not tile
+by translations; only the negation `¬ FugledeConjectureFor 2` is exported on the compared
+`Challenge` surface.
 
 ## Proof Idea
 

@@ -17,7 +17,7 @@ Taking $k(N) = \lceil N^{23/40} \rceil$, we prove:
 
 1. Eventually $1 \le k(N) \le N$;
 2. $k(N) = o(N / \log N)$ as $N \to \infty$ (improving the Erdős–Sárközy–Sós upper bound);
-3. $\neg(\forall^{\infty} N,\; \mathrm{Property25}(k(N), N))$ (in fact, $\neg\mathrm{Property25}(k(N), N)$ holds for all sufficiently large $N$).
+3. $\neg(\forall^{\infty} N,\; \mathrm{Property25}(k(N), N))$, i.e., for infinitely many $N$ there exists a partition of $\{1, \dots, N\}$ into $k(N)$ parts whose union of restricted sumsets has size strictly less than $N / 10$.
 
 ## Proof Idea
 
@@ -28,9 +28,10 @@ of capable nonzero XOR differences is bounded by the multiplicity $h_d(s)$ of te
 representations of $s$ in $\{0, 1, 2\}^d$, whose fractional moments are controlled by the binary
 carry-transition tree $T_0(a, b) = (a, a+b)$, $T_1(a, b) = (a+b, b)$. Midpoint concavity of
 $u \mapsto u^q$ yields a submultiplicative 8-bit block inequality certified by an explicit
-histogram calculation, showing that for all sufficiently large $N$ an $\mathbb{F}_2$-linear
-coloring (refined and restricted to $\{1, \dots, N\}$) produces a partition into
-$\lceil N^{23/40} \rceil$ parts with strictly fewer than $N / 10$ restricted sums.
+histogram calculation; restricting the resulting $\mathbb{F}_2$-linear coloring to $\{1, \dots, N\}$
+produces counterexample partitions into $\lceil N^{23/40} \rceil$ parts with strictly fewer than
+$N / 10$ restricted sums, establishing $\neg(\forall^{\infty} N,\; \mathrm{Property25}(k(N), N))$
+(counterexamples for infinitely many $N$) in the compared theorem `Green25.green_25.upper`.
 
 ## Repository Layout
 
