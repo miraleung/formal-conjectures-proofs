@@ -10,5 +10,5 @@ git = "https://github.com/leanprover/doc-gen4.git"
 rev = "v4.35.0-rc2"
 
 [[require]]
-name = "Green25Upper"
+name = "erdos-1201"
 path = "../"

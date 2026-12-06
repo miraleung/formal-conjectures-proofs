@@ -5,10 +5,11 @@ project:
   name: "Disproof of Erdős Problem 394 (Erdős–Hall Conjecture)"
   description: >-
     Unconditional Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture
-    from google-deepmind/formal-conjectures, proving at c = 2/3 < log 2 that the
-    partial sum of t_2(n) for 1 <= n <= x is not o(x^2 / (log x)^c) via an
+    from google-deepmind/formal-conjectures. Challenge.lean exports the bare
+    negation ¬ (∀ c < Real.log 2, ...); internally, Erdos394/HallDisproof.lean
+    establishes this via the constructive witness c = 2/3 < Real.log 2 using an
     elementary Selberg sieve Brun–Titchmarsh bound and large-deviation counting
-    on smooth-ish prime products.
+    on prime products.
   authors:
     - "Mira Leung"
   license: "Apache-2.0"
@@ -33,12 +34,12 @@ sources:
     location: "https://www.erdosproblems.com/394"
     relationship: "background"
     note: "Conjectured that sum_{n <= x} t_2(n) = o(x^2 / (log x)^c) for every c < log 2."
-  - title: "Disproof of the Erdős–Hall conjecture at c = 2/3 < log 2"
+  - title: "Disproof of the Erdős–Hall conjecture (Erdos394.erdos_394.variants.hall_conjecture)"
     authors:
       - "Mira Leung"
     type: "original-proof"
     relationship: "formalizes"
-    note: "Self-contained Lean 4 disproof using a Selberg sieve Brun–Titchmarsh bound and large-deviation prime-product counting."
+    note: "Self-contained Lean 4 disproof of the bare negation in Challenge.lean, using internal witness c = 2/3 < log 2 in Erdos394/HallDisproof.lean via a Selberg sieve Brun–Titchmarsh bound and prime-product counting."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/394.lean"
