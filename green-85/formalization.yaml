@@ -3,14 +3,12 @@ version: "v0.4"
 
 project:
   name: "Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem)"
-  description: "Formal Lean 4 disproof of Green's Open Problem #85 (Carbery's rectangle problem, `Green85.green_85` in google-deepmind/formal-conjectures). Constructs open subsets A of [0,1]^2 via Kovač's characteristic-3 quadratic-tower construction with positive measure alpha whose every axis-parallel rectangle has area strictly less than c * alpha^2 for arbitrarily small c > 0."
+  description: "Formal Lean 4 disproof of Green's Open Problem #85 (Carbery's rectangle problem, `Green85.green_85` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the negated statement `¬ (∃ c > 0, ∀ A, ...)`; internally, Green85/Proof.lean constructs open subsets A of [0,1]^2 via Kovač's characteristic-3 quadratic-tower construction (hexagon:2611.01444v1) with positive measure alpha whose every axis-parallel rectangle has area strictly less than c * alpha^2 for arbitrarily small c > 0."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CA", "math.CO"]
@@ -20,9 +18,12 @@ sources:
   - title: "Nontrivial bounds for Carbery's rectangle problem"
     authors:
       - "Vjekoslav Kovač"
+    id: "hexagon:2611.01444v1"
     type: "preprint"
+    location: "https://hexagonmath.org/2611.01444v1"
     relationship: "formalizes"
-    note: "Characteristic-3 quadratic-tower construction refuting linear-in-alpha^2 rectangle area."
+    author_endorsement: "not-contacted"
+    note: "Formalizes the qualitative disproof (F(alpha)/alpha^2 -> 0) via the characteristic-3 quadratic-tower construction; Kovač's explicit logarithmic bounds are not formalized."
   - title: "100 open problems (Problem 85)"
     authors:
       - "Ben Green"
@@ -33,6 +34,15 @@ sources:
     location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.85"
     relationship: "background"
     note: "Poses Carbery's rectangle problem (Problem 85)."
+  - title: "Multidimensional van der Corput and sublevel set estimates"
+    authors:
+      - "Anthony Carbery"
+      - "Michael Christ"
+      - "James Wright"
+    type: "article"
+    location: "J. Amer. Math. Soc. 12 (1999), 981-1015"
+    relationship: "background"
+    note: "Background source [CCW99] cited in FormalConjectures/GreensOpenProblems/85.lean."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/85.lean"
@@ -60,13 +70,13 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Challenge.lean matches the exact negated statement in FormalConjectures/GreensOpenProblems/85.lean (using `c * α ^ 2 ≤ |x₁ - x₂| * |y₁ - y₂|`, which is equivalent to the prose `> c α²` over all `c > 0`)."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Mira Leung"
-  notes: "Audited for statement fidelity, zero sorry, standard axioms only, and verified with lake comparator."
+  notes: "Self-assessed for statement fidelity against FormalConjectures/GreensOpenProblems/85.lean, zero sorry, standard Lean axioms only (propext, Classical.choice, Quot.sound), and clean Lean 4 build. Mechanical comparator verification is established by Palomar's recorded verification run."
 
 alignment:
   namespace: "Green85"

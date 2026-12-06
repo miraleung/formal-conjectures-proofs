@@ -30,13 +30,13 @@ sources:
     type: "website"
     location: "https://www.erdosproblems.com/36"
     relationship: "background"
-    note: "Minimum overlap problem asking for improved upper bounds on limsup M(n)/n below the previous 0.380926853433087 benchmark."
-  - title: "Certified 90-step rational density profile improving the minimum overlap upper bound"
+    note: "Minimum overlap problem asking for upper bounds on limsup M(n)/n below the 0.380926853433087 benchmark codified in FormalConjectures/ErdosProblems/36.lean (AlphaEvolve); note that a tighter informal bound (< 0.380876) was subsequently reported by TTT-Discover."
+  - title: "Certified 90-step rational density profile improving the FormalConjectures minimum overlap benchmark"
     authors:
       - "Mira Leung"
     type: "original-proof"
     relationship: "formalizes"
-    note: "Self-contained Lean 4 proof certifying limsup M(n)/n <= 342807127/900000000 (~0.3808968078) via Kronecker polynomial packing and finite Bernoulli concentration."
+    note: "Self-contained Lean 4 proof certifying limsup M(n)/n <= 342807127/900000000 (~0.3808968078) via Kronecker polynomial packing and finite Bernoulli concentration, improving the 0.380926853433087 benchmark in FormalConjectures/ErdosProblems/36.lean (AlphaEvolve); a tighter informal bound (< 0.380876) was subsequently reported by TTT-Discover."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/36.lean"

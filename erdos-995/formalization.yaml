@@ -4,17 +4,18 @@ version: "v0.4"
 project:
   name: "Erdős Problem 995 (Disproof)"
   description: >-
-    Formal Lean 4 disproof of Erdos995.erdos_995 from google-deepmind/formal-conjectures
-    constructing a Hadamard lacunary sequence n_j = 2^(m_j) and a mean-zero L^2([0,1])
-    function f via mutually independent dyadic spike stages such that the partial sums
-    exceed (k + 2) * N_k * sqrt(log(log N_k)) infinitely often on a set of measure >= 1/2.
+    Formal Lean 4 disproof of Erdos995.erdos_995 from google-deepmind/formal-conjectures.
+    The compared Challenge.lean theorem proves the bare negation ¬ (∀ n, IsLacunary n ->
+    ∀ f, ...) refuting the conjectured universal almost-everywhere o(N sqrt(log log N))
+    bound. Internally, Erdos995/Ws50Bridge.lean witnesses this via a Hadamard lacunary
+    sequence n_j = 2^(m_j) and a mean-zero L^2([0,1]) function f built from mutually
+    independent dyadic spike stages whose partial sums exceed (k + 2) * N_k *
+    sqrt(log(log N_k)) infinitely often on a set of measure >= 1/2.
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.NT", "math.CA", "math.PR"]
@@ -34,10 +35,17 @@ sources:
   - title: "On the strong law of large numbers"
     authors:
       - "Paul Erdős"
+    id: "https://doi.org/10.2307/1990416"
     type: "article"
-    location: "https://doi.org/10.2307/1990437"
+    location: "https://doi.org/10.2307/1990416"
     relationship: "background"
-    note: "Trans. Amer. Math. Soc. 67 (1949), 329-334; background lower bound for lacunary fractional-part sums."
+    note: "Trans. Amer. Math. Soc. 67 (1949), 51-56; background lower bound for lacunary fractional-part sums."
+  - title: "Lean 4 disproof of Erdős Problem 995 via dyadic spike stages"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Self-contained Lean 4 disproof of Erdos995.erdos_995. No exhaustive literature search was performed; no mathematical priority claim is made."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/995.lean"

@@ -5,27 +5,28 @@ project:
   name: "Proof of Erdős Problem 156 (Maximal Sidon Sets of Size O(N^{1/3}))"
   description: "Formal Lean 4 proof of Erdős Problem 156 (`Erdos156.erdos_156` in google-deepmind/formal-conjectures). Constructs, for all sufficiently large N, an inclusion-maximal Sidon subset of {1, ..., N} of cardinality O(N^{1/3}) via a quadratic Sidon seed, periodically tagged anchors, and Vapnik-Chervonenkis dimension sign-pattern bounds."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
   msc2020: ["11B13", "11B75"]
 
 sources:
-  - title: "A small maximal Sidon set of optimal order"
+  - title: "Small maximal integer Sidon sets by finite phase colorings"
     authors:
       - "Will Howe"
       - "Grant Huffman"
       - "Jensen Kohlmeyer"
       - "Liam Kruer"
     type: "preprint"
-    location: "https://hexagonmath.org/2611.00767"
+    id: "hexagon:2611.00767v1"
+    location: "https://hexagonmath.org/2611.00767v1"
     relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
     note: "Constructs an inclusion-maximal Sidon subset of {1, ..., N} of size O(N^{1/3}) using a quadratic Sidon seed, periodically tagged Sidon-ruler anchors, and VC-dimension bounds, removing the (log N)^{1/3} factor from Ruzsa (1998)."
   - title: "On Sum Sets of Sidon Sets, I"
     authors:
@@ -40,9 +41,9 @@ sources:
       - name: "Vera T. Sós"
         role: "problem-proposer"
     type: "article"
-    location: "https://www.erdosproblems.com/156"
+    location: "https://doi.org/10.1006/jnth.1994.1040"
     relationship: "background"
-    note: "Poses Erdős Problem 156 ([ESS94])."
+    note: "Journal of Number Theory 47(3) (1994), 329–347 ([ESS94]). Poses Erdős Problem 156."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/156.lean"
@@ -70,7 +71,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "IsSidon, Set.IsMaximalSidonSetIn, and Erdos156.minMaximalSidonSet are inlined in Challenge.lean (matching FormalConjectures/ErdosProblems/156.lean) so the standalone project has no external FormalConjectures dependency; the theorem statement matches upstream definitionally."
 
 review:
   status: "self-assessed"

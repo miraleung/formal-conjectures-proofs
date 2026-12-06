@@ -22,7 +22,7 @@ public import Erdos60.Ws45.Ws45Packing1
 /-!
 # Open Packing and Matrix Completion for Erdős Problem 60 Disproof (WS45)
 
-Formalizes Sections 7–8 of the paper:
+Formalizes Sections 7–8 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`):
 - Common `M`-neighbor bound for positive-codegree low vertices,
 - Lemma 7.1 (`exists_nonlight_low`): existence of a nonlight low vertex for large `q`,
 - Lemma 7.2 (`exists_maximal_packing`): maximal zero-codegree packing `T ⊆ S` of size

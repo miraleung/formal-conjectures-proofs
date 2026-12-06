@@ -1,8 +1,10 @@
 # Erdős Problem 36 Improved Upper Bound (`Erdos36.erdos_36.variants.upper`)
 
-Standalone Palomar-ready Lean 4 (`v4.35.0-rc2`) formalization proving an improved upper
-bound for Erdős's minimum overlap problem:
-`limsup M(n)/n ≤ 342807127 / 900000000 < 0.380926853433087`.
+Standalone Palomar-ready Lean 4 (`v4.35.0-rc2`) formalization proving an upper
+bound for Erdős's minimum overlap problem improving the `0.380926853433087`
+benchmark codified in `FormalConjectures/ErdosProblems/36.lean` (AlphaEvolve):
+`limsup M(n)/n ≤ 342807127 / 900000000 < 0.380926853433087`
+(note that a tighter informal bound `< 0.380876` was subsequently reported by TTT-Discover).
 
 ## Main Theorem
 

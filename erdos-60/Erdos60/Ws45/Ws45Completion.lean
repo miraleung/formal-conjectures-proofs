@@ -21,7 +21,7 @@ public import Erdos60.Ws45.Ws45Base
 /-!
 # Trace Bound and Conclusion for Erdős Problem 60 Disproof (WS45)
 
-Formalizes Sections 9–10 of the paper:
+Formalizes Sections 9–10 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`):
 - Lemma 9.2 (`lemma_9_2_cycle_transitions`): cycle transition bound on `ZMod s` (`s ≥ 3`),
 - Proposition 9.3 (`prop_9_3_trace_bound`): `tr(C) ≥ q - 3` for the matrix completion `C`,
 - Non-squareness of `4^k - 2` (`not_isSquare_four_pow_sub_two`),

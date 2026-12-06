@@ -9,12 +9,10 @@ project:
     exp(n^((c + epsilon) / log log n)). Internally, the proof witnesses the existential with a
     Wigert-type divisor bound and sieve estimate.
   authors:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
   license: Apache-2.0
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
 classification:
   arxiv:
   - math.NT

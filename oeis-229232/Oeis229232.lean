@@ -21,9 +21,12 @@ public import Mathlib
 # OEIS A229232 Conjectures 4 and 5
 
 Complete, sorry-free Lean 4 proof of Zhi-Wei Sun's finite-field circular permutation
-conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5`).
+conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5`),
+formalizing the proof of Sai Smaran S B (`hexagon:2611.01223v1`, CC-BY-4.0).
 
-*Reference:* [OEIS A229232](https://oeis.org/A229232)
+*References:*
+- Sai Smaran S B, *Primitive-Product Circular Permutations over Finite Fields: The Shifts Minus One and Plus One in Sun's Conjecture*, [hexagon:2611.01223v1](https://hexagonmath.org/2611.01223v1)
+- Zhi-Wei Sun, [arXiv:1309.1679](https://arxiv.org/abs/1309.1679) and [OEIS A229232](https://oeis.org/A229232)
 -/
 
 section OeisA229232Helpers

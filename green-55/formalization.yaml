@@ -3,27 +3,27 @@ version: "v0.4"
 
 project:
   name: "Proof of Green's Open Problem 55 (Diagonal Gowers-Type Inverse Theorem)"
-  description: "Formal Lean 4 proof of Ben Green's Open Problem #55 (`Green55.green_55` in google-deepmind/formal-conjectures), the diagonal-direction inverse theorem for the averaged box norm on F_p^n x F_p^n for odd prime p. Formalizes Nevil Wrigley's proof (2611.00905v1) via finite averages, Hermitian matrix perturbation, cocycle stability, spectral spaces with pivoted Gram-Schmidt coordinates, separating covariant Hermitian fields, eigenbasis scalarization, and scalar coset approximation."
+  description: "Formal Lean 4 proof of Ben Green's Open Problem #55 (`Green55.green_55` in google-deepmind/formal-conjectures), the diagonal-direction inverse theorem for the averaged box norm on F_p^n x F_p^n for odd prime p. Formalizes Nevil Wrigley's proof (hexagon:2611.00905v1) via finite averages, Hermitian matrix perturbation, cocycle stability, spectral spaces with pivoted Gram-Schmidt coordinates, separating covariant Hermitian fields, eigenbasis scalarization, and scalar coset approximation."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO", "math.NT"]
   msc2020: ["11B30", "05D10"]
 
 sources:
-  - title: "A diagonal Gowers-type inverse theorem"
+  - title: "On Green's Problem 55: a Gowers-type norm on F_p^n x F_p^n"
     authors:
       - "Nevil Wrigley"
+    id: "hexagon:2611.00905v1"
     type: "preprint"
-    location: "https://arxiv.org/abs/2611.00905"
+    location: "https://hexagonmath.org/2611.00905v1"
     relationship: "formalizes"
-    note: "Complete proof of the diagonal-direction inverse theorem (2611.00905v1) resolving Green's Open Problem 55."
+    author_endorsement: "not-contacted"
+    note: "Complete proof of the diagonal-direction inverse theorem (hexagon:2611.00905v1) resolving Green's Open Problem 55."
   - title: "100 open problems (Problem 55)"
     authors:
       - "Ben Green"
@@ -49,6 +49,14 @@ sources:
     type: "article"
     relationship: "background"
     note: "Annals of Mathematics (2012): 1231-1372 ([GTZ12, Conjecture 1.2])."
+  - title: "Linear equations in primes"
+    authors:
+      - "Ben Green"
+      - "Terence Tao"
+    type: "article"
+    location: "Annals of Mathematics 171(3) (2010), 1753-1850"
+    relationship: "background"
+    note: "Appendix B.1 ([GrTa10]) cited in Challenge.lean and Green55/Defs.lean."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/55.lean"
@@ -76,7 +84,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Standalone Challenge.lean and Green55/Defs.lean inline the local helpers `𝔽`, `multiplicativeDerivative`, and `Green55.boxNorm4` from FormalConjectures/GreensOpenProblems/55.lean (Mathlib-only surface); internally the proof uses reflected coordinates and pivoted Gram-Schmidt coordinates."
 
 review:
   status: "self-assessed"

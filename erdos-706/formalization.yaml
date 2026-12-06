@@ -3,30 +3,31 @@ version: "v0.4"
 
 project:
   name: "Disproof of Erdős Problem 706 (Chromatic Number of Multi-Distance Plane Graphs)"
-  description: "Formal Lean 4 disproof of Erdős Problem 706 (`Erdos706.erdos_706` in google-deepmind/formal-conjectures). Refutes the polynomial bound L(r) ≤ r^C for finite planar distance graphs with r forbidden positive distances by establishing Haar rigidity for wild rotation-invariant probability measures on the compact dual of the algebraic plane, transferring finite colorings to spectral measures, and applying an elementary Bessel J_0 certificate along geometrically separated distances A = {160000^i : 0 ≤ i < r}."
+  description: "Formal Lean 4 disproof of Erdős Problem 706 (`Erdos706.erdos_706` in google-deepmind/formal-conjectures). Refutes the polynomial bound L(r) ≤ r^C for finite planar distance graphs determined by r positive distances by establishing Haar rigidity for wild rotation-invariant probability measures on the compact dual of the algebraic plane, transferring finite colorings to spectral measures, and applying an elementary Bessel J_0 certificate along geometrically separated distances A = {160000^i : 0 ≤ i < r}."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO", "math.DS"]
   msc2020: ["05C15", "52C10"]
 
 sources:
-  - title: "Erdős Problem 706 and Uniform Multiscale Refinements"
+  - title: "Erdős problem 706 and uniform multiscale refinements"
     authors:
       - "Will Howe"
       - "Grant Huffman"
       - "Jensen Kohlmeyer"
       - "Liam Kruer"
     type: "preprint"
-    location: "https://www.erdosproblems.com/706"
+    id: "hexagon:2611.00779v1"
+    location: "https://hexagonmath.org/2611.00779v1"
     relationship: "formalizes"
-    note: "Exposition of the OpenAI–Galán argument combining character rigidity on the dual of the algebraic plane, spectral transfer from finite colorings, and Bukh's separated-distance Bessel J_0 certificate."
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the negative answer to Erdős Problem 706 via the separated-distance set A = {160000^i : 0 ≤ i < r} (Erdos706/Ws38/Bridge.lean), combining character rigidity on the compact dual of the algebraic plane, spectral transfer from finite colorings, and Bukh's separated-distance Bessel J_0 certificate. Quantitative refinements in the paper (the 4.0485^r constant, uniform product estimate, and 2^r ≤ L(r) ≤ 7^r bounds) are not formalized."
   - title: "On the combinatorial problems which I would most like to see solved"
     authors:
       - "Paul Erdős"
@@ -34,9 +35,16 @@ sources:
       - name: "Paul Erdős"
         role: "problem-proposer"
     type: "article"
-    location: "https://www.erdosproblems.com/706"
+    location: "https://doi.org/10.1007/BF02579174"
     relationship: "background"
-    note: "Combinatorica (1981), 25-42. Poses Erdős Problem 706."
+    note: "Combinatorica 1(1) (1981), 25–42. Poses Erdős Problem 706."
+  - title: "Measurable sets with excluded distances"
+    authors:
+      - "Boris Bukh"
+    type: "article"
+    location: "https://doi.org/10.1007/s00039-008-0673-8"
+    relationship: "background"
+    note: "Geometric and Functional Analysis 18 (2008), 668–697. Separated-distance Bessel J_0 spectral technique used in the closing certificate."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/706.lean"
@@ -64,7 +72,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Challenge.lean states the logical negation of the positive conjecture in FormalConjectures/ErdosProblems/706.lean (disproof) and inlines SimpleGraph.DistancePlaneGraph so the standalone project has no external FormalConjectures dependency."
 
 review:
   status: "self-assessed"
@@ -75,7 +83,7 @@ review:
 alignment:
   namespace: "Erdos706"
   statements:
-    - source: "Erdős Problem 706"
+    - source: "Negation of Erdős Problem 706 (disproof)"
       lean: "Erdos706.erdos_706"
       module: "Challenge"
       status: "proved"

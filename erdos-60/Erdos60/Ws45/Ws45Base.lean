@@ -1956,7 +1956,7 @@ lemma two_mul_choose_two_ge (x k : ℕ) :
     zify
     nlinarith [sq_nonneg ((m : ℤ) - (k : ℤ))]
 
-/-- Summed convexity bound (HMY Lemma 2.14 / `paper.txt` Lemma 2.3):
+/-- Summed convexity bound (HMY Lemma 2.14 / Howe–Huffman–Kohlmeyer–Kruer `hexagon:2611.00751v1` Lemma 2.3):
 for any `f : α → ℕ`, `s : Finset α`, and `k : ℕ`,
 `2 * k * (∑ x ∈ s, f x) ≤ 2 * (∑ x ∈ s, (f x).choose 2) + s.card * k * (k + 1)`. -/
 lemma sum_choose_two_ge {α : Type*} (s : Finset α) (f : α → ℕ) (k : ℕ) :
@@ -2502,7 +2502,7 @@ lemma Z0Mat_row_sum {V : Type*} [Fintype V] [DecidableEq V]
   push_cast
   ring
 
-/-- Complete bounded-deficiency structure proved in Sections 2.3–6 of `paper.txt`, serving as the
+/-- Complete bounded-deficiency structure proved in Sections 2.3–6 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`), serving as the
 exact interface between `Ws45Deficiency` and `Ws45Packing`. -/
 structure BoundedStructure (S : AssumedSeq) where
   K0 : ℕ

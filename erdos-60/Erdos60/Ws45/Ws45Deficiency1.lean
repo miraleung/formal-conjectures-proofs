@@ -21,7 +21,7 @@ public import Erdos60.Ws45.Ws45Base
 /-!
 # Deficiency Analysis and Bounded Structure for Erdős Problem 60 Disproof (WS45)
 
-Proves Sections 3–6 of the paper (Lemmas 3.1, 3.2, 4.1, 4.2, 5.1, 5.2, 6.1),
+Proves Sections 3–6 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`) (Lemmas 3.1, 3.2, 4.1, 4.2, 5.1, 5.2, 6.1),
 culminating in `exists_bounded_structure`.
 -/
 

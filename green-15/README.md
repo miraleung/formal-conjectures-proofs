@@ -4,9 +4,11 @@ Lean 4 formalization proving `Green15.green_15` from
 [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures)
 (`FormalConjectures/GreensOpenProblems/15.lean`).
 
-Constructs an explicit $125$-Lipschitz function $f : \mathbb{N} \to \mathbb{Z}$ whose graph
-$\{(n, f(n)) : n \in \mathbb{N}\} \subseteq \mathbb{Z}^2$ contains no non-trivial 3-term arithmetic
-progressions, formalizing Jensen Kohlmeyer and Liam Kruer,
+The compared `Challenge.lean` theorem establishes the existential statement
+`∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧ ...` (with unspecified Lipschitz constant `K`)
+whose graph $\{(n, f(n)) : n \in \mathbb{N}\} \subseteq \mathbb{Z}^2$ contains no non-trivial
+3-term arithmetic progressions. Internally, `Green15/Proof.lean` witnesses $K = 125$ via `seqF`,
+formalizing Jensen Kohlmeyer and Liam Kruer,
 [*A Lipschitz integer graph without three-term arithmetic progressions*](https://liamkruer.com/assets/work/conjectures/problems/green-15/paper/proof.pdf)
 (September 10, 2026; indexed at [liamkruer.com](https://liamkruer.com/)).
 
@@ -30,4 +32,4 @@ lake build
 ```
 
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
-https://submit.palomar-registry.org/.
+https://palomar-registry.org/.

@@ -32,13 +32,13 @@ sources:
     type: "website"
     location: "https://www.erdosproblems.com/1063"
     relationship: "background"
-    note: "Asks for estimates on n_k, the least m >= 2k such that all but at most one of m - i (0 <= i < k) divide C(m, k), improving Cambie's upper bound k * lcm(1, ..., k - 1)."
+    note: "Asks for estimates on n_k, the least m >= 2k such that all but one of m - i (0 <= i < k) divide C(m, k), improving Cambie's upper bound k * lcm(1, ..., k - 1)."
   - title: "Subexponential upper bound for Erdős Problem 1063 via pigeonhole congruences"
     authors:
       - "Mira Leung"
     type: "original-proof"
     relationship: "formalizes"
-    note: "Self-contained Lean 4 formalization proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1))."
+    note: "Self-contained Lean 4 formalization proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1)). No exhaustive literature search was performed; no mathematical priority claim is made."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1063.lean"

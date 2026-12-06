@@ -5,15 +5,14 @@ project:
   description: Clean-room Lean 4 disproof of Erdős Problem 573 (`Erdos573.erdos_573` in
     google-deepmind/formal-conjectures), a problem of Erdős and Simonovits asking whether
     ex(n; {C_3, C_4}) ~ (n/2)^(3/2). Constructs an infinite family of {C_3, C_4}-free
-    affine-equation graphs over GF(659^(h+1)) with a shared-root 7-label reciprocal partition
-    whose edge count exceeds (25001/25000) * (n/2)^(3/2) for all h >= 1.
+    affine-equation graphs over GF(659^(h+1)) with field size q = 659^(h+1), fiber size
+    r = 659^h (q = 659r), and a shared-root 7-label reciprocal partition whose edge count
+    exceeds (100001/100000) * (n/2)^(3/2) for all h >= 1.
   authors:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
   license: Apache-2.0
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
 classification:
   arxiv:
   - math.CO
@@ -93,7 +92,8 @@ automation:
     prompting_notes: Clean-room 5-module decomposition over GF(659^(h+1)) with FieldData
       (order-47 subgroup and 39 internal label pairs), AffineGraph (shared-root affine-equation
       graph), CycleFree (C_3 and C_4 exclusion), Counting (vertex card (1307r - 1)q and edge
-      lower bound (428875r^2 - 658r)q), and Asymptotics (uniform > 25001/25000 density gap).
+      lower bound (428875r^2 - 658r)q with q = 659^(h+1) and r = 659^h), and Asymptotics
+      (uniform > 100001/100000 density gap).
   spend_usd: not tracked
   notes: Human-directed problem selection, clean-room decomposition, review, and verification
     combined with AI-assisted Lean 4 proof drafting.

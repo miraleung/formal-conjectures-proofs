@@ -10,12 +10,10 @@ project:
     Z_60 x Z_12 with orthogonal spectrum Lambda_plus and transferring it via block lifting (k = 97)
     to a union of unit squares in R^2 to derive `¬ FugledeConjectureFor 2`.
   authors:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
   license: Apache-2.0
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
 classification:
   arxiv:
   - math.CA
@@ -29,9 +27,11 @@ sources:
 - title: Both directions of Fuglede's conjecture fail in dimension two
   authors:
   - Tao Zhang
+  id: arXiv:2607.15632
   type: preprint
   location: https://arxiv.org/abs/2607.15632
   relationship: formalizes
+  author_endorsement: not-contacted
   note: Constructs an explicit 60-point spectral non-tiling subset of Z_60 x Z_12 (Section 4) and proves
     a finite-to-infinite transference theorem (Proposition 2.1) yielding a bounded spectral non-tiling
     union of unit squares in R^2.

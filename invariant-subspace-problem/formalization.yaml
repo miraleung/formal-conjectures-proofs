@@ -3,14 +3,12 @@ version: "v0.4"
 
 project:
   name: "Disproof of the Invariant Subspace Problem on Separable Complex Hilbert Space"
-  description: "Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem (`InvariantSubspaceProblem.Invariant_subspace_problem` in google-deepmind/formal-conjectures). Constructs an explicit bounded linear contraction T on lp (fun _ : ℕ => ℂ) 2 as a strong operator limit of finite-dimensional cyclic nilpotent blocks whose only closed invariant subspaces are {0} and the whole space."
+  description: "Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem (`InvariantSubspaceProblem.Invariant_subspace_problem` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the bare negated universal `¬ ∀ (H : Type) ...`; internally, InvariantSubspaceProblem.lean witnesses this via `IspPartC.limitOp`, an explicit bounded linear contraction T on lp (fun _ : ℕ => ℂ) 2 constructed as a strong operator limit of finite-dimensional cyclic nilpotent blocks whose only closed invariant subspaces are {0} and the whole space."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.FA"]
@@ -20,23 +18,26 @@ sources:
   - title: "A counterexample to the invariant subspace problem on ℓ^2"
     authors:
       - "Claude (Anthropic)"
+    id: "hexagon:2612.00240"
     type: "preprint"
     location: "https://hexagonmath.org/2612.00240"
     relationship: "formalizes"
+    author_endorsement: "not-contacted"
     note: "Constructs a bounded linear contraction on the separable complex Hilbert space ℓ^2 without nontrivial closed invariant subspaces via a tower of cyclic nilpotent blocks satisfying Reach and Split invariants."
-  - title: "The Invariant Subspace Problem"
+  - title: "Recent perspectives on the Invariant Subspace Problem"
     authors:
       - "Isabelle Chalendar"
       - "Jonathan R. Partington"
-    type: "article"
+    id: "arXiv:2507.21834"
+    type: "preprint"
     location: "https://arxiv.org/abs/2507.21834"
     relationship: "background"
-    note: "Survey of the Hilbert-space Invariant Subspace Problem."
+    note: "Survey of the Invariant Subspace Problem on Hilbert and Banach spaces (July 2025)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean"
     relationship: "builds-on"
-    note: "Disproves InvariantSubspaceProblem.Invariant_subspace_problem on lp (fun _ : ℕ => ℂ) 2."
+    note: "Disproves the universal statement InvariantSubspaceProblem.Invariant_subspace_problem (internally witnessed on lp (fun _ : ℕ => ℂ) 2)."
 
 status:
   scope: "Complete sorry-free Lean 4 disproof of the Hilbert-space Invariant Subspace Problem using standard axioms only."
@@ -59,7 +60,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Differs from upstream FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean in three standard Palomar-disproof ways: (1) states the negation of the positive universal conjecture, (2) specializes the universe-polymorphic `H : Type*` to `H : Type` (which suffices for the negation since `lp (fun _ : ℕ => ℂ) 2 : Type`), and (3) inlines `ClosedInvariantSubspace` locally."
 
 review:
   status: "self-assessed"
@@ -70,10 +71,10 @@ review:
 alignment:
   namespace: "InvariantSubspaceProblem"
   statements:
-    - source: "Hilbert-Space Invariant Subspace Problem"
+    - source: "Hilbert-Space Invariant Subspace Problem (disproof)"
       lean: "InvariantSubspaceProblem.Invariant_subspace_problem"
       module: "Challenge"
       status: "proved"
-      note: "Exact negated statement matching FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean."
+      note: "Negated universal statement (`H : Type`) matching FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean."
 
 acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

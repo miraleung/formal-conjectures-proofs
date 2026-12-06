@@ -21,7 +21,7 @@ public import Erdos60.Ws45.Ws45Base
 /-!
 # Degree and Deficiency Estimates for Erdős Problem 60 (WS45)
 
-Formalizes Section 2 of `paper.txt` (Lemma 2.3 and all degree/deficiency estimates):
+Formalizes Section 2 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`) (Lemma 2.3 and all degree/deficiency estimates):
 - Attachment lemma (2.4): `|T| - |D| ≤ 2`,
 - Minimum degree bound `d(v) > a + c q / 2` from `HmyStabilityStmt`,
 - Upper degree bound `D₀ ≤ q + 3`,
@@ -151,7 +151,7 @@ private lemma card_le_card_connectedComponent_add_card_edges
     Fintype.card V ≤ Fintype.card G.ConnectedComponent + G.edgeFinset.card :=
   card_le_card_connectedComponent_add_card_edges_aux G.edgeFinset.card G rfl
 
-/-- Attachment lemma (equation (2.4) of `paper.txt`):
+/-- Attachment lemma (equation (2.4) of Howe–Huffman–Kohlmeyer–Kruer `hexagon:2611.00751v1`):
 If `P` has diameter at most 2, `H ≤ P`, and every vertex in `V` has at most one `H`-neighbor
 in `T`, then `|T| - |E(P) \ E(H)| ≤ 2`. -/
 theorem attachment_lemma {V : Type*} [Fintype V] [DecidableEq V]
@@ -1550,7 +1550,7 @@ end HighAndFpos
 
 section DegEstInterface
 
-/-- Bundled degree and deficiency estimates from Section 2 of `paper.txt`. -/
+/-- Bundled degree and deficiency estimates from Section 2 of Howe–Huffman–Kohlmeyer–Kruer (`hexagon:2611.00751v1`). -/
 structure DegEstData (S : AssumedSeq) where
   hmax_deg : ∀ i v, (S.G i).degree v ≤ S.q i + 2
   C_high : ℕ

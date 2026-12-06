@@ -122,11 +122,12 @@ def FugledeConjectureFor (n : ℕ) : Prop :=
       (isSpectral Ω ↔ tilesByTranslation Ω)
 
 /--
-**Fuglede's conjecture** fails in two dimensions: there exists a bounded subset of ℝ^2 with
-positive Lebesgue measure that is spectral yet does not tile ℝ^2 by translation.
+**Fuglede's conjecture** fails in two dimensions (`¬ FugledeConjectureFor 2`), refuting the
+equivalence between spectrality and translational tiling for bounded measurable subsets of ℝ^2
+of positive Lebesgue measure.
 
-[Zh26] announces a negative answer in both directions, from two explicit $60$-point subsets of
-$\mathbb{Z}_{60} \times \mathbb{Z}_{12}$ lifted to finite unions of unit squares in $\mathbb{R}^2$.
+(Internally, the proof follows [Zh26] via an explicit $60$-point subset of
+$\mathbb{Z}_{60} \times \mathbb{Z}_{12}$ lifted to a finite union of unit squares in $\mathbb{R}^2$.)
 -/
 theorem FugledeConjecture.variants.dim_2 :
     ¬ FugledeConjectureFor 2 := by

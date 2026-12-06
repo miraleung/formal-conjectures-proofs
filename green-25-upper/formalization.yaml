@@ -16,14 +16,11 @@ project:
     Kitamura's Apache-2.0 Lean 4 formalization (`KitaKen1/green-25-upper-bound`,
     commit 3a54a688dfc4d7b9c8990bbaeb1a124c075454e4).
   authors:
-    - name: "Kenta Kitamura"
-      github: "KitaKen1"
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Kenta Kitamura"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO", "math.NT"]
@@ -35,7 +32,7 @@ sources:
       - "Kenta Kitamura"
     id: "https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4"
     type: "website"
-    location: "https://github.com/KitaKen1/green-25-upper-bound/tree/3a54a688dfc4d7b9c8990bbaeb1a124c075454e4 (README.md and lean/Green25UpperFC.lean)"
+    location: "README.md and lean/Green25UpperFC.lean"
     relationship: "formalizes"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"

@@ -22,8 +22,8 @@ attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
 /-!
 # Large Numerators Bound for the Classical Theta Function Sum
 
-This file formalizes Section 5 of the proof of Conjecture 4.4 of
-[arxiv/2501.03234](https://arxiv.org/abs/2501.03234):
+This file adapts Section 5 of Robert Renneson ([hexagon:2611.01493v1](https://hexagonmath.org/2611.01493)),
+proving Conjecture 4.4 of Berndt–Bhat–Meyer–Xie–Zaharescu ([arXiv:2501.03234](https://arxiv.org/abs/2501.03234)):
 discrepancy-energy inequality, single-column bound, $\omega(n)$ divisor-energy split,
 and the bound on $|\Phi_{\mathrm{mid}} - T_{\mathrm{small}}|$ for $Z < n < p$.
 -/

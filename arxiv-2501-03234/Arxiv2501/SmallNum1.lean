@@ -22,8 +22,9 @@ attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
 /-!
 # Small-Numerator Bound for the Theta Arithmetic Sum
 
-*Reference:* [arxiv/2501.03234](https://arxiv.org/abs/2501.03234)
-Self-contained formalization of Section 8: elementary bilinear prime-box bound,
+*References:* Robert Renneson ([hexagon:2611.01493v1](https://hexagonmath.org/2611.01493)),
+proving Conjecture 4.4 of Berndt–Bhat–Meyer–Xie–Zaharescu ([arXiv:2501.03234](https://arxiv.org/abs/2501.03234)).
+Self-contained formalization of Section 8 of Renneson: elementary bilinear prime-box bound,
 prime selection, Bonferroni sieve, smoothed half-interval indicator, and the
 explicit bound on `T_small`.
 -/

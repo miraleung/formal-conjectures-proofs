@@ -5,18 +5,17 @@ project:
   name: "Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph)"
   description: >-
     Formal Lean 4 proof of Ben Green's Open Problem 15 (`Green15.green_15` in
-    google-deepmind/formal-conjectures). Constructs an explicit 125-Lipschitz
-    function f : ℕ -> ℤ whose graph {(n, f(n))} in ℤ^2 contains no non-trivial
-    3-term arithmetic progressions, following Kohlmeyer and Kruer (2026) via a
-    4-uniform 6-letter substitution with base-3 endpoint tags and a finite-state
-    descent invariant.
+    google-deepmind/formal-conjectures). The compared Challenge.lean theorem
+    establishes the existential `∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧ ...`
+    whose graph {(n, f(n))} in ℤ^2 contains no non-trivial 3-term arithmetic
+    progressions; internally, Green15/Proof.lean witnesses K = 125 via `seqF`,
+    following Kohlmeyer and Kruer (2026) via a 4-uniform 6-letter substitution
+    with base-3 endpoint tags and a finite-state descent invariant.
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO", "math.NT"]

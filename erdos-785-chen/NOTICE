@@ -1,0 +1,6 @@
+Erdős Problem 785 (Chen Conjecture)
+Copyright 2026 Mira Leung
+
+This product includes Lean 4 statement definitions adapted from
+google-deepmind/formal-conjectures (Apache-2.0 License):
+  FormalConjectures/ErdosProblems/785.lean

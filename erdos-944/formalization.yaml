@@ -3,37 +3,39 @@ version: "v0.4"
 
 project:
   name: "Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality)"
-  description: "Formal Lean 4 proof of Erdős Problem 944 (`Erdos944.erdos_944` in google-deepmind/formal-conjectures). Constructs, for every k ≥ 4 and r ≥ 1, a k-vertex-critical graph in which every critical set of edges has cardinality strictly greater than r, combining the cyclic Cayley/ZMod(n) construction with CRT character-deficit rigidity for k = 4 (Kruer–Kohlmeyer) and circulant Cayley-graph constructions for k ≥ 5 (Skottová–Steiner)."
+  description: "Formal Lean 4 proof of Erdős Problem 944 (`Erdos944.erdos_944` in google-deepmind/formal-conjectures). Constructs, for every k ≥ 4 and r ≥ 1, a k-vertex-critical graph in which every critical set of edges has cardinality strictly greater than r, combining the ZMod n Cayley-plus-chord construction with CRT character-deficit rigidity for k = 4 (Kruer–Kohlmeyer, hexagon:2611.00772v1) and circulant Cayley-graph constructions for k ≥ 5 (Skottová–Steiner, arXiv:2508.08703)."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO"]
   msc2020: ["05C15"]
 
 sources:
-  - title: "Vertex-critical graphs far from edge-criticality for k = 4"
+  - title: "Vertex-critical four-chromatic graphs with no small critical edge set"
     authors:
       - "Liam Kruer"
       - "Jensen Kohlmeyer"
+    id: "hexagon:2611.00772v1"
     type: "preprint"
-    location: "https://www.erdosproblems.com/944"
+    location: "https://hexagonmath.org/2611.00772"
     relationship: "formalizes"
-    note: "Resolves the k = 4 case of Erdős Problem 944 for all r ≥ 1 via cyclic graphs over ZMod n with CRT character-deficit bounds."
-  - title: "Vertex-critical graphs far from edge-criticality"
+    author_endorsement: "not-contacted"
+    note: "Resolves the k = 4 case of Erdős Problem 944 for all r ≥ 1 via ZMod n Cayley-plus-chord graphs with CRT character-deficit bounds."
+  - title: "Critical edge sets in vertex-critical graphs"
     authors:
-      - "Tereza Skottová"
+      - "Ema Skottová"
       - "Raphael Steiner"
+    id: "arXiv:2508.08703"
     type: "preprint"
     location: "https://arxiv.org/abs/2508.08703"
     relationship: "formalizes"
+    author_endorsement: "not-contacted"
     note: "Resolves Erdős Problem 944 for all k ≥ 5 and r ≥ 1 via circulant graph constructions."
-  - title: "On the chromatic number of graphs and set-systems"
+  - title: "On some aspects of my work with Gabriel Dirac"
     authors:
       - "Paul Erdős"
     contributors:
@@ -42,7 +44,7 @@ sources:
     type: "article"
     location: "https://www.erdosproblems.com/944"
     relationship: "background"
-    note: "Poses Erdős Problem 944 (Dirac–Erdős problem)."
+    note: "Annals of Discrete Mathematics 41 (1989), generalizing Dirac (1970); poses Erdős Problem 944."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/944.lean"
@@ -70,7 +72,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Standalone Challenge.lean and Erdos944/Defs.lean inline the local vertex-criticality and critical-edge-set definitions from FormalConjectures/ErdosProblems/944.lean (Mathlib-only surface)."
 
 review:
   status: "self-assessed"

@@ -63,7 +63,7 @@ automation:
         wall_time: "several hours"
         spend_usd: "not tracked"
         hardware: "standard Linux workstation"
-      prompting_notes: "Decomposed analytic number theory argument into 10 modules under Erdos1201/ covering primes, cofactor setup, Parseval, MVT, exponential sums, Halász–Montgomery, Ramaré ladder, and final assembly."
+      prompting_notes: "Decomposed analytic number theory argument into 10 proof modules (plus Defs.lean) under Erdos1201/ covering primes, cofactor setup, Parseval, MVT, exponential sums, Halász–Montgomery, Ramaré ladder, and final assembly."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
 

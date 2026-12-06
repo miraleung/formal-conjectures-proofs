@@ -5,6 +5,20 @@ Standalone Lean 4 / Palomar proof of **Conjecture 4.4** (`Arxiv2501_03234.conjec
 
 > For every `n : ℕ`, `n * k < S k` for all sufficiently large odd primes `k`.
 
+## Proof Overview
+
+Adapts Robert Renneson's proof architecture (`hexagon:2611.01493v1`) without Weil's Kloosterman
+bound — combining cotangent/digamma decomposition (`Arxiv2501/Reduction.lean`), discrepancy-energy
+bounds (`Arxiv2501/LargeNum.lean`), and an elementary bilinear prime-box Bonferroni sieve
+(`Arxiv2501/SmallNum1.lean`, `SmallNum2.lean`, `SmallNumB.lean`) — to prove
+`S(p) >= 0.05 * p * log p` for `log log p >= 250` (`Arxiv2501/Bridge.lean`), implying
+Conjecture 4.4.
+
+## References
+
+- Robert Renneson, *An asymptotic formula and an explicit positivity bound for the theta arithmetic sum*, [hexagon:2611.01493v1](https://hexagonmath.org/2611.01493v1).
+- Bruce C. Berndt, Raghavendra N. Bhat, Jeffrey L. Meyer, Likun Xie, and Alexandru Zaharescu, *An Arithmetic Sum Associated with the Classical Theta Function*, Results in Mathematics 81 (2026), article 25 ([doi:10.1007/s00025-025-02584-2](https://doi.org/10.1007/s00025-025-02584-2), [arXiv:2501.03234v3](https://arxiv.org/abs/2501.03234v3)).
+
 ## Verification
 
 ```bash
@@ -16,4 +30,4 @@ lake build Challenge
 ./scripts/verify-comparator.sh
 ```
 
-Submitted to the [Palomar Registry](https://submit.palomar-registry.org/) via `comparator.json`.
+Packaged for submission to the [Palomar Registry](https://palomar-registry.org/) via `comparator.json`.

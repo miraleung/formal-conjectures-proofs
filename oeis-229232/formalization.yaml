@@ -6,29 +6,48 @@ project:
   description: >-
     Formal Lean 4 proof of Zhi-Wei Sun's finite-field circular permutation
     conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5` in
-    google-deepmind/formal-conjectures). Proves that for every finite field F
-    with q > 7 elements, there exist circular permutations of Fˣ whose adjacent
-    products minus 1 (conjecture_4) and plus 1 (conjecture_5) are all primitive
-    elements of F, combining Menger's theorem, the Chvátal–Erdős Hamiltonian
-    cycle criterion, multiplicative-character Jacobi-sum expander mixing, a
-    Cohen–Trudgian prime sieve for q ≥ 8100, a kernel-verified finite sieve for
-    7 < q < 8100, and explicit witness cycles for the 44 remaining fields.
+    google-deepmind/formal-conjectures), formalizing Sai Smaran S B's proof
+    (`hexagon:2611.01223v1`). Proves that for every finite field F with q > 7
+    elements, there exist circular permutations of Fˣ whose adjacent products
+    minus 1 (conjecture_4) and plus 1 (conjecture_5) are all primitive elements
+    of F, combining Menger's theorem, the Chvátal–Erdős Hamiltonian cycle
+    criterion, multiplicative-character Jacobi-sum expander mixing, a
+    Cohen–Huczynska–Trudgian prime sieve for q ≥ 8100, a kernel-verified finite
+    sieve for 7 < q < 8100, and finite-case verification across the 44 remaining
+    prime-power fields (88 (q, ±1) cases: 69 explicit cycles, 18 sign-transport
+    reductions, and 1 characteristic-2 reduction).
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
   msc2020: ["11T30", "05C45"]
 
 sources:
-  - title: "Proof of Zhi-Wei Sun's finite-field primitive-product circular permutation conjectures"
-    type: "original-proof"
-    relationship: "other"
+  - title: "Primitive-Product Circular Permutations over Finite Fields: The Shifts Minus One and Plus One in Sun's Conjecture"
+    authors:
+      - "Sai Smaran S B"
+    type: "preprint"
+    id: "hexagon:2611.01223v1"
+    location: "https://hexagonmath.org/2611.01223v1"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the proof strategy in hexagon:2611.01223v1 (CC-BY-4.0)."
+  - title: "On some conjectures by Zhi-Wei Sun"
+    authors:
+      - "Zhi-Wei Sun"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    type: "preprint"
+    id: "arXiv:1309.1679"
+    location: "https://arxiv.org/abs/1309.1679"
+    relationship: "background"
+    note: "Poses the finite-field primitive-product circular permutation conjectures."
   - title: "OEIS A229232"
     authors:
       - "Zhi-Wei Sun"
@@ -65,7 +84,7 @@ automation:
         wall_time: "several hours"
         spend_usd: "not tracked"
         hardware: "standard Linux workstation"
-      prompting_notes: "Decomposed into graph theory (Menger + Chvátal–Erdős), character-sum expander mixing + Cohen–Trudgian sieve, kernel-verified small-field sieve, and 44 explicit cycles."
+      prompting_notes: "Decomposed into graph theory (Menger + Chvátal–Erdős), character-sum expander mixing + Cohen–Huczynska–Trudgian sieve, kernel-verified small-field sieve, and finite-case verification across the 44 remaining prime-power fields (69 explicit cycles, 18 sign-transport reductions, 1 characteristic-2 reduction)."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection and verification combined with AI-assisted Lean 4 proof drafting."
 

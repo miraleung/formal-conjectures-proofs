@@ -3,14 +3,12 @@ version: "v0.4"
 
 project:
   name: "Proof of arXiv:2501.03234 Conjecture 4.4 (Theta Arithmetic Sum Growth)"
-  description: "Formal Lean 4 proof of Conjecture 4.4 of Berndt, Bhat, Meyer, Xie, and Zaharescu (`Arxiv.«2501.03234».conjecture_4_4` in google-deepmind/formal-conjectures). Proves that for every n in N, S(k) > n * k for all sufficiently large odd primes k via cotangent/digamma decomposition and exponential-sum bounds."
+  description: "Formal Lean 4 proof of Conjecture 4.4 of Berndt, Bhat, Meyer, Xie, and Zaharescu (`Arxiv2501_03234.conjecture_4_4`, canonicalized namespace for `Arxiv.«2501.03234».conjecture_4_4` in google-deepmind/formal-conjectures). Proves that for every n in N, S(k) > n * k for all sufficiently large odd primes k via cotangent/digamma decomposition, discrepancy-energy bounds, and an elementary bilinear prime-box Bonferroni sieve establishing S(p) >= 0.05 * p * log p for log log p >= 250 without Weil's Kloosterman bound."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.NT"]
@@ -21,20 +19,24 @@ sources:
     authors:
       - "Robert Renneson"
     type: "preprint"
-    location: "https://hexagonmath.org/2611.01493"
-    relationship: "formalizes"
-    note: "Proves S(p) = (1/2) p log p + O(p (log p)^(3/4) (log log p)^2) and S(p) > (2/5) p log p for log log p >= 250, implying Conjecture 4.4."
-  - title: "The theta arithmetic sum and its positivity"
+    id: "hexagon:2611.01493v1"
+    location: "https://hexagonmath.org/2611.01493v1"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: "Renneson proves S(p) = (1/2) p log p + O(p (log p)^(3/4) (log log p)^2) and S(p) > (2/5) p log p for log log p >= 250. This formalization adapts Renneson's cotangent/digamma decomposition, discrepancy-energy, and elementary prime-box Bonferroni sieve without Weil's Kloosterman/exponential-sum bound to establish S(p) >= 0.05 p log p for log log p >= 250 (Arxiv2501/Bridge.lean), which implies Conjecture 4.4."
+  - title: "An Arithmetic Sum Associated with the Classical Theta Function"
     authors:
       - "Bruce C. Berndt"
-      - "D. Bhat"
-      - "J. Meyer"
-      - "K. Xie"
+      - "Raghavendra N. Bhat"
+      - "Jeffrey L. Meyer"
+      - "Likun Xie"
       - "Alexandru Zaharescu"
     type: "preprint"
-    location: "https://arxiv.org/abs/2501.03234"
+    id: "arXiv:2501.03234"
+    location: "https://arxiv.org/abs/2501.03234v3"
     relationship: "background"
-    note: "Poses Conjecture 4.4."
+    note: "Published in Results in Mathematics 81 (2026), article 25 (https://doi.org/10.1007/s00025-025-02584-2). Poses Conjecture 4.4."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean"

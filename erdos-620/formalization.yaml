@@ -34,15 +34,17 @@ sources:
     location: "https://www.erdosproblems.com/620"
     relationship: "background"
     note: "Asks for the asymptotic order of growth of f_{3,4}(n), the largest guaranteed triangle-free induced subgraph of an n-vertex K_4-free graph."
-  - title: "A proof of the Erdős–Rogers problem for K_4"
+  - title: "On the Erdős-Rogers function"
     authors:
       - "Robert Morris"
       - "Julian Sahasrabudhe"
-      - "Jacques Verstraete"
+      - "Jacques Verstraëte"
+    id: "arXiv:2607.16118"
     type: "preprint"
+    location: "https://arxiv.org/abs/2607.16118"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Provides the K_4-free upper-bound construction establishing f_{3,4}(n) = O(sqrt(n log n)), paired here with the Ajtai–Erdős–Komlós–Szemerédi lower bound."
+    note: "Provides the K_4-free upper-bound construction establishing f_{3,4}(n) = O(sqrt(n log n)), paired here with the Ajtai–Erdős–Komlós–Szemerédi (1981) lower bound."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/620.lean"

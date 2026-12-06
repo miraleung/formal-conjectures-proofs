@@ -5,27 +5,40 @@ project:
   name: "Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4))"
   description: "Formal Lean 4 disproof of Erdős Problem 60 (`Erdos60.erdos_60` in google-deepmind/formal-conjectures). Refutes the Erdős–Simonovits conjecture that every sufficiently large n-vertex graph with more than ex(n; C_4) edges contains at least c * sqrt(n) copies of C_4 by analyzing C_4-free extremal graphs on n = q^2 + q + 2 vertices along q = 4^k via polarity splitting, He–Ma–Yang stability, deficiency propagation, maximal zero-codegree packing, symmetric binary matrix completion, and cycle-transition trace lower bounds."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO"]
   msc2020: ["05C35", "05C38"]
 
 sources:
-  - title: "Some extremal results on 4-cycles"
+  - title: "Four-cycles one edge above the extremal threshold"
     authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    type: "preprint"
+    id: "hexagon:2611.00751v1"
+    location: "https://hexagonmath.org/2611.00751v1"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the disproof of Erdős Problem 60 via polarity splitting, He–Ma–Yang stability, deficiency propagation, maximal zero-codegree packing, and symmetric binary matrix completion along n = q^2 + q + 2, q = 4^k."
+  - title: "Some exact results on 4-cycles: stability and supersaturation"
+    authors:
+      - "Jialin He"
       - "Jie Ma"
-      - "Jian He"
-      - "Tianying Yang"
+      - "Tianchi Yang"
     type: "article"
-    location: "https://www.erdosproblems.com/60"
-    relationship: "background"
-    note: "Journal of Combinatorial Theory, Series B (2021). Establishes stability and supersaturation for C_4-free graphs on q^2 + q + 1 vertices."
+    id: "arXiv:1912.00986"
+    location: "https://arxiv.org/abs/1912.00986"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "CSIAM Transactions on Applied Mathematics 4(1) (2023), pp. 74–128 (arXiv:1912.00986). Establishes stability and supersaturation for C_4-free graphs near ex(n; C_4); adapted in Erdos60/Ws45/Ws45Hmy*.lean."
   - title: "Erdős Problem 60"
     authors:
       - "Paul Erdős"
@@ -35,7 +48,7 @@ sources:
         role: "problem-proposer"
       - name: "Miklós Simonovits"
         role: "problem-proposer"
-    type: "other"
+    type: "website"
     location: "https://www.erdosproblems.com/60"
     relationship: "background"
     note: "Poses the C_4 supersaturation conjecture above ex(n; C_4)."
@@ -66,7 +79,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "Challenge.lean states the logical negation of the positive conjecture in FormalConjectures/ErdosProblems/60.lean (disproving the c * sqrt(n) C_4 supersaturation conjecture above ex(n; C_4))."
 
 review:
   status: "self-assessed"
@@ -77,7 +90,7 @@ review:
 alignment:
   namespace: "Erdos60"
   statements:
-    - source: "Erdős Problem 60"
+    - source: "Negation of Erdős Problem 60 (disproof)"
       lean: "Erdos60.erdos_60"
       module: "Challenge"
       status: "proved"

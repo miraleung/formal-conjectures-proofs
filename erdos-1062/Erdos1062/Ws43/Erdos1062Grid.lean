@@ -20,7 +20,7 @@ public import Mathlib
 /-!
 # Erdős Problem 1062: Two-prime grid, upper bound, and density
 
-Formalization of Sections 2, 3, and 5 of Kruer–Kohlmeyer (arXiv:2611.00774v1):
+Formalization of Sections 2, 3, and 5 of Kruer–Kohlmeyer (hexagon:2611.00774v1):
 rectangle decomposition on the `{2, 3}`-grid, forced-loss upper bound `f(n) ≤ U(n)`,
 and the limiting density `U(n) / n → c`.
 -/

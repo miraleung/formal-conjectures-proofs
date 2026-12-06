@@ -5,12 +5,10 @@ project:
   name: "Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree)"
   description: "Formal Lean 4 proof of Erdős Problem 911 (`Erdos911.erdos_911` in google-deepmind/formal-conjectures). Proves there exists f(x) with f(x)/x -> infinity and C_0 such that every finite graph G on n > 0 vertices with e(G) >= C*n (C >= C_0) satisfies r_hat(G) > f(C) * e(G), via polynomial degree regularization, local sparsity extraction, four-stage dense-block Lovasz Local Lemma component diversity, narrow-degree bounds, and bipartite incidence bounds."
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO"]
@@ -24,8 +22,10 @@ sources:
       - "Jensen Kohlmeyer"
       - "Liam Kruer"
     type: "preprint"
-    location: "https://www.erdosproblems.com/911"
+    id: "hexagon:2611.00762v1"
+    location: "https://hexagonmath.org/2611.00762v1"
     relationship: "formalizes"
+    author_endorsement: "not-contacted"
     note: "Formalizes the polynomial degree reduction, local sparsity core, refined entropy-block diversity, narrow-degree bound, bipartite incidence bound, and final assembly."
   - title: "Some of my favourite problems which recently have been solved"
     authors:
@@ -64,7 +64,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: "SimpleGraph.sizeRamsey is inlined in Challenge.lean and Erdos911/Defs.lean (matching FormalConjectures/ErdosProblems/911.lean) so the standalone project has no external FormalConjectures dependency; the theorem statement matches upstream definitionally."
 
 review:
   status: "self-assessed"

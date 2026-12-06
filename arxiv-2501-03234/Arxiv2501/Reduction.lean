@@ -23,8 +23,9 @@ attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
 /-!
 # Reduction of $S(p)$ to Weighted Digamma Fluctuations
 
-*Reference:* [arxiv/2501.03234](https://arxiv.org/abs/2501.03234)
-This file formalizes Section 2 of the reduction of $S(p)$ to
+*References:* Robert Renneson ([hexagon:2611.01493v1](https://hexagonmath.org/2611.01493)),
+proving Conjecture 4.4 of Berndt–Bhat–Meyer–Xie–Zaharescu ([arXiv:2501.03234](https://arxiv.org/abs/2501.03234)).
+This file adapts Section 2 of Renneson's reduction of $S(p)$ to
 $M(p) + \Phi_{\mathrm{head}}(p) + \Phi_{\mathrm{mid}}(p) + O(1)$
 without Weil's Kloosterman bound.
 -/

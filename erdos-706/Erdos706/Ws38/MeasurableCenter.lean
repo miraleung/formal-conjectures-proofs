@@ -21,7 +21,7 @@ public import Erdos706.Defs
 /-!
 # Measurable center without moment assumptions (Lemma 2.7)
 
-This file formalizes Lemma 2.7 from arXiv:2611.00779: for any Borel probability measure
+This file formalizes Lemma 2.7 from Howe et al. (2026, https://hexagonmath.org/2611.00779): for any Borel probability measure
 $\lambda$ on $\mathbb{R}^2$, the objective
 $$J_\lambda(s) = \int_{\mathbb{R}^2} \left(\sqrt{1 + \|s - t\|^2} - \sqrt{1 + \|t\|^2}\right)
 \, d\lambda(t)$$

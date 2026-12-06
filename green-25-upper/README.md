@@ -59,7 +59,7 @@ lake build
 ```
 
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
-https://submit.palomar-registry.org/.
+https://palomar-registry.org/.
 
 ## Upstream Attribution & Provenance
 
