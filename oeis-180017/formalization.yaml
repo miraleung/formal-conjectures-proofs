@@ -1,0 +1,24 @@
+version: "v0.4"
+project:
+  title: "Proof of OEIS A180017 Conjecture (Base-3 Minus Base-2 Digit Sum)"
+  description: >-
+    Unconditional elementary Lean 4 proof of Charles R Greathouse IV's 2013
+    OEIS A180017 conjecture (OeisA180017.conjecture): for every integer z,
+    infinitely many natural numbers n satisfy s_3(n) - s_2(n) = z. Uses
+    carry-free additivity, direct second-moment concentration on arithmetic
+    multiples of 2^p 3^q, discrete intermediate value sweeping, and an
+    explicit four-stage window-filling bootstrap without native_decide.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/oeis-180017"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11A63"
+    - "11B83"
+  problem_status: "proved"
+  source_reference: "https://oeis.org/A180017"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Original elementary Lean 4 proof; zero sorry, zero native_decide, standard axioms only."

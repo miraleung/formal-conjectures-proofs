@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (58 Palomar-Ready Projects)
+## Theorems (59 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -67,6 +67,7 @@ self-contained Lake project per theorem subdirectory.
 | 56 | [`erdos-785-chen/`](erdos-785-chen/README.md) | `Erdos785.erdos_785.variants.chen_conjecture` | Proved | [#9335](https://github.com/google-deepmind/formal-conjectures/pull/9335) |
 | 57 | [`erdos-664-block-design/`](erdos-664-block-design/README.md) | `Erdos664.erdos_664.variants.block_design` | Disproved | [#9336](https://github.com/google-deepmind/formal-conjectures/pull/9336) |
 | 58 | [`petersen-coloring-conjecture/`](petersen-coloring-conjecture/README.md) | `PetersenColoringConjecture.petersen_coloring_conjecture` | Disproved | [#9349](https://github.com/google-deepmind/formal-conjectures/pull/9349) |
+| 59 | [`oeis-180017/`](oeis-180017/README.md) | `OeisA180017.conjecture` | Proved | `palomar/oeis-180017` |
 
 ## Local Verification
 
