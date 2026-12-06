@@ -62,6 +62,7 @@ self-contained Lake project per theorem subdirectory.
 | 51 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | `ws58/erdos-620` |
 | 52 | [`erdos-1201/`](erdos-1201/README.md) | `Erdos1201.erdos_1201` | Proved | `ws54/erdos-1201` |
 | 53 | [`erdos-1183-parts-iii/`](erdos-1183-parts-iii/README.md) | `Erdos1183.erdos_1183.parts.iii` | Proved | `palomar/erdos-1183-parts-iii` |
+| 54 | [`erdos-1189-parts-iii/`](erdos-1189-parts-iii/README.md) | `Erdos1189.erdos_1189.parts.iii` | Proved | `palomar/erdos-1189-parts-iii` |
 
 ## Local Verification
 

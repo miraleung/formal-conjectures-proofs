@@ -1,0 +1,21 @@
+version: "v0.4"
+project:
+  title: "Proof of Erdős Problem 1189 Part (iii) (Maximum Reciprocal Sum of Irreducible Covering Sets)"
+  description: >-
+    Unconditional Lean 4 proof of Erdős Problem 1189 part (iii), establishing
+    that maxReciprocalSum k = Theta(log k) for irreducible covering sets of
+    size k, with answer fun k => Real.log (k : Real).
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1189-parts-iii"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11B25"
+    - "11A07"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/1189"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
