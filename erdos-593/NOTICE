@@ -1,7 +1,0 @@
-Erdős Problem 160 (Improved Upper Bound)
-Copyright 2026 Mira Leung
-
-This product includes Lean 4 statement definitions adapted from
-google-deepmind/formal-conjectures (Apache-2.0 License):
-  FormalConjectures/ErdosProblems/160.lean
-  FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean

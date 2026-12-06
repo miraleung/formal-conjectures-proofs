@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (59 Palomar-Ready Projects)
+## Theorems (51 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -57,17 +57,9 @@ self-contained Lake project per theorem subdirectory.
 | 46 | [`erdos-1062/`](erdos-1062/README.md) | `Erdos1062.erdos_1062.parts.ii` | Proved | `ws43/erdos-1062` |
 | 47 | [`erdos-160-upper/`](erdos-160-upper/README.md) | `Erdos160.erdos_160.better_upper`, `Erdos160.erdos_160.known_upper` | Proved | `ws47/erdos-160-upper` |
 | 48 | [`erdos-995/`](erdos-995/README.md) | `Erdos995.erdos_995` | Disproved | `ws50/erdos-995` |
-| 49 | [`green-35-lower/`](green-35-lower/README.md) | `Green35.green_35.lower` | Proved | `ws55/green-35-lower` |
-| 50 | [`erdos-96/`](erdos-96/README.md) | `Erdos96.erdos_96` | Disproved | `ws52/erdos-96` |
-| 51 | [`erdos-36-upper/`](erdos-36-upper/README.md) | `Erdos36.erdos_36.variants.upper` | Proved | `ws60/erdos-36-upper` |
-| 52 | [`erdos-1063-upper/`](erdos-1063-upper/README.md) | `Erdos1063.erdos_1063.better_upper` | Proved | `ws49/erdos-1063-upper` |
-| 53 | [`green-31-upper/`](green-31-upper/README.md) | `Green31.green_31.variants.upper_eventually`, `Green31.green_31.upper` | Proved | `ws46/green-31-upper` |
-| 54 | [`constant6a-lower/`](constant6a-lower/README.md) | `Constant6a.c6a_lower_bound_improved` | Proved | `ws48/constant6a-lower` |
-| 55 | [`erdos-593/`](erdos-593/README.md) | `Erdos593.erdos_593` (+ 5 variants) | Proved | `ws57/erdos-593` |
-| 56 | [`wowii-84/`](wowii-84/README.md) | `WrittenOnTheWallII.GraphConjecture84.conjecture84` | Proved | `ws56/wowii-84` |
-| 57 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | `ws58/erdos-620` |
-| 58 | [`erdos-81/`](erdos-81/README.md) | `Erdos81.erdos_81` | Proved | `ws59/erdos-81` |
-| 59 | [`erdos-308-all/`](erdos-308-all/README.md) | `Erdos308.erdos_308.variants.all_N` | Proved | `ws53/erdos-308-all` |
+| 49 | [`erdos-36-upper/`](erdos-36-upper/README.md) | `Erdos36.erdos_36.variants.upper` | Proved | `ws60/erdos-36-upper` |
+| 50 | [`erdos-1063-upper/`](erdos-1063-upper/README.md) | `Erdos1063.erdos_1063.better_upper` | Proved | `ws49/erdos-1063-upper` |
+| 51 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | `ws58/erdos-620` |
 
 ## Local Verification
 
