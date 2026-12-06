@@ -68,6 +68,7 @@ self-contained Lake project per theorem subdirectory.
 | 57 | [`erdos-664-block-design/`](erdos-664-block-design/README.md) | `Erdos664.erdos_664.variants.block_design` | Disproved | [#9336](https://github.com/google-deepmind/formal-conjectures/pull/9336) |
 | 58 | [`petersen-coloring-conjecture/`](petersen-coloring-conjecture/README.md) | `PetersenColoringConjecture.petersen_coloring_conjecture` | Disproved | [#9349](https://github.com/google-deepmind/formal-conjectures/pull/9349) |
 | 59 | [`oeis-180017/`](oeis-180017/README.md) | `OeisA180017.conjecture` | Proved | [#9350](https://github.com/google-deepmind/formal-conjectures/pull/9350) |
+| 60 | [`elliptic-curve-rank-32/`](elliptic-curve-rank-32/README.md) | `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo` | Proved | `palomar/elliptic-curve-rank-32` |
 
 ## Local Verification
 

@@ -1,0 +1,28 @@
+version: "v0.4"
+project:
+  title: "Existence of an Elliptic Curve over Q of Rank at Least 32"
+  description: >-
+    Unconditional, self-contained Lean 4 proof of
+    EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo: there exists a
+    reduced short Weierstrass elliptic curve over Q of Mordell-Weil rank at
+    least 32. Uses a reduced integral short Weierstrass model of ICARM curve
+    #4239 (Elkies, Klagsbrun, and Li), 32 kernel-certified Z-linearly
+    independent rational points via unramified p-adic 2-descent homomorphisms
+    and an explicit F_2 inverse matrix, and a completely self-contained proof
+    of Mordell's theorem for short Weierstrass curves over Q with irreducible
+    cubic via cubic-field 2-descent, ideal class group finiteness, Dirichlet's
+    unit theorem, and elementary naive height descent.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/elliptic-curve-rank-32"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11G05"
+    - "14H52"
+  problem_status: "proved"
+  source_reference: "https://elliptic-rank.icarm.cloud/curve/4239"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Self-contained Mordell theorem + 32 independent points on ICARM #4239; zero sorry, zero native_decide, standard axioms only."
