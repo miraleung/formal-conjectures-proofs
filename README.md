@@ -64,7 +64,7 @@ self-contained Lake project per theorem subdirectory.
 | 53 | [`erdos-1183-parts-iii/`](erdos-1183-parts-iii/README.md) | `Erdos1183.erdos_1183.parts.iii` | Proved | [#9332](https://github.com/google-deepmind/formal-conjectures/pull/9332) |
 | 54 | [`erdos-1189-parts-iii/`](erdos-1189-parts-iii/README.md) | `Erdos1189.erdos_1189.parts.iii` | Proved | [#9333](https://github.com/google-deepmind/formal-conjectures/pull/9333) |
 | 55 | [`erdos-394-hall-conjecture/`](erdos-394-hall-conjecture/README.md) | `Erdos394.erdos_394.variants.hall_conjecture` | Disproved | [#9334](https://github.com/google-deepmind/formal-conjectures/pull/9334) |
-| 56 | [`erdos-785-chen/`](erdos-785-chen/README.md) | `Erdos785.erdos_785.variants.chen_conjecture` | Proved | `palomar/erdos-785-chen` |
+| 56 | [`erdos-785-chen/`](erdos-785-chen/README.md) | `Erdos785.erdos_785.variants.chen_conjecture` | Proved | [#9335](https://github.com/google-deepmind/formal-conjectures/pull/9335) |
 
 ## Local Verification
 
