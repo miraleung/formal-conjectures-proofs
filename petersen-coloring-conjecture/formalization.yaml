@@ -1,0 +1,24 @@
+version: "v0.4"
+project:
+  title: "Disproof of Jaeger's Petersen Coloring Conjecture"
+  description: >-
+    Unconditional Lean 4 disproof of Jaeger's 1988 Petersen coloring conjecture
+    (PetersenColoringConjecture.petersen_coloring_conjecture), exhibiting a
+    52-vertex, 78-edge bridgeless cubic counterexample with 3-fold rotational
+    symmetry (following Goedgebeur-Jooken-Macajova-Mattiolo-Mazzuoccolo-Ulyanov,
+    arXiv:2608.10028) and certifying non-colorability by compositional multipole
+    refutation without native_decide.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/petersen-coloring-conjecture"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "05C15"
+    - "05C21"
+  problem_status: "disproved"
+  source_reference: "https://en.wikipedia.org/wiki/Petersen_graph#Petersen_coloring_conjecture"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 disproof; zero sorry, zero native_decide, standard axioms only."
