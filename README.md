@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (56 Palomar-Ready Projects)
+## Theorems (57 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ self-contained Lake project per theorem subdirectory.
 | 54 | [`erdos-1189-parts-iii/`](erdos-1189-parts-iii/README.md) | `Erdos1189.erdos_1189.parts.iii` | Proved | [#9333](https://github.com/google-deepmind/formal-conjectures/pull/9333) |
 | 55 | [`erdos-394-hall-conjecture/`](erdos-394-hall-conjecture/README.md) | `Erdos394.erdos_394.variants.hall_conjecture` | Disproved | [#9334](https://github.com/google-deepmind/formal-conjectures/pull/9334) |
 | 56 | [`erdos-785-chen/`](erdos-785-chen/README.md) | `Erdos785.erdos_785.variants.chen_conjecture` | Proved | [#9335](https://github.com/google-deepmind/formal-conjectures/pull/9335) |
+| 57 | [`erdos-664-block-design/`](erdos-664-block-design/README.md) | `Erdos664.erdos_664.variants.block_design` | Disproved | `palomar/erdos-664-block-design` |
 
 ## Local Verification
 

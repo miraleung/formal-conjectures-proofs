@@ -1,0 +1,23 @@
+version: "v0.4"
+project:
+  title: "Disproof of the Block-Design Variant of Erdős Problem 664"
+  description: >-
+    Unconditional Lean 4 disproof of the pairwise-balanced block-design variant of
+    Erdős Problem 664 (Erdos664.erdos_664.variants.block_design) at c = 1/4, using
+    a self-contained weighted hypergraph container theorem (Kleitman-Winston and
+    Balogh-Morris-Samotij / Saxton-Thomason scythe induction) applied to subsets of
+    the finite projective plane PG(2, q), following Jiaxi Nie (arXiv:2609.07736).
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-664-block-design"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "05B05"
+    - "05D05"
+  problem_status: "disproved"
+  source_reference: "https://www.erdosproblems.com/664"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 disproof; zero sorry, zero native_decide, standard axioms only."
