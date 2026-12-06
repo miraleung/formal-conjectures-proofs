@@ -1,0 +1,23 @@
+version: "v0.4"
+project:
+  title: "Disproof of Erdős Problem 394 (Erdős-Hall Conjecture)"
+  description: >-
+    Unconditional Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture,
+    proving at c = 2/3 < log 2 that the partial sum of t_2(n) for 1 <= n <= x is
+    at least x^2 / (log x)^(2/3) for all sufficiently large x via an elementary
+    Selberg sieve Brun-Titchmarsh bound and large-deviation counting on smooth-ish
+    prime products.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-394-hall-conjecture"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11N37"
+    - "11N36"
+  problem_status: "disproved"
+  source_reference: "https://www.erdosproblems.com/394"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 disproof; zero sorry, zero native_decide, standard axioms only."

@@ -5,7 +5,7 @@ Standalone Lean 4 proofs for problems from
 structured as a multi-project [Palomar](https://palomar-registry.org/) repository with one
 self-contained Lake project per theorem subdirectory.
 
-## Theorems (51 Palomar-Ready Projects)
+## Theorems (55 Palomar-Ready Projects)
 
 | # | Subdirectory | Theorem(s) | Status | Formal Conjectures PR / Branch |
 | ---: | --- | --- | --- | --- |
@@ -55,14 +55,15 @@ self-contained Lake project per theorem subdirectory.
 | 44 | [`erdos-911/`](erdos-911/README.md) | `Erdos911.erdos_911` | Proved | `ws44/erdos-911` |
 | 45 | [`erdos-60/`](erdos-60/README.md) | `Erdos60.erdos_60` | Disproved | `ws45/erdos-60` |
 | 46 | [`erdos-1062/`](erdos-1062/README.md) | `Erdos1062.erdos_1062.parts.ii` | Proved | `ws43/erdos-1062` |
-| 47 | [`erdos-160-upper/`](erdos-160-upper/README.md) | `Erdos160.erdos_160.better_upper`, `Erdos160.erdos_160.known_upper` | Proved | `ws47/erdos-160-upper` |
-| 48 | [`erdos-995/`](erdos-995/README.md) | `Erdos995.erdos_995` | Disproved | `ws50/erdos-995` |
-| 49 | [`erdos-36-upper/`](erdos-36-upper/README.md) | `Erdos36.erdos_36.variants.upper` | Proved | `ws60/erdos-36-upper` |
-| 50 | [`erdos-1063-upper/`](erdos-1063-upper/README.md) | `Erdos1063.erdos_1063.better_upper` | Proved | `ws49/erdos-1063-upper` |
-| 51 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | `ws58/erdos-620` |
-| 52 | [`erdos-1201/`](erdos-1201/README.md) | `Erdos1201.erdos_1201` | Proved | `ws54/erdos-1201` |
+| 47 | [`erdos-160-upper/`](erdos-160-upper/README.md) | `Erdos160.erdos_160.better_upper`, `Erdos160.erdos_160.known_upper` | Proved | [#9325](https://github.com/google-deepmind/formal-conjectures/pull/9325) |
+| 48 | [`erdos-995/`](erdos-995/README.md) | `Erdos995.erdos_995` | Disproved | [#9327](https://github.com/google-deepmind/formal-conjectures/pull/9327) |
+| 49 | [`erdos-36-upper/`](erdos-36-upper/README.md) | `Erdos36.erdos_36.variants.upper` | Proved | [#9330](https://github.com/google-deepmind/formal-conjectures/pull/9330) |
+| 50 | [`erdos-1063-upper/`](erdos-1063-upper/README.md) | `Erdos1063.erdos_1063.better_upper` | Proved | [#9326](https://github.com/google-deepmind/formal-conjectures/pull/9326) |
+| 51 | [`erdos-620/`](erdos-620/README.md) | `Erdos620.erdos_620` | Proved | [#9329](https://github.com/google-deepmind/formal-conjectures/pull/9329) |
+| 52 | [`erdos-1201/`](erdos-1201/README.md) | `Erdos1201.erdos_1201` | Proved | [#9328](https://github.com/google-deepmind/formal-conjectures/pull/9328) |
 | 53 | [`erdos-1183-parts-iii/`](erdos-1183-parts-iii/README.md) | `Erdos1183.erdos_1183.parts.iii` | Proved | `palomar/erdos-1183-parts-iii` |
 | 54 | [`erdos-1189-parts-iii/`](erdos-1189-parts-iii/README.md) | `Erdos1189.erdos_1189.parts.iii` | Proved | `palomar/erdos-1189-parts-iii` |
+| 55 | [`erdos-394-hall-conjecture/`](erdos-394-hall-conjecture/README.md) | `Erdos394.erdos_394.variants.hall_conjecture` | Disproved | `palomar/erdos-394-hall-conjecture` |
 
 ## Local Verification
 
