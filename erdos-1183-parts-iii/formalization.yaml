@@ -1,0 +1,24 @@
+version: "v0.4"
+project:
+  title: "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families)"
+  description: >-
+    Unconditional Lean 4 proof of Erdős Problem 1183 part (iii), establishing
+    that for every real c and sufficiently large n, every 2-colouring of the
+    subsets of {1,...,n} contains a monochromatic union-closed family of size
+    greater than n^c, while for every epsilon > 0 and sufficiently large n,
+    there exists a 2-colouring in which every monochromatic union-closed family
+    has size less than (1 + epsilon)^n.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-1183-parts-iii"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "05D10"
+    - "05D05"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/1183"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Clean-room Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
