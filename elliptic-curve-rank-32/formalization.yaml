@@ -1,28 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Existence of an Elliptic Curve over Q of Rank at Least 32"
+  name: "Elliptic Curve over Q of Rank at Least 32"
   description: >-
-    Unconditional, self-contained Lean 4 proof of
-    EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo: there exists a
-    reduced short Weierstrass elliptic curve over Q of Mordell-Weil rank at
-    least 32. Uses a reduced integral short Weierstrass model of ICARM curve
-    #4239 (Elkies, Klagsbrun, and Li), 32 kernel-certified Z-linearly
-    independent rational points via unramified p-adic 2-descent homomorphisms
-    and an explicit F_2 inverse matrix, and a completely self-contained proof
-    of Mordell's theorem for short Weierstrass curves over Q with irreducible
-    cubic via cubic-field 2-descent, ideal class group finiteness, Dirichlet's
-    unit theorem, and elementary naive height descent.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/elliptic-curve-rank-32"
+    Formal Lean 4 proof of `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo`
+    in google-deepmind/formal-conjectures. Constructs the reduced integral short
+    Weierstrass model of ICARM curve #4239 (Elkies, Klagsbrun, and Li), proves
+    Mordell's theorem (finite generation of E(Q)) self-contained over Mathlib via
+    cubic-field 2-descent and naive height descent, and certifies Z-linear
+    independence of 32 explicit integral points via 32 unramified p-adic 2-descent
+    homomorphisms and an explicit 32x32 inverse matrix over F_2.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11G05"
-    - "14H52"
-  problem_status: "proved"
-  source_reference: "https://elliptic-rank.icarm.cloud/curve/4239"
+  arxiv: ["math.NT"]
+  msc2020: ["11G05", "14G05"]
+
+sources:
+  - title: "ICARM Elliptic Curve Rank Leaderboard — curve #4239 (rank >= 32)"
+    authors:
+      - "Noam D. Elkies"
+      - "Zev Klagsbrun"
+      - "Samuel Li"
+    type: "website"
+    id: "https://elliptic-rank.icarm.cloud/curve/4239"
+    location: "https://elliptic-rank.icarm.cloud/curve/4239"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Submitted by Zev Klagsbrun (2026-10-15). Uses the curve and 32 witness points
+      (under integral isomorphism X = 36x + 3, Y = 216y + 108x) paired with a
+      self-contained Lean 4 proof of Mordell's theorem (Mordell.lean) and 2-descent
+      linear independence certificate (Curve.lean).
+  - title: "Rank of an elliptic curve"
+    type: "website"
+    location: "https://en.wikipedia.org/wiki/Rank_of_an_elliptic_curve"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/EllipticCurveRank.lean"
+    relationship: "builds-on"
+    note: "Proves EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo verbatim from FormalConjectures/Wikipedia/EllipticCurveRank.lean."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound) and zero native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Self-contained Mordell theorem via cubic-field 2-descent and height descent (Mordell.lean) plus 32-point p-adic 2-descent rank certificate (Curve.lean)."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    `RatEllipticCurve`, `RatEllipticCurve.toWeierstrass`, `RatEllipticCurve.rank`, and
+    the `IsElliptic` instance are inlined verbatim in `Challenge.lean` (matching upstream
+    `FormalConjectures/Wikipedia/EllipticCurveRank.lean`, including upstream docstring text);
+    the positive theorem statement `exists_rank_ge_thirtytwo` matches upstream verbatim.
+
 review:
-  notes: "Self-contained Mordell theorem + 32 independent points on ICARM #4239; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/Wikipedia/EllipticCurveRank.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "EllipticCurveRank"
+  statements:
+    - source: "ICARM Elliptic Curve Rank Leaderboard #4239 (Elkies, Klagsbrun, Li)"
+      lean: "EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo in FormalConjectures/Wikipedia/EllipticCurveRank.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

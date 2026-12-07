@@ -1,24 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Proof of OEIS A180017 Conjecture (Base-3 Minus Base-2 Digit Sum)"
+  name: "Proof of OEIS A180017 Conjecture (All Integers Occur Infinitely Often as s_3(n) - s_2(n))"
   description: >-
-    Unconditional elementary Lean 4 proof of Charles R Greathouse IV's 2013
-    OEIS A180017 conjecture (OeisA180017.conjecture): for every integer z,
-    infinitely many natural numbers n satisfy s_3(n) - s_2(n) = z. Uses
-    carry-free additivity, direct second-moment concentration on arithmetic
-    multiples of 2^p 3^q, discrete intermediate value sweeping, and an
-    explicit four-stage window-filling bootstrap without native_decide.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/oeis-180017"
+    Formal Lean 4 proof of Charles R Greathouse IV's 2013 OEIS A180017 conjecture
+    (`OeisA180017.conjecture` in google-deepmind/formal-conjectures), showing that
+    every integer z appears infinitely often as a(n) = s_3(n) - s_2(n), the difference
+    between the base-3 and base-2 digit sums of n. Uses pure integer arithmetic:
+    carry-free additivity for multiples of 2^p 3^q, direct second-moment variance
+    bounds, a step-2 discrete intermediate value sweep, a 4-stage kernel-verified
+    bootstrap to (p, q, S) = (10000, 6324, 2597), and iterated 30^k window-filling
+    induction.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11A63"
-    - "11B83"
-  problem_status: "proved"
-  source_reference: "https://oeis.org/A180017"
+  arxiv: ["math.NT"]
+  msc2020: ["11A63"]
+
+sources:
+  - title: "Elementary carry-free second-moment and window-filling proof of the OEIS A180017 conjecture"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: >-
+      Original self-contained Lean 4 proof combining a 4-stage bootstrap to
+      (p = 10000, q = 6324, S = 2597) with iterated 30^k window-filling induction;
+      no prior published proof for arbitrary z in Z is known to the authors.
+  - title: "OEIS A180017: a(n) = (sum of digits of n in base 3) - (sum of digits of n in base 2)"
+    contributors:
+      - name: "Charles R Greathouse IV"
+        role: "problem-proposer"
+    type: "website"
+    id: "OEIS:A180017"
+    location: "https://oeis.org/A180017"
+    relationship: "background"
+    note: "Poses the open question (Charles R Greathouse IV, Feb 07 2013): 'Do all integers appear infinitely often?'"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/180017.lean"
+    relationship: "builds-on"
+    note: "Proves OeisA180017.conjecture verbatim from FormalConjectures/OEIS/180017.lean."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of OeisA180017.conjecture using standard Lean
+    axioms only (propext, Classical.choice, Quot.sound) and zero native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Pure integer arithmetic proof with carry-free scaling, variance concentration, and 4-stage kernel-verified bootstrap."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    `OeisA180017.a` is inlined verbatim in `Challenge.lean` for standalone Mathlib-only
+    compilation (matching upstream `FormalConjectures/OEIS/180017.lean` definitionally);
+    the theorem statement `OeisA180017.conjecture` matches upstream verbatim.
+
 review:
-  notes: "Original elementary Lean 4 proof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/OEIS/180017.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "OeisA180017"
+  statements:
+    - source: "OEIS A180017 (Charles R Greathouse IV, 2013)"
+      lean: "OeisA180017.conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to OeisA180017.conjecture in FormalConjectures/OEIS/180017.lean."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

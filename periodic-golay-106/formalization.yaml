@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Existence of a Periodic Golay Pair of Length 106"
+  description: >-
+    Formal Lean 4 proof of Arxiv2408_15611.exists_periodic_golay_pair_106
+    (canonicalized namespace for Arxiv.«2408.15611».exists_periodic_golay_pair_106
+    in google-deepmind/formal-conjectures), resolving the smallest undecided length
+    reported by Lumsden, Kotsireas, and Bright (arXiv:2408.15611). Exhibits an
+    explicit length-106 pair of ±1 sequences encoded as bitmasks and verifies zero
+    periodic autocorrelation sum across all 105 nonzero cyclic shifts via
+    shift-reversal symmetry and kernel-checked `decide` (no `native_decide`).
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05B15", "05B30", "94A55"]
+
+sources:
+  - title: "Explicit witness and Lean 4 verification of a periodic Golay pair of length 106"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: >-
+      Self-contained constructive witness (bitmasks mA106 and mB106) and kernel-checked
+      Lean 4 proof of existence for length v = 106. No prior published proof for length
+      106 is known to the authors as of the cited arXiv:2408.15611v3 paper (March 2025),
+      which identified 106 as the smallest undecided length.
+  - title: "New Results on Periodic Golay Pairs"
+    authors:
+      - "Tyler Lumsden"
+      - "Ilias Kotsireas"
+      - "Curtis Bright"
+    type: "preprint"
+    id: "arXiv:2408.15611"
+    location: "https://arxiv.org/abs/2408.15611"
+    relationship: "background"
+    note: >-
+      Published in Mathematics of Computation (DOI: 10.1090/mcom/4096). Exhaustively
+      searched lengths v <= 72, found length v = 90, and identified v = 106 as the
+      smallest length for which existence of a periodic Golay pair was undecided.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2408.15611/PeriodicGolayPairs.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the exact statement Arxiv.«2408.15611».exists_periodic_golay_pair_106
+      (canonicalized to Arxiv2408_15611 for Palomar Comparator).
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Arxiv2408_15611.exists_periodic_golay_pair_106
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound) and zero
+    native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Lean 4.35.0-rc2 with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: >-
+        Bitmask encoding with binary-tree summation (`treeSum`) and half-range
+        shift-reversal reduction so Lean's kernel `decide` verifies all 53 half-range
+        shifts directly without `native_decide`.
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and verification with AI-assisted witness search and Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    Namespace canonicalized from `Arxiv.«2408.15611»` to `Arxiv2408_15611` in
+    `Challenge.lean`, `Solution.lean`, `PeriodicGolay106.lean`, and `comparator.json`
+    because Palomar's comparator declaration-name validator rejects guillemet-escaped
+    identifier components. The definitions `BinarySequence`, `periodicAutocorrelation`,
+    and `IsPeriodicGolayPair` are inlined verbatim from
+    `FormalConjectures/Arxiv/2408.15611/PeriodicGolayPairs.lean`, and the theorem
+    signature `exists_periodic_golay_pair_106` is identical.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against
+    FormalConjectures/Arxiv/2408.15611/PeriodicGolayPairs.lean, zero sorry, zero
+    native_decide, standard Lean axioms only, and clean Lean 4 build. Mechanical
+    comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Arxiv2408_15611"
+  statements:
+    - source: "Lumsden, Kotsireas, and Bright (arXiv:2408.15611), smallest undecided length v = 106"
+      lean: "Arxiv2408_15611.exists_periodic_golay_pair_106"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact statement match to Arxiv.«2408.15611».exists_periodic_golay_pair_106 in
+        FormalConjectures/Arxiv/2408.15611/PeriodicGolayPairs.lean under canonical
+        namespace Arxiv2408_15611.
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

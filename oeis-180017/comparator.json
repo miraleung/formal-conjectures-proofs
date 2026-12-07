@@ -4,12 +4,12 @@
   "theorem_names": [
     "OeisA180017.conjecture"
   ],
+  "definition_names": [
+    "OeisA180017.a"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ],
-  "enable_nanoda": true,
-  "enable_con_ron": true,
-  "enable_lean_default": true
+  ]
 }

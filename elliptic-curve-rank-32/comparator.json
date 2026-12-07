@@ -4,12 +4,13 @@
   "theorem_names": [
     "EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo"
   ],
+  "definition_names": [
+    "EllipticCurveRank.RatEllipticCurve.toWeierstrass",
+    "EllipticCurveRank.RatEllipticCurve.rank"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ],
-  "enable_nanoda": true,
-  "enable_con_ron": true,
-  "enable_lean_default": true
+  ]
 }

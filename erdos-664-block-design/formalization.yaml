@@ -1,23 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Disproof of the Block-Design Variant of Erdős Problem 664"
+  name: "Disproof of Erdős Problem 664 (Block Design Variant)"
   description: >-
-    Unconditional Lean 4 disproof of the pairwise-balanced block-design variant of
-    Erdős Problem 664 (Erdos664.erdos_664.variants.block_design) at c = 1/4, using
-    a self-contained weighted hypergraph container theorem (Kleitman-Winston and
-    Balogh-Morris-Samotij / Saxton-Thomason scythe induction) applied to subsets of
-    the finite projective plane PG(2, q), following Jiaxi Nie (arXiv:2609.07736).
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-664-block-design"
+    Formal Lean 4 disproof of the pairwise-balanced block-design variant of Erdős
+    Problem 664 (`Erdos664.erdos_664.variants.block_design` in
+    google-deepmind/formal-conjectures). Shows that the conjecture already fails at
+    c = 1/4: for every K in N and a sufficiently large prime q, a subset of PG(2, q)
+    induces a pairwise balanced block design with every block of size > (q + 1)/4 >
+    (1/4) sqrt(|R|), yet no transversal intersects every block in at most K points.
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "05B05"
-    - "05D05"
-  problem_status: "disproved"
-  source_reference: "https://www.erdosproblems.com/664"
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05D05"]
+
+sources:
+  - title: "Block Designs with Large Transversal-Block Intersections"
+    authors:
+      - "Jiaxi Nie"
+    type: "preprint"
+    id: "arXiv:2609.07736"
+    location: "https://arxiv.org/abs/2609.07736"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the projective-plane PG(2, q) subset construction disproving the block-design variant of Erdős Problem 664 at c = 1/4."
+  - title: "On the combinatorial problems which I would most like to see solved"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "article"
+    id: "https://doi.org/10.1007/BF02579174"
+    location: "Combinatorica 1 (1981), 25-42"
+    relationship: "background"
+    note: "Original source of Erdős Problem 664."
+  - title: "Erdős Problem #664"
+    type: "website"
+    location: "https://www.erdosproblems.com/664"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/664.lean"
+    relationship: "builds-on"
+    note: "Proves the negation of the currently-open statement Erdos664.erdos_664.variants.block_design in FormalConjectures/ErdosProblems/664.lean."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof of Erdos664.erdos_664.variants.block_design
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Iterative Lean 4 proof engineering and kernel verification."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    `Challenge.lean` states and proves the negation (`¬ (...)`) of the currently-open
+    statement `Erdos664.erdos_664.variants.block_design` in upstream
+    `FormalConjectures/ErdosProblems/664.lean`, matching the disproof PR in
+    `google-deepmind/formal-conjectures` (PR #9336). The inner formula matches
+    upstream verbatim.
+
 review:
-  notes: "Clean-room Lean 4 disproof; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/664.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Erdos664"
+  statements:
+    - source: "Nie (arXiv:2609.07736), disproof of Erdős Problem #664 block-design variant"
+      lean: "Erdos664.erdos_664.variants.block_design"
+      module: "Challenge"
+      status: "proved"
+      note: "Negated statement matching PR #9336 in google-deepmind/formal-conjectures."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
