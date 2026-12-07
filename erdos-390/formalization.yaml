@@ -1,0 +1,28 @@
+version: "v0.4"
+project:
+  title: "Asymptotic Constant for Erdos Problem 390"
+  description: >-
+    Self-contained Lean 4 proof of Erdos390.erdos_390 and
+    Erdos390.erdos_390.variants.theta: for the smallest integer f(n) such that
+    n! is a product of distinct integers strictly greater than n and at most
+    f(n), we prove f(n) - 2n ~ C_0 * n / log n with the explicit rational
+    constant C_0 = 4029639598 / 25970038185 = (sum_{k=1}^{13} 1/((k+1)(2k+1)))
+    / (sum_{q in {2,3,5,7,11,13,17,19,23}} 1/(q-1)). Includes a self-contained
+    contour-free Wiener-Ikehara proof of the Prime Number Theorem, matching
+    prime-valuation lower bound, and five-stage constructive upper bound with
+    preconditioned Neumann micro-shell tuple decomposition and zero-remainder
+    gadget absorption.
+  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-390"
+  license: "Apache-2.0"
+classification:
+  subject:
+    - "11A51"
+    - "11N05"
+  problem_status: "proved"
+  source_reference: "https://www.erdosproblems.com/390"
+automation:
+  lean_version: "4.35.0-rc2"
+  mathlib_version: "v4.35.0-rc2"
+  comparator_config: "comparator.json"
+review:
+  notes: "Proves both Erdos390.erdos_390 and Erdos390.erdos_390.variants.theta with explicit rational constant C_0 = 4029639598/25970038185; zero sorry, zero native_decide, standard axioms only."
