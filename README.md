@@ -69,7 +69,7 @@ self-contained Lake project per theorem subdirectory.
 | 58 | [`petersen-coloring-conjecture/`](petersen-coloring-conjecture/README.md) | `PetersenColoringConjecture.petersen_coloring_conjecture` | Disproved | [#9349](https://github.com/google-deepmind/formal-conjectures/pull/9349) |
 | 59 | [`oeis-180017/`](oeis-180017/README.md) | `OeisA180017.conjecture` | Proved | [#9350](https://github.com/google-deepmind/formal-conjectures/pull/9350) |
 | 60 | [`elliptic-curve-rank-32/`](elliptic-curve-rank-32/README.md) | `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo` | Proved | [#9353](https://github.com/google-deepmind/formal-conjectures/pull/9353) |
-| 61 | [`erdos-390/`](erdos-390/README.md) | `Erdos390.erdos_390`, `Erdos390.erdos_390.variants.theta` | Proved | pending |
+| 61 | [`erdos-390/`](erdos-390/README.md) | `Erdos390.erdos_390`, `Erdos390.erdos_390.variants.theta` | Proved | [#9457](https://github.com/google-deepmind/formal-conjectures/pull/9457) |
 
 ## Local Verification
 
