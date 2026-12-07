@@ -18,3 +18,7 @@ lake build Challenge
 lake --wfail build Erdos1201 Solution
 ./scripts/verify-comparator.sh
 ```
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `erdos-1201/comparator.json`.

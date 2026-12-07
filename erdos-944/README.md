@@ -15,3 +15,7 @@ Standalone Palomar verification project proving `Erdos944.erdos_944` from `googl
 - Liam Kruer and Jensen Kohlmeyer, *Vertex-critical four-chromatic graphs with no small critical edge set*, [hexagon:2611.00772v1](https://hexagonmath.org/2611.00772).
 - Ema Skottová and Raphael Steiner, *Critical edge sets in vertex-critical graphs*, [arXiv:2508.08703](https://arxiv.org/abs/2508.08703).
 - Paul Erdős, *On some aspects of my work with Gabriel Dirac*, Annals of Discrete Mathematics 41 (1989) ([erdosproblems.com/944](https://www.erdosproblems.com/944)).
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `erdos-944/comparator.json`.

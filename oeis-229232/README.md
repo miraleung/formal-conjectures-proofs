@@ -28,3 +28,7 @@ lake --wfail build Oeis229232 Solution
 ```
 
 Packaged for submission to [Palomar Registry](https://palomar-registry.org/) using `oeis-229232/comparator.json`.
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `oeis-229232/comparator.json`.

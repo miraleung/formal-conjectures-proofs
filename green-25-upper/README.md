@@ -70,3 +70,7 @@ https://palomar-registry.org/.
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE) (see [`NOTICE`](NOTICE) for upstream copyright and modification notices).
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `green-25-upper/comparator.json`.

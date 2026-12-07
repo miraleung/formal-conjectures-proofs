@@ -27,3 +27,7 @@ lake build Challenge
 ```
 
 Submitted to the [Palomar Registry](https://palomar-registry.org/) via `comparator.json`.
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `invariant-subspace-problem/comparator.json`.

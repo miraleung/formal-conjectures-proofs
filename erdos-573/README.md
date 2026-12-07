@@ -61,3 +61,7 @@ https://palomar-registry.org/.
 ## License
 
 Licensed under the [Apache License 2.0](../LICENSE).
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `erdos-573/comparator.json`.

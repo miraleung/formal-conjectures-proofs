@@ -73,3 +73,7 @@ https://palomar-registry.org/.
 
 Licensed under the Apache License 2.0 (matching `google-deepmind/formal-conjectures`
 and the Palomar template).
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `fuglede-dim-2/comparator.json`.

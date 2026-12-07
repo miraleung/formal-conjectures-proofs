@@ -20,3 +20,7 @@ construction ([hexagon:2611.01444v1](https://hexagonmath.org/2611.01444v1)).
 - Toolchain: `leanprover/lean4:v4.35.0-rc2`
 - Axioms: standard Lean 4 axioms only (`propext`, `Quot.sound`, `Classical.choice`)
 - `Solution.lean` is completely `sorry`-free.
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `green-85/comparator.json`.

@@ -29,3 +29,7 @@ lake --wfail build Erdos911 Solution
 ```
 
 Packaged for submission to [Palomar Registry](https://palomar-registry.org/).
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `erdos-911/comparator.json`.

@@ -22,6 +22,14 @@ classification:
   - 05C38
   - 05D10
 sources:
+- title: A general bound on R(C_k, H)
+  authors:
+  - Stijn Cambie
+  - Andrea Freschi
+  type: preprint
+  location: https://arxiv.org/abs/2606.11174
+  relationship: background
+  note: Proves the sharp upper bound R(C_{2k+1}, H) <= (2k + 1) m (Theorem 3) resolving Erdős Problem 569.
 - title: Ramsey number of a cycle versus a graph of a given size
   authors:
   - Stijn Cambie

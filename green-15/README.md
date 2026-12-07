@@ -33,3 +33,7 @@ lake build
 
 To register a pinned commit on Palomar, submit the repository and full 40-character commit SHA at
 https://palomar-registry.org/.
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `green-15/comparator.json`.

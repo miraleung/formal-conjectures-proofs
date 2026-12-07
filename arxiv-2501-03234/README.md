@@ -31,3 +31,7 @@ lake build Challenge
 ```
 
 Packaged for submission to the [Palomar Registry](https://palomar-registry.org/) via `comparator.json`.
+
+## Palomar Submission
+
+Submit this project via [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/) using `arxiv-2501-03234/comparator.json`.
