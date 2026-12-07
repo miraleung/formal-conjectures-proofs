@@ -4,11 +4,7 @@
   "theorem_names": [
     "Arxiv2408_15611.exists_periodic_golay_pair_106"
   ],
-  "definition_names": [
-    "Arxiv2408_15611.BinarySequence",
-    "Arxiv2408_15611.periodicAutocorrelation",
-    "Arxiv2408_15611.IsPeriodicGolayPair"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

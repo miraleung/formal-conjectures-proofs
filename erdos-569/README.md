@@ -49,6 +49,7 @@ https://submit.palomar-registry.org/.
 ## Literature Search & Provenance
 
 - **Problem statement:** Erdős, Faudree, Rousseau, and Schelp (1993); `erdosproblems.com/569`.
+- **Resolving preprint:** S. Cambie and A. Freschi, *A general bound on $R(C_k, H)$* ([`arXiv:2606.11174`](https://arxiv.org/abs/2606.11174), Theorem 3, 2026).
 - **Prior work adapted:** S. Cambie, A. Freschi, P. Morawski, K. Petrova, and A. Pokrovskiy, *Ramsey number of a cycle versus a graph of a given size* (`arXiv:2601.10238`, 2026), alongside Häggkvist's path-bipartite lemma.
 - **Novelty:** Unknown — this is a source-based Lean 4 formalization adapting prior reductions; no first-presentation or priority claim is made.
 

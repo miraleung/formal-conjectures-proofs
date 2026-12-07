@@ -16,20 +16,14 @@ project:
     `hexagon:2611.00786v1` and adapting layered-graph and entropy-counting
     helpers from OpenAI's `ten-proofs` (`CompactnessAndDegeneracy.lean`).
   authors:
-    - name: "Will Howe"
-      github: "H0W4RD-dev"
-    - name: "Grant Huffman"
-      github: "Ghuffy1"
-    - name: "Jensen Kohlmeyer"
-      github: "JENW1N"
-    - name: "Liam Kruer"
-      github: "lkruer"
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Will Howe"
+    - "Grant Huffman"
+    - "Jensen Kohlmeyer"
+    - "Liam Kruer"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.CO"]
@@ -144,7 +138,7 @@ automation:
     - method: "agent"
       models: ["ChatGPT"]
       framework: "OpenAI ChatGPT (upstream Ghuffy1/erdos-566 development)"
-      tool_setup: "Human-directed Lean 4.34.0 mathematical development, formalization, and verification by Howe, Huffman, Kohlmeyer, and Kruer (see Ghuffy1/erdos-566 NOTICE and AUTHORS.md)"
+      tool_setup: "Primarily AI-generated upstream Lean 4.34.0 formalization in Ghuffy1/erdos-566 (Howe, Huffman, Kohlmeyer, and Kruer; see Ghuffy1/erdos-566 NOTICE and AUTHORS.md, which disclaim independent human review)"
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -161,10 +155,11 @@ automation:
       prompting_notes: "Split Ghuffy1/erdos-566 Erdos566.lean into Part1-Part3 under 10,000 lines each, ported to Lean v4.35.0-rc2 module headers and Mathlib API updates, and aligned Challenge/Solution with FormalConjectures/ErdosProblems/566.lean."
   spend_usd: "not tracked"
   notes: >-
-    Combines the upstream human-directed, ChatGPT-assisted Lean 4.34.0
-    formalization in Ghuffy1/erdos-566 (Howe, Huffman, Kohlmeyer, and Kruer)
-    with human-directed, Gemini-assisted porting to Lean v4.35.0-rc2 modules
-    and Palomar Comparator packaging targeting google-deepmind/formal-conjectures.
+    Ports the upstream primarily AI-generated, ChatGPT-assisted Lean 4.34.0
+    formalization in Ghuffy1/erdos-566 (Howe, Huffman, Kohlmeyer, and Kruer;
+    see hexagon:2611.00786v1 and AUTHORS.md) via Gemini-assisted porting to
+    Lean v4.35.0-rc2 modules and Palomar Comparator packaging targeting
+    google-deepmind/formal-conjectures.
 
 fidelity:
   divergences: >-

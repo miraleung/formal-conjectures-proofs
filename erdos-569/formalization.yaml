@@ -5,15 +5,13 @@ project:
   description: Formal Lean 4 proof of Erdős Problem 569 (`Erdos569.erdos_569` in google-deepmind/formal-conjectures).
     Determines the exact optimal constant c_k = 2k + 1 such that R(C_{2k+1}, H) <= c_k * m for every k
     >= 1 and every finite graph H on m edges without isolated vertices, proving both the sharp lower bound
-    (via stars and blowups) and the matching upper bound by induction on m using Häggkvist's path-bipartite
-    theorem, Cambie-Freschi structural reductions, and second-neighborhood analysis.
+    (via the single-edge graph H = K_2) and the matching upper bound by induction on m using Häggkvist's
+    path-bipartite theorem, Cambie-Freschi structural reductions, and second-neighborhood analysis.
   authors:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
   license: Apache-2.0
   responsible_maintainers:
-  - name: Mira Leung
-    github: miraleung
+  - Mira Leung
 classification:
   arxiv:
   - math.CO
