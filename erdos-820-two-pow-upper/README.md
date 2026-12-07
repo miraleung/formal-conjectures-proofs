@@ -47,6 +47,7 @@ https://palomar-registry.org/.
 
 - **Problem statement:** P. Erdős (1974), *Remarks on some problems in number theory*; `erdosproblems.com/820`.
 - **Classical bound adapted:** S. Wigert (1907), *Sur l'ordre de grandeur du nombre des diviseurs d'un entier*, combined with multiplicative-order prime-divisor sieve estimates.
+- **Prior formalization:** An independent July 2026 Lean 4 formalization was posted on [`erdosproblems.com/forum/thread/820#post-7756`](https://www.erdosproblems.com/forum/thread/820#post-7756) (`proof-claim:2e58a1390acd4e6b89490b881ad2c77a#post-7756`).
 - **Novelty:** Unknown — no exhaustive search of the analytic number theory literature was performed; no first-presentation or priority claim is made.
 
 ## License

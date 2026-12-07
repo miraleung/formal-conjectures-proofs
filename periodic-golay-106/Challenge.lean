@@ -26,6 +26,9 @@ Statement-only surface for Palomar Comparator verification, matching
 namespace `Arxiv2408_15611`.
 
 *References:*
+- P. Wu and Q. Peng,
+  [Periodic Golay pairs of length 106](https://hexagonmath.org/2611.01342v1),
+  Hexagon `2611.01342v1` (2026).
 - T. Lumsden, I. Kotsireas, and C. Bright,
   [New Results on Periodic Golay Pairs](https://arxiv.org/abs/2408.15611),
   Mathematics of Computation (2025).

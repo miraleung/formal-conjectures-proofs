@@ -50,7 +50,7 @@ related_formalizations:
     note: "Disproves the exact statement Green85.green_85."
 
 status:
-  scope: "Complete sorry-free Lean 4 proof of Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem) using standard axioms only."
+  scope: "Complete sorry-free Lean 4 disproof of Green's Open Problem 85 (Carbery's Rectangle Problem) using standard axioms only."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -70,7 +70,7 @@ automation:
   notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "Challenge.lean matches the exact negated statement in FormalConjectures/GreensOpenProblems/85.lean (using `c * α ^ 2 ≤ |x₁ - x₂| * |y₁ - y₂|`, which is equivalent to the prose `> c α²` over all `c > 0`)."
+  divergences: "none known — Challenge.lean matches the exact negated statement and docstring (`area ≥ c α²`) in FormalConjectures/GreensOpenProblems/85.lean."
 
 review:
   status: "self-assessed"

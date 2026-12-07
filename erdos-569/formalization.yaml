@@ -26,8 +26,11 @@ sources:
   - Andrea Freschi
   type: preprint
   location: https://arxiv.org/abs/2606.11174
-  relationship: background
-  note: Proves the sharp upper bound R(C_{2k+1}, H) <= (2k + 1) m (Theorem 3) resolving Erdős Problem 569.
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Adapts the sharp all-m bound R(C_{2k+1}, H) <= (2k + 1) m (Theorem 3) and structural reductions
+    together with Häggkvist's path-vs-complete-bipartite lemma and second-neighborhood degree estimates
+    for Erdos569.erdos_569.
 - title: Ramsey number of a cycle versus a graph of a given size
   authors:
   - Stijn Cambie
@@ -37,12 +40,9 @@ sources:
   - Alexey Pokrovskiy
   type: preprint
   location: https://arxiv.org/abs/2601.10238
-  relationship: adapts
-  note: Adapts the Cambie-Freschi structural reductions together with Häggkvist's path-vs-complete-bipartite
-    lemma and second-neighborhood degree estimates to prove the sharp all-m bound R(C_{2k+1}, H) <= (2k
-    + 1) m for Erdos569.erdos_569. Checked erdosproblems.com/569, Erdős-Faudree-Rousseau-Schelp (1993),
-    and arXiv:2601.10238; novelty of any proof variations is unknown and no first-presentation or priority
-    claim is made.
+  relationship: background
+  note: Earlier cycle-vs-size Ramsey bounds and structural reductions for odd cycles. Checked erdosproblems.com/569,
+    Erdős-Faudree-Rousseau-Schelp (1993), arXiv:2601.10238, and arXiv:2606.11174; no priority claim is made.
 - title: Erdős Problem 569
   authors:
   - Paul Erdős

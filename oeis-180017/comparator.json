@@ -4,9 +4,7 @@
   "theorem_names": [
     "OeisA180017.conjecture"
   ],
-  "definition_names": [
-    "OeisA180017.a"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

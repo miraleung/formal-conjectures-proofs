@@ -4,11 +4,7 @@
   "theorem_names": [
     "Green55.green_55"
   ],
-  "definition_names": [
-    "𝔽",
-    "multiplicativeDerivative",
-    "Green55.boxNorm4"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

@@ -4,10 +4,7 @@
   "theorem_names": [
     "Arxiv2501_03234.conjecture_4_4"
   ],
-  "definition_names": [
-    "Arxiv2501_03234.S'",
-    "Arxiv2501_03234.S"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

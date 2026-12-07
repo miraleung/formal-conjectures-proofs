@@ -75,7 +75,7 @@ automation:
 
 fidelity:
   divergences: >-
-    `Challenge.lean` states and proves the negation (`¬ (...)`) of the currently-open
+    `Challenge.lean` states the negation (`¬ (...)`) of the currently-open
     statement `Erdos664.erdos_664.variants.block_design` in upstream
     `FormalConjectures/ErdosProblems/664.lean`, matching the disproof PR in
     `google-deepmind/formal-conjectures` (PR #9336). The inner formula matches

@@ -7,9 +7,11 @@ project:
     Unconditional Lean 4 proof of Erdos620.erdos_620 from
     google-deepmind/formal-conjectures determining the order of growth of the
     Erdős–Rogers function f_{3,4}(n) = Theta(sqrt(n log n)) with witness
-    erdos_620.answer n = Real.sqrt (n * Real.log n), combining a K_4-free
-    upper-bound graph construction with a self-contained finite-sum formalization
-    of the Ajtai–Erdős–Komlós–Szemerédi logarithmic independence bound.
+    erdos_620.answer n = Real.sqrt (n * Real.log n), combining the K_4-free
+    upper-bound graph construction of Morris, Sahasrabudhe, and Verstraëte
+    (arXiv:2607.16118) with a finite-sum formalization of the logarithmic
+    independence bound for clique-free graphs (OpenAI, September 2026;
+    settling the Ajtai–Erdős–Komlós–Szemerédi 1981 conjecture).
   authors:
     - "Mira Leung"
   license: "Apache-2.0"
@@ -34,7 +36,7 @@ sources:
     location: "https://www.erdosproblems.com/620"
     relationship: "background"
     note: "Asks for the asymptotic order of growth of f_{3,4}(n), the largest guaranteed triangle-free induced subgraph of an n-vertex K_4-free graph."
-  - title: "On the Erdős-Rogers function"
+  - title: "On the Erdős–Rogers function"
     authors:
       - "Robert Morris"
       - "Julian Sahasrabudhe"
@@ -44,7 +46,25 @@ sources:
     location: "https://arxiv.org/abs/2607.16118"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Provides the K_4-free upper-bound construction establishing f_{3,4}(n) = O(sqrt(n log n)), paired here with the Ajtai–Erdős–Komlós–Szemerédi (1981) lower bound."
+    note: "Provides the K_4-free upper-bound construction establishing f_{3,4}(n) = O(sqrt(n log n))."
+  - title: "A logarithmic independence bound for clique-free graphs"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    location: "https://github.com/openai/math"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "September 2026 preprint proving the conjectured Ajtai–Erdős–Komlós–Szemerédi Omega_r(n (log d)/d) independence bound; Sections 2–6 are formalized in Erdos620/AEKS*.lean to yield the Omega(sqrt(n log n)) lower bound."
+  - title: "On Turán's theorem for sparse graphs"
+    authors:
+      - "Miklós Ajtai"
+      - "Paul Erdős"
+      - "János Komlós"
+      - "Endre Szemerédi"
+    type: "article"
+    location: "Combinatorica 1 (1981), 313-317"
+    relationship: "background"
+    note: "Proved the Omega_r(n (log log d)/d) independence bound and conjectured the sharp Omega_r(n (log d)/d) bound."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/620.lean"

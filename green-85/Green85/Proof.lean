@@ -2238,9 +2238,10 @@ private lemma counterexampleSet_rect_lt (s : ℕ) (hs : 1 ≤ s)
 
 /--
 Suppose that $A$ is an open subset of $[0, 1]^2$ with measure $\alpha$. Are there four points in
-$A$ determining an axis-parallel rectangle with area $\gt c \alpha^2$?
+$A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
 
-The answer is no, disproved by Vjekoslav Kovač [Ko26].
+The answer is no, disproved by Vjekoslav Kovač [Ko26]
+(https://hexagonmath.org/2611.01444v1).
 -/
 theorem green_85_proof :
   ¬ (∃ c > 0, ∀ A : Set (ℝ × ℝ),

@@ -4,12 +4,7 @@
   "theorem_names": [
     "PetersenColoringConjecture.petersen_coloring_conjecture"
   ],
-  "definition_names": [
-    "SimpleGraph.PetersenVertex",
-    "SimpleGraph.petersenGraph",
-    "SimpleGraph.IsBridgeless",
-    "PetersenColoringConjecture.IsPetersenColoring"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

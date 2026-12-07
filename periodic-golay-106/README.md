@@ -12,6 +12,7 @@ There exist two binary ($\pm 1$) sequences $A, B$ of length $106$ whose periodic
 
 ## References
 
+- Peiwei Wu and Qian Peng, *Periodic Golay pairs of length 106*, Hexagon (2026), [hexagon:2611.01342v1](https://hexagonmath.org/2611.01342v1) (source of the length-106 witness pair).
 - Tyler Lumsden, Ilias Kotsireas, and Curtis Bright, *New Results on Periodic Golay Pairs*, Mathematics of Computation (2025), [arXiv:2408.15611](https://arxiv.org/abs/2408.15611), [doi:10.1090/mcom/4096](https://doi.org/10.1090/mcom/4096).
 
 ## Verification

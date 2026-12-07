@@ -4,9 +4,7 @@
   "theorem_names": [
     "Erdos911.erdos_911"
   ],
-  "definition_names": [
-    "SimpleGraph.sizeRamsey"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

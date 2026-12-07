@@ -6,7 +6,7 @@ Standalone Lean 4 (`v4.35.0-rc2`) formalization proving `Erdos160.erdos_160.bett
 
 Let $h(n)$ be the minimum number of colors needed to color $\{1, \dots, n\}$ so that every nontrivial 4-term arithmetic progression receives at least 3 distinct colors. With the explicit witness
 
-$$\operatorname{answer}(n) = n^{\log 7 / \log 19} \approx n^{0.66066},$$
+$$\operatorname{answer}(n) = n^{\log 7 / \log 19} \approx n^{0.66088},$$
 
 we prove:
 - `Erdos160.erdos_160.better_upper`: $h(n) = O(n^{\log 7 / \log 19})$ and $n^{\log 7 / \log 19} = o(n^{2/3})$.

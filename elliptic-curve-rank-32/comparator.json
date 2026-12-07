@@ -4,10 +4,7 @@
   "theorem_names": [
     "EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo"
   ],
-  "definition_names": [
-    "EllipticCurveRank.RatEllipticCurve.toWeierstrass",
-    "EllipticCurveRank.RatEllipticCurve.rank"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

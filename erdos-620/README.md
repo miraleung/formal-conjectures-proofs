@@ -3,8 +3,11 @@
 Standalone Palomar-ready Lean 4 (`v4.35.0-rc2`) formalization proving
 `f(n) = Θ(√(n log n))` for the Erdős–Rogers function `f_{3,4}(n)`, combining the
 $K_4$-free upper-bound construction of Morris, Sahasrabudhe, and Verstraëte
-([arXiv:2607.16118](https://arxiv.org/abs/2607.16118)) with the
-Ajtai–Erdős–Komlós–Szemerédi (1981) lower bound.
+([arXiv:2607.16118](https://arxiv.org/abs/2607.16118)) with a Lean 4
+formalization of the $\Omega(\sqrt{n \log n})$ lower bound from OpenAI's
+September 2026 preprint *A logarithmic independence bound for clique-free
+graphs* ([`github.com/openai/math`](https://github.com/openai/math), resolving
+the 1981 conjecture of Ajtai–Erdős–Komlós–Szemerédi).
 
 ## Main Theorem
 

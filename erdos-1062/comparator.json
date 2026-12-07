@@ -4,10 +4,7 @@
   "theorem_names": [
     "Erdos1062.erdos_1062.parts.ii"
   ],
-  "definition_names": [
-    "Erdos1062.ForkFree",
-    "Erdos1062.f"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

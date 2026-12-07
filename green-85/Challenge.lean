@@ -33,9 +33,10 @@ namespace Green85
 
 /--
 Suppose that $A$ is an open subset of $[0, 1]^2$ with measure $\alpha$. Are there four points in
-$A$ determining an axis-parallel rectangle with area $\gt c \alpha^2$?
+$A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
 
-The answer is no, disproved by Vjekoslav Kovač (2026).
+The answer is no, disproved by Vjekoslav Kovač (2026),
+[Nontrivial bounds for Carbery's rectangle problem](https://hexagonmath.org/2611.01444v1).
 -/
 theorem green_85 :
   ¬ (∃ c > 0, ∀ A : Set (ℝ × ℝ),

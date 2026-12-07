@@ -37,7 +37,7 @@ sources:
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
     note: "Clean-room Lean 4 formalization of the proof strategy in hexagon:2611.01223v1 (CC-BY-4.0)."
-  - title: "On some conjectures by Zhi-Wei Sun"
+  - title: "Some new problems in additive combinatorics"
     authors:
       - "Zhi-Wei Sun"
     contributors:

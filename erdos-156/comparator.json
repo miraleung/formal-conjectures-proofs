@@ -4,11 +4,7 @@
   "theorem_names": [
     "Erdos156.erdos_156"
   ],
-  "definition_names": [
-    "IsSidon",
-    "Set.IsMaximalSidonSetIn",
-    "Erdos156.minMaximalSidonSet"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

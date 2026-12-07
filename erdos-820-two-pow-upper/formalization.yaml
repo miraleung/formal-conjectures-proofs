@@ -47,6 +47,9 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/820.lean
   relationship: builds-on
   note: Proves Erdos820.erdos_820.variants.two_pow_upper from google-deepmind/formal-conjectures.
+- id: https://www.erdosproblems.com/forum/thread/820#post-7756
+  relationship: independent
+  note: Prior July 2026 Lean 4 formalization reported on erdosproblems.com/820 (proof-claim:2e58a1390acd4e6b89490b881ad2c77a#post-7756).
 status:
   scope: Complete sorry-free proof of Erdos820.erdos_820.variants.two_pow_upper using only standard Lean
     axioms (propext, Classical.choice, Quot.sound). Other variants in FormalConjectures/ErdosProblems/820.lean

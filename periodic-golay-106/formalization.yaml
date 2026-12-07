@@ -22,16 +22,20 @@ classification:
   msc2020: ["05B15", "05B30", "94A55"]
 
 sources:
-  - title: "Explicit witness and Lean 4 verification of a periodic Golay pair of length 106"
+  - title: "Periodic Golay pairs of length 106"
     authors:
-      - "Mira Leung"
-    type: "original-proof"
+      - "Peiwei Wu"
+      - "Qian Peng"
+    type: "preprint"
+    id: "hexagon:2611.01342v1"
+    location: "https://hexagonmath.org/2611.01342v1"
     relationship: "formalizes"
+    author_endorsement: "not-contacted"
     note: >-
-      Self-contained constructive witness (bitmasks mA106 and mB106) and kernel-checked
-      Lean 4 proof of existence for length v = 106. No prior published proof for length
-      106 is known to the authors as of the cited arXiv:2408.15611v3 paper (March 2025),
-      which identified 106 as the smallest undecided length.
+      Constructs four pairwise inequivalent binary periodic Golay pairs of length 106
+      and provides a Lean 4 verification. This package formalizes the exact statement
+      Arxiv.«2408.15611».exists_periodic_golay_pair_106 from google-deepmind/formal-conjectures
+      using Pair 1 (h = 87, eps = 1; bitmasks mA106 and mB106) from Wu and Peng.
   - title: "New Results on Periodic Golay Pairs"
     authors:
       - "Tyler Lumsden"
@@ -77,7 +81,7 @@ automation:
         shift-reversal reduction so Lean's kernel `decide` verifies all 53 half-range
         shifts directly without `native_decide`.
   spend_usd: "not tracked"
-  notes: "Human-directed problem selection, review, and verification with AI-assisted witness search and Lean 4 formalization."
+  notes: "Human-directed problem selection, review, and verification with AI-assisted Lean 4 formalization of the length-106 witness from Wu and Peng (hexagon:2611.01342v1)."
 
 fidelity:
   divergences: >-
