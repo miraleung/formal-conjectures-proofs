@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Affirmative Resolution of Owings's Sumset Conjecture (Erdos Problem 1199)"
+  description: >-
+    Formal Lean 4 proof of Erdos Problem 1199 (`Erdos1199.erdos_1199` in
+    google-deepmind/formal-conjectures), also known as Owings's Sumset Conjecture:
+    in every 2-colouring of the natural numbers, there exists an infinite set A
+    whose pointwise sumset A + A is monochromatic. Clean-room formalization of
+    the Stone-Cech ultrafilter semigroup, affine shift-space, and thick-colour
+    Ramsey argument of Huang, Lian, Shao, Xiao, Xu, and Zhang (arXiv:2607.17333).
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.CO", "math.DS", "math.NT"]
+  msc2020: ["05D10", "11B13", "37B05"]
+
+sources:
+  - title: "An affirmative answer to Owings's sumset question"
+    authors:
+      - "Wen Huang"
+      - "Zhengxing Lian"
+      - "Song Shao"
+      - "Huihui Xiao"
+      - "Hui Xu"
+      - "Xiankun Zhang"
+    type: "preprint"
+    id: "arXiv:2607.17333"
+    location: "https://arxiv.org/abs/2607.17333"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the ultrafilter semigroup, Ellis-Numakura idempotent, affine shift-space, and thick-colour argument resolving Owings's conjecture."
+  - title: "Problem E2494"
+    authors:
+      - "James C. Owings, Jr."
+    contributors:
+      - name: "James C. Owings, Jr."
+        role: "problem-proposer"
+    type: "journal-article"
+    location: "Amer. Math. Monthly 81 (1974), 902"
+    relationship: "background"
+    note: "Original formulation of the 2-colour monochromatic A + A conjecture."
+  - title: "Partitions and sums of integers with repetition"
+    authors:
+      - "Neil Hindman"
+    type: "journal-article"
+    location: "J. Combin. Theory Ser. A 27 (1979), 19-32"
+    relationship: "background"
+    note: "Shows the analogous statement fails for 3-colourings and establishes the thick-colour reduction."
+  - title: "Erdos Problem #1199"
+    type: "website"
+    location: "https://www.erdosproblems.com/1199"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1199.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1199.erdos_1199 verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1199.erdos_1199 using standard
+    Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Self-contained infinite Ramsey theorem for pairs, thick-colour Hindman-Owings reduction, Stone-Cech ultrafilter semigroup with Ellis-Numakura idempotent, affine shift space X, and clopen half-space contradiction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The theorem signature `Erdos1199.erdos_1199` matches upstream
+    `FormalConjectures/ErdosProblems/1199.lean` verbatim using Mathlib's
+    `Pointwise` sumset `A + A`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1199.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Erdos1199"
+  statements:
+    - source: "Huang-Lian-Shao-Xiao-Xu-Zhang (arXiv:2607.17333), Erdos Problem 1199"
+      lean: "Erdos1199.erdos_1199"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream Erdos1199.erdos_1199."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
