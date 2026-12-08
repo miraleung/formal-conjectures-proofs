@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Almost-Everywhere Pointwise Lower Bound for Lebesgue Functions (Erdos Problem 1132 Part ii)"
+  description: >-
+    Formal Lean 4 proof of Erdos Problem 1132 Part (ii)
+    (`Erdos1132.erdos_1132.parts.ii` in google-deepmind/formal-conjectures):
+    for every injective sequence of interpolation nodes in [-1, 1],
+    limsup_{n -> infty} L_n(t) / log n >= 2 / pi holds for Lebesgue-almost every t in (-1, 1).
+    Clean-room formalization of Qiyuan Gu's Cauchy-transform, Chebyshev cancellation,
+    harmonic-measure overlap, and symmetrized Poisson-kernel argument.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["41A05", "41A10", "30E20"]
+
+sources:
+  - title: "Sharp pointwise bounds for Lebesgue functions and Erdos Problem 1132"
+    authors:
+      - "Qiyuan Gu"
+    type: "preprint"
+    id: "hexagon:2612.00152v1"
+    location: "https://hexagonmath.org/abs/2612.00152"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the Cauchy-transform, harmonic-measure, and symmetrized Poisson-kernel proof of Erdos Problem 1132 Part (ii)."
+  - title: "Problems and results on the convergence and divergence properties of the Lagrange interpolation polynomials and some extremal problems"
+    authors:
+      - "Paul Erdos"
+    contributors:
+      - name: "Paul Erdos"
+        role: "problem-proposer"
+    type: "journal-article"
+    location: "Mathematica (Cluj) 10 (1968), 65-73"
+    relationship: "background"
+    note: "Poses Part (ii) on p. 68 for almost all points in (-1, 1)."
+  - title: "Problems and results on the theory of interpolation. II"
+    authors:
+      - "Paul Erdos"
+    type: "journal-article"
+    location: "Acta Math. Acad. Sci. Hungar. 12 (1961), 235-244"
+    relationship: "background"
+  - title: "Local Bernstein theory, and lower bounds for Lebesgue constants"
+    authors:
+      - "Terence Tao"
+    type: "preprint"
+    id: "arXiv:2603.21453"
+    location: "https://arxiv.org/abs/2603.21453"
+    relationship: "background"
+    note: "Proves the dense-set bound with arbitrary diverging omega(n)."
+  - title: "Erdos Problem #1132"
+    type: "website"
+    location: "https://www.erdosproblems.com/1132"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1132.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1132.erdos_1132.parts.ii verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos1132.erdos_1132.parts.ii using standard
+    Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Cauchy transforms m +/- g, Chebyshev polynomial cancellation, harmonic-measure boundary overlap, truncated potential, and AM-GM symmetrization."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The theorem signature `Erdos1132.erdos_1132.parts.ii` matches upstream
+    `FormalConjectures/ErdosProblems/1132.lean` verbatim. The two auxiliary definitions
+    `Erdos1132.lagrangeBasis` and `Erdos1132.lebesgueFunction` are inlined verbatim in
+    `Challenge.lean` for standalone Mathlib-only compilation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/1132.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Erdos1132"
+  statements:
+    - source: "Gu (hexagon:2612.00152v1), Erdos Problem 1132 Part (ii)"
+      lean: "Erdos1132.erdos_1132.parts.ii"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream Erdos1132.erdos_1132.parts.ii."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

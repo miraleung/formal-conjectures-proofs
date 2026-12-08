@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the O(log N) Additive Complement Bound for Primes (Erdos Problem 32 Variant)"
+  description: >-
+    Formal Lean 4 disproof of the O(log N) bound for additive complements to the primes
+    (`Erdos32.erdos_32.variants.log_bound` in google-deepmind/formal-conjectures).
+    Formalizes Artyom Radomskii's elementary sieve and large-shift argument from scratch
+    (Mertens estimates, squarefree divisor identities, CRT periodic character moments,
+    Gram estimate, uncovered-coordinate sieve bound, and empty-gap pigeonhole), proving
+    that no additive complement A to the primes satisfies |A ∩ {1, ..., N}| = O(log N).
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11N36", "11B13"]
+
+sources:
+  - title: "A lower bound for additive complements to the primes"
+    authors:
+      - "Artyom Radomskii"
+    type: "preprint"
+    id: "arXiv:2610.14127"
+    location: "https://arxiv.org/abs/2610.14127"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the elementary sieve and large-shift disproof of O(log N) additive complements to the primes."
+  - title: "Some results on additive number theory"
+    authors:
+      - "Paul Erdos"
+    contributors:
+      - name: "Paul Erdos"
+        role: "problem-proposer"
+    type: "journal-article"
+    location: "Proc. Amer. Math. Soc. 5 (1954), 847-853"
+    relationship: "background"
+    note: "Proves existence of an additive complement to the primes of size O((log N)^2)."
+  - title: "On the additive completion of primes"
+    authors:
+      - "Imre Z. Ruzsa"
+    type: "journal-article"
+    location: "Acta Arith. 86 (1998), 269-275"
+    relationship: "background"
+    note: "Proves liminf |A ∩ [1, N]| / log N >= e^gamma and conjectures divergence of |A ∩ [1, N]| / log N."
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "Richard K. Guy"
+    type: "book"
+    location: "Springer, 3rd ed. (2004)"
+    relationship: "background"
+    note: "Records Erdos's question and $50 prize on whether O(log N) can be achieved."
+  - title: "Erdos Problem #32"
+    type: "website"
+    location: "https://www.erdosproblems.com/32"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/32.lean"
+    relationship: "builds-on"
+    note: "Proves the exact negation of Erdos32.erdos_32.variants.log_bound."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof of Erdos32.erdos_32.variants.log_bound
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+    The main Erdos Problem 32 (o((log N)^2)) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Self-contained elementary Mertens bounds, CRT divisor moments, large-shift sieve lemma, and gap contradiction."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    Two explicit adaptations from upstream `FormalConjectures/ErdosProblems/32.lean`:
+    (1) `Challenge.lean` states the negation (`¬ (...)`) of the currently-open statement
+    `Erdos32.erdos_32.variants.log_bound`; and (2) the auxiliary definition
+    `Erdos32.IsAdditiveComplementToPrimes` is inlined verbatim in `Challenge.lean`
+    for standalone Mathlib-only compilation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/32.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Erdos32"
+  statements:
+    - source: "Radomskii (arXiv:2610.14127), disproof of O(log N) additive complements to the primes"
+      lean: "Erdos32.erdos_32.variants.log_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Negated statement of Erdos32.erdos_32.variants.log_bound."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
