@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Uniqueness of Minimum-Surface Integral Boxes (arXiv:2602.02349)"
+  description: >-
+    Formal Lean 4 disproof of `Arxiv.«2602.02349».minimum_surface_box_unique` in
+    google-deepmind/formal-conjectures: for volume n = 136923922283544 =
+    2^3 * 3^5 * 11 * 23 * 31 * 43 * 457^2 in dimension k = 3, the two distinct
+    sorted integral boxes (45243, 53406, 56668) and (47058, 49356, 58953) both
+    attain the global minimum half-surface area 8006489190.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "52C07"]
+
+sources:
+  - title: "On integral boxes of minimal surface"
+    authors:
+      - "J. Rotgé"
+      - "G. Tenenbaum"
+    type: "paper"
+    location: "https://arxiv.org/abs/2602.02349"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Disproves the open uniqueness question following equation (1.1) at k = 3, n = 136923922283544."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean"
+    relationship: "builds-on"
+    note: "Disproves Arxiv.«2602.02349».minimum_surface_box_unique verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof of Arxiv.«2602.02349».minimum_surface_box_unique
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Constructed explicit 3D tie n = 136923922283544 with two global minimizers, verified via exact Bernstein cubic lower bound, complete prime-factorization divisor enumeration, and kernel decide."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The theorem signature `Arxiv.«2602.02349».minimum_surface_box_unique` matches
+    upstream `FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean` verbatim.
+    Auxiliary definitions `SideTuple`, `halfSurfaceArea`, `IsAdmissible`, and
+    `IsMinimizer` (with decidability instances) are inlined verbatim in `Challenge.lean`
+    for standalone Mathlib-only compilation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "Arxiv.«2602.02349»"
+  statements:
+    - source: "Rotgé & Tenenbaum (arXiv:2602.02349) uniqueness question for minimum-surface integral boxes"
+      lean: "Arxiv.«2602.02349».minimum_surface_box_unique"
+      module: "Challenge"
+      status: "disproved"
+      note: "Exact match to upstream Arxiv.«2602.02349».minimum_surface_box_unique."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
