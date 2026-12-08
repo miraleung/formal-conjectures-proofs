@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Lower Bound in OEIS A069004 Stronger Conjecture"
+  description: >-
+    Formal Lean 4 disproof of `OeisA69004.conjecture2.variants.without_upper_bound`
+    in google-deepmind/formal-conjectures: the claimed lower bound
+    5 * a(n) >= pi(n) for all n > 1 fails for n = 2^(5k) * prod_{p in P} p
+    with P a finite set of primes p == 3 (mod 4) having prod p/(p-1) > 10000
+    and k sufficiently large, via Chebyshev's lower bound on pi(n) and a Selberg
+    upper-bound sieve on n^2 + s^2.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11N05", "11A41"]
+
+sources:
+  - title: "OEIS Sequence A069004"
+    authors:
+      - "T. D. Noe"
+    type: "website"
+    location: "https://oeis.org/A069004"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Poses the stronger conjecture pi(n) >= a(n) >= pi(n)/5 for n > 1, disproved cleanly in Lean 4 via Chebyshev lower bound, chi_4 Euler product divergence, and Selberg sieve."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/69004.lean"
+    relationship: "builds-on"
+    note: "Disproves OeisA69004.conjecture2.variants.without_upper_bound verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof of OeisA69004.conjecture2.variants.without_upper_bound
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Chebyshev lower bound on pi(n), divergence of prod_{p == 3 mod 4} p/(p-1) via chi_4, and Mathlib Selberg sieve upper bound on n^2 + s^2."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The theorem signature `OeisA69004.conjecture2.variants.without_upper_bound` matches upstream
+    `FormalConjectures/OEIS/69004.lean` verbatim. The auxiliary definition `OeisA69004.a`
+    is inlined verbatim in `Challenge.lean` for standalone Mathlib-only compilation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/OEIS/69004.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and clean Lean 4 build.
+    Mechanical comparator verification is left to Palomar's recorded verification run.
+
+alignment:
+  namespace: "OeisA69004"
+  statements:
+    - source: "T. D. Noe (OEIS A069004)"
+      lean: "OeisA69004.conjecture2.variants.without_upper_bound"
+      module: "Challenge"
+      status: "disproved"
+      note: "Exact match to upstream OeisA69004.conjecture2.variants.without_upper_bound."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
