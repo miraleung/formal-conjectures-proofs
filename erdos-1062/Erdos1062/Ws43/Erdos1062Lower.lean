@@ -31,6 +31,8 @@ This file formalizes Section 4 of Kruer–Kohlmeyer:
 
 namespace Erdos1062Lower
 
+set_option Elab.async false
+
 /-- A set `A` of positive integers is fork-free if no element divides two distinct
 other elements of `A`. -/
 def ForkFree (A : Set ℕ) : Prop :=
@@ -4087,12 +4089,123 @@ lemma pieces_pos_ok :
     piecesChain mergedPieces1 = true := by
   decide +kernel
 
+def checkRowLinksGo (hi : QRat) (prevR : BaseRow) : List BaseRow → Bool
+  | [] => qEq prevR.r hi
+  | nxt :: tl => qEq prevR.r nxt.l && checkRowLinksGo hi nxt tl
+
+def checkRowLinks (lo hi : QRat) : List BaseRow → Bool
+  | [] => false
+  | r :: rs => qEq r.l lo && checkRowLinksGo hi r rs
+
+private lemma checkRowsChainGo_of_all_and_links
+    (c : List (Option (ℚ × ℚ) × Option (ℚ × ℚ))) (eps : Bool)
+    (tSelf t7 : List BasePiece) (hi : QRat) (r : BaseRow) (rs : List BaseRow)
+    (hall : (r :: rs).all (checkBaseRow c eps tSelf t7) = true)
+    (hlinks : checkRowLinksGo hi r rs = true) :
+    checkRowsChainGo c eps tSelf t7 hi r rs = true := by
+  induction rs generalizing r with
+  | nil =>
+    simp only [List.all_cons, List.all_nil, Bool.and_true] at hall
+    simp only [checkRowLinksGo] at hlinks
+    simp [checkRowsChainGo, hall, hlinks]
+  | cons nxt tl ih =>
+    rw [List.all_cons, Bool.and_eq_true] at hall
+    simp only [checkRowLinksGo, Bool.and_eq_true] at hlinks
+    simp only [checkRowsChainGo, Bool.and_eq_true]
+    exact ⟨⟨hall.1, hlinks.1⟩, ih nxt hall.2 hlinks.2⟩
+
+private lemma checkRowsChain_of_all_and_links
+    (c : List (Option (ℚ × ℚ) × Option (ℚ × ℚ))) (eps : Bool)
+    (tSelf t7 : List BasePiece) (lo hi : QRat) (rows : List BaseRow)
+    (hall : rows.all (checkBaseRow c eps tSelf t7) = true)
+    (hlinks : checkRowLinks lo hi rows = true) :
+    checkRowsChain c eps tSelf t7 lo hi rows = true := by
+  cases rows with
+  | nil => simp [checkRowLinks] at hlinks
+  | cons r rs =>
+    simp only [checkRowLinks, Bool.and_eq_true] at hlinks
+    simp only [checkRowsChain, Bool.and_eq_true]
+    exact ⟨hlinks.1, checkRowsChainGo_of_all_and_links c eps tSelf t7 hi r rs hall hlinks.2⟩
+
+private lemma drop_drop_add_rows {α : Type*} (l : List α) (s n : Nat) :
+    (l.drop s).drop n = l.drop (s + n) := by
+  induction s generalizing l with
+  | zero => simp
+  | succ s ih =>
+    cases l with
+    | nil => simp
+    | cons _ tl => simp only [List.drop_succ_cons, Nat.succ_add]; exact ih tl
+
+private lemma list_all_drop_step {α : Type*} {p : α → Bool} {l : List α} {s n : Nat}
+    (h1 : ((l.drop s).take n).all p = true)
+    (h2 : (l.drop (s + n)).all p = true) :
+    (l.drop s).all p = true := by
+  have hsplit : (l.drop s).take n ++ l.drop (s + n) = l.drop s := by
+    rw [← drop_drop_add_rows, List.take_append_drop]
+  rw [← hsplit, List.all_append, Bool.and_eq_true]
+  exact ⟨h1, h2⟩
+
+private lemma baseRows1_links_ok : checkRowLinks (1, 1) (T0, 1) baseRows1 = true := by decide +kernel
+private lemma baseRows1_c0 : ((baseRows1.drop 0).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c1 : ((baseRows1.drop 20).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c2 : ((baseRows1.drop 40).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c3 : ((baseRows1.drop 60).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c4 : ((baseRows1.drop 80).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c5 : ((baseRows1.drop 100).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c6 : ((baseRows1.drop 120).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c7 : ((baseRows1.drop 140).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c8 : ((baseRows1.drop 160).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c9 : ((baseRows1.drop 180).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c10 : ((baseRows1.drop 200).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c11 : ((baseRows1.drop 220).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c12 : ((baseRows1.drop 240).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c13 : ((baseRows1.drop 260).take 20).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+private lemma baseRows1_c14 : (baseRows1.drop 280).all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by decide +kernel
+
+private lemma baseRows0_links_ok : checkRowLinks (1, 1) (T0, 1) baseRows0 = true := by decide +kernel
+private lemma baseRows0_c0 : ((baseRows0.drop 0).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c1 : ((baseRows0.drop 20).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c2 : ((baseRows0.drop 40).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c3 : ((baseRows0.drop 60).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c4 : ((baseRows0.drop 80).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c5 : ((baseRows0.drop 100).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c6 : ((baseRows0.drop 120).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c7 : ((baseRows0.drop 140).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c8 : ((baseRows0.drop 160).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c9 : ((baseRows0.drop 180).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c10 : ((baseRows0.drop 200).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c11 : ((baseRows0.drop 220).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c12 : ((baseRows0.drop 240).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c13 : ((baseRows0.drop 260).take 20).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+private lemma baseRows0_c14 : (baseRows0.drop 280).all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by decide +kernel
+
 lemma base_cert_ok :
     checkRowsChain lsCache25Lit true mergedPieces1 mergedPieces1
       (1, 1) (T0, 1) baseRows1 = true ∧
     checkRowsChain lsCache25Lit false mergedPieces0 mergedPieces0
       (1, 1) (T0, 1) baseRows0 = true := by
-  decide +kernel
+  have hall1 : baseRows1.all (checkBaseRow lsCache25Lit true mergedPieces1 mergedPieces1) = true := by
+    have h := list_all_drop_step baseRows1_c0 (list_all_drop_step baseRows1_c1
+      (list_all_drop_step baseRows1_c2 (list_all_drop_step baseRows1_c3
+      (list_all_drop_step baseRows1_c4 (list_all_drop_step baseRows1_c5
+      (list_all_drop_step baseRows1_c6 (list_all_drop_step baseRows1_c7
+      (list_all_drop_step baseRows1_c8 (list_all_drop_step baseRows1_c9
+      (list_all_drop_step baseRows1_c10 (list_all_drop_step baseRows1_c11
+      (list_all_drop_step baseRows1_c12 (list_all_drop_step baseRows1_c13
+      baseRows1_c14)))))))))))))
+    simpa using h
+  have hall0 : baseRows0.all (checkBaseRow lsCache25Lit false mergedPieces0 mergedPieces0) = true := by
+    have h := list_all_drop_step baseRows0_c0 (list_all_drop_step baseRows0_c1
+      (list_all_drop_step baseRows0_c2 (list_all_drop_step baseRows0_c3
+      (list_all_drop_step baseRows0_c4 (list_all_drop_step baseRows0_c5
+      (list_all_drop_step baseRows0_c6 (list_all_drop_step baseRows0_c7
+      (list_all_drop_step baseRows0_c8 (list_all_drop_step baseRows0_c9
+      (list_all_drop_step baseRows0_c10 (list_all_drop_step baseRows0_c11
+      (list_all_drop_step baseRows0_c12 (list_all_drop_step baseRows0_c13
+      baseRows0_c14)))))))))))))
+    simpa using h
+  exact ⟨checkRowsChain_of_all_and_links _ _ _ _ _ _ _ hall1 baseRows1_links_ok,
+    checkRowsChain_of_all_and_links _ _ _ _ _ _ _ hall0 baseRows0_links_ok⟩
 
 lemma listGet_eq_getElem? {α : Type*} (l : List α) (k : ℕ) :
     listGet l k = l[k]? := by

@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureChunk
+import Erdos1062.Ws43.Erdos1062ClosureG22_c1
 
 /-!
 # Erdős Problem 1062 — Giant Cell (40, 34) Chunk 4
@@ -27,16 +27,18 @@ public import Erdos1062.Ws43.Erdos1062ClosureChunk
 
 namespace Erdos1062Closure
 
-def giantMyE_2_4 : EarlyHead :=
+set_option Elab.async false
+
+def giantMyE_2_4_s0 : EarlyHead :=
   some (8, [(0, 729), (3, 1024), (44, 373248)])
 
-def giantNextE_2_4 : EarlyHead :=
-  some (8, [(0, 729), (3, 1024), (43, 373248)])
+def giantNextE_2_4_s0 : EarlyHead :=
+  some (6, [(0, 729), (3, 1024), (31, 746496)])
 
-def giantData_2_4 : List (List Nat) :=
+def giantData_2_4_s0 : List (List Nat) :=
 [
   [
-    0x50702229601990b019822966804a2e014040151019951680102030105080216e4802c08800305d9000308000c,
+    0x50702229601990b019822966804a2e014040151019951680102030105080216e4802c08800305d90003080007,
     0x44ac8022050106019d016402010504020280019c0280570880360100040105060220019b207701000301040802,
     0x5f0c40050106019d0164182303012296019d0101982296480188d8220401118b80019d0d019822967e118b8048,
     0x7e118b804844ac8022050106019d016402010504020bb2019c0101980bb2572dc83704010c019d03019a026403,
@@ -212,14 +214,32 @@ def giantData_2_4 : List (List Nat) :=
     0x1a001019c017103010405020601a001019c0171242d04010601a001019c01711835040108c5c001a00d019b22,
     0x71242d04010601a001019c01711835040108c5c001a00d019b2296018108c5c05333a1802c02b3c68006060106,
     0x4d01020401118b019e118b6244ac4344ac3d039a881c1002060120019f207a01c05c010004010601a001019c01,
-    0x2c08800305d9000308002dc8801f08800305d90003060001a2019d01019b01a26b058845040151019d516b02c4,
-    0x2dc8801e08800305d90003060016e4802f08800305d9000308002dc8802708800305d90003070016e480
+    0x1a2019d01019b01a26b058845040151019d516b02c4
   ]
 ]
 
-theorem giantChunk_2_4_ok :
-    chunkSliceOk 40 34 6 43 4 6927 giantData_2_4
-      giantMyE_2_4 giantNextE_2_4 = true := by
+theorem giantChunk_2_4_s0_ok :
+    chunkSliceOk 40 34 6 43 1 6862
+      giantData_2_4_s0 giantMyE_2_4_s0 giantNextE_2_4_s0 = true := by
+  decide +kernel
+
+def giantMyE_2_4_s1 : EarlyHead :=
+  some (6, [(0, 729), (3, 1024), (31, 746496)])
+
+def giantNextE_2_4_s1 : EarlyHead :=
+  some (8, [(0, 729), (3, 1024), (43, 373248)])
+
+def giantData_2_4_s1 : List (List Nat) :=
+[
+  [
+    0xd9000308002dc8802708800305d90003070016e4802c08800305d9000308002dc8801f08800305d90003060005,
+    0x2dc8801e08800305d90003060016e4802f08800305
+  ]
+]
+
+theorem giantChunk_2_4_s1_ok :
+    chunkSliceOk 40 34 6 44 3 66
+      giantData_2_4_s1 giantMyE_2_4_s1 giantNextE_2_4_s1 = true := by
   decide +kernel
 
 end Erdos1062Closure

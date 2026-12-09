@@ -15,7 +15,6 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureCheck
 
 /-!
@@ -249,6 +248,7 @@ private theorem foldl_prod_opt_suffix {α : Type} {l : List α}
   | nil =>
     simp only [List.foldl_nil, Prod.mk.injEq, Option.some.injEq] at h
     rw [h.1]
+    exact List.suffix_refl _
   | cons a as ih =>
     simp only [List.foldl_cons] at h
     cases hga : g (some t1, cf) a with
@@ -1159,7 +1159,8 @@ private theorem runBranch_expandOne (xl xr yl yr : QRat) (xln xrn yln yrn : NRat
           | none => rw [foldl_match_none]; exact ih none
           | some c => exact ih _
       rw [hflat]
-      conv_rhs =>
+      conv =>
+        rhs
         dsimp only [runBranch]
         rw [ho, hr, checkDfsGo.eq_def]
         dsimp -zeta only
@@ -1222,6 +1223,32 @@ def optNilBool : Option (List TaggedTree) → Bool
   | some [] => true
   | _ => false
 
+theorem checkDfs_eq_runBranchListE (epsRoot : Bool) (xl xr yl yr : QRat)
+    (info4 : List Info4) (info3 : List Info3) (depth : Nat)
+    (ts : List TaggedTree) :
+    checkDfs epsRoot xl xr yl yr info4 info3 ts =
+      optNilBool (runBranchList xl xr yl yr (toNRat xl) (toNRat xr) (toNRat yl) (toNRat yr)
+        info4 (mkWinMap epsRoot xl xr yl yr info4 info3)
+        (expandDepth (mkWinMap epsRoot xl xr yl yr info4 info3) depth [initBranch xl xr yl yr])
+        ts) := by
+  rw [runBranchList_expandDepth, runBranchList_singleton]
+  unfold checkDfs runBranch initBranch
+  generalize checkDfsGo = go
+  have hwm : (allNodes.flatMap fun ij =>
+      [(windowExprs ij false epsRoot info4 info3 xl xr yl yr).map (precomputeWin xl xr yl yr),
+       (windowExprs ij true epsRoot info4 info3 xl xr yl yr).map (precomputeWin xl xr yl yr)]) =
+      mkWinMap epsRoot xl xr yl yr info4 info3 := rfl
+  dsimp only
+  rw [hwm]
+  cases go xl xr yl yr (toNRat xl) (toNRat xr) (toNRat yl) (toNRat yr) info4
+      (mkWinMap epsRoot xl xr yl yr info4 info3) 0 6 fullOrder
+      [LazyIneq.raw [⟨[(0, (-1, 1))], qNeg xl, true⟩,
+                     ⟨[(0, (1, 1))], xr, false⟩,
+                     ⟨[(1, (-1, 1))], qNeg yl, true⟩,
+                     ⟨[(1, (1, 1))], yr, false⟩]] [] [] [] ts with
+  | none => rfl
+  | some l => cases l <;> rfl
+
 theorem checkDfs_eq_runBranchList (xl xr yl yr : QRat)
     (info4 : List Info4) (info3 : List Info3) (depth : Nat)
     (ts : List TaggedTree) :
@@ -1229,24 +1256,8 @@ theorem checkDfs_eq_runBranchList (xl xr yl yr : QRat)
       optNilBool (runBranchList xl xr yl yr (toNRat xl) (toNRat xr) (toNRat yl) (toNRat yr)
         info4 (mkWinMap false xl xr yl yr info4 info3)
         (expandDepth (mkWinMap false xl xr yl yr info4 info3) depth [initBranch xl xr yl yr])
-        ts) := by
-  rw [runBranchList_expandDepth, runBranchList_singleton]
-  unfold checkDfs runBranch initBranch
-  generalize checkDfsGo = go
-  have hwm : (allNodes.flatMap fun ij =>
-      [(windowExprs ij false false info4 info3 xl xr yl yr).map (precomputeWin xl xr yl yr),
-       (windowExprs ij true false info4 info3 xl xr yl yr).map (precomputeWin xl xr yl yr)]) =
-      mkWinMap false xl xr yl yr info4 info3 := rfl
-  dsimp only
-  rw [hwm]
-  cases go xl xr yl yr (toNRat xl) (toNRat xr) (toNRat yl) (toNRat yr) info4
-      (mkWinMap false xl xr yl yr info4 info3) 0 6 fullOrder
-      [LazyIneq.raw [⟨[(0, (-1, 1))], qNeg xl, true⟩,
-                     ⟨[(0, (1, 1))], xr, false⟩,
-                     ⟨[(1, (-1, 1))], qNeg yl, true⟩,
-                     ⟨[(1, (1, 1))], yr, false⟩]] [] [] [] ts with
-  | none => rfl
-  | some l => cases l <;> rfl
+        ts) :=
+  checkDfs_eq_runBranchListE false xl xr yl yr info4 info3 depth ts
 
 abbrev EarlyHead := Option (Nat × List (Nat × Nat))
 
@@ -1277,7 +1288,7 @@ def sliceCheck (xl xr yl yr : QRat) (xln xrn yln yrn : NRat) (info4 : List Info4
         (runBranchList xl xr yl yr xln xrn yln yrn info4 winMap
           ((bs.drop start).take len) (ts ++ [.early tidx pairs]))
 
-def chunkSliceOk (ix iy depth start len nb : Nat) (bytes : List (List Nat))
+def chunkSliceOkE (epsRoot : Bool) (ix iy depth start len nb : Nat) (bytes : List (List Nat))
     (myEarly nextEarly : EarlyHead) : Bool :=
   let xl := listGetD xBps ix (0, 1)
   let xr := listGetD xBps (ix + 1) (0, 1)
@@ -1285,20 +1296,27 @@ def chunkSliceOk (ix iy depth start len nb : Nat) (bytes : List (List Nat))
   let yr := listGetD yBps (iy + 1) (0, 1)
   let info4 := listGetD xInfos ix []
   let info3 := listGetD yInfos iy []
-  let winMap := mkWinMap false xl xr yl yr info4 info3
+  let winMap := mkWinMap epsRoot xl xr yl yr info4 info3
   let bs := expandDepth winMap depth [initBranch xl xr yl yr]
   sliceCheck xl xr yl yr (toNRat xl) (toNRat xr) (toNRat yl) (toNRat yr)
     info4 winMap bs start len nb bytes myEarly nextEarly
 
-def expandLenOk (ix iy depth totalLen : Nat) : Bool :=
+def chunkSliceOk (ix iy depth start len nb : Nat) (bytes : List (List Nat))
+    (myEarly nextEarly : EarlyHead) : Bool :=
+  chunkSliceOkE false ix iy depth start len nb bytes myEarly nextEarly
+
+def expandLenOkE (epsRoot : Bool) (ix iy depth totalLen : Nat) : Bool :=
   let xl := listGetD xBps ix (0, 1)
   let xr := listGetD xBps (ix + 1) (0, 1)
   let yl := listGetD yBps iy (0, 1)
   let yr := listGetD yBps (iy + 1) (0, 1)
   let info4 := listGetD xInfos ix []
   let info3 := listGetD yInfos iy []
-  let winMap := mkWinMap false xl xr yl yr info4 info3
+  let winMap := mkWinMap epsRoot xl xr yl yr info4 info3
   (expandDepth winMap depth [initBranch xl xr yl yr]).length == totalLen
+
+def expandLenOk (ix iy depth totalLen : Nat) : Bool :=
+  expandLenOkE false ix iy depth totalLen
 
 def slicesChainOk (pos totalLen : Nat) (expectedEarly : EarlyHead) :
     List (Nat × Nat × EarlyHead × EarlyHead) → Bool
@@ -1446,6 +1464,35 @@ private theorem exists_runBranchList_of_slices (xl xr yl yr : QRat)
           rw [hstep]
           exact hrun2
 
+theorem exists_checkDfs_of_slices_eps (epsRoot : Bool) (ix iy depth totalLen : Nat)
+    (specs : List ChunkSpec)
+    (hlen : expandLenOkE epsRoot ix iy depth totalLen = true)
+    (hcont : slicesChainOk 0 totalLen none
+      (specs.map fun x => (x.1, x.2.1, x.2.2.2.2.1, x.2.2.2.2.2)) = true)
+    (hchunks : ∀ sp ∈ specs,
+      chunkSliceOkE epsRoot ix iy depth sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1 sp.2.2.2.2.1 sp.2.2.2.2.2 = true) :
+    ∃ ts, checkDfs epsRoot (listGetD xBps ix (0, 1)) (listGetD xBps (ix + 1) (0, 1))
+      (listGetD yBps iy (0, 1)) (listGetD yBps (iy + 1) (0, 1))
+      (listGetD xInfos ix []) (listGetD yInfos iy []) ts = true := by
+  let xl := listGetD xBps ix (0, 1)
+  let xr := listGetD xBps (ix + 1) (0, 1)
+  let yl := listGetD yBps iy (0, 1)
+  let yr := listGetD yBps (iy + 1) (0, 1)
+  let info4 := listGetD xInfos ix []
+  let info3 := listGetD yInfos iy []
+  let winMap := mkWinMap epsRoot xl xr yl yr info4 info3
+  let bs := expandDepth winMap depth [initBranch xl xr yl yr]
+  have hlen_eq : bs.length = totalLen := beq_iff_eq.mp hlen
+  rw [← hlen_eq] at hcont
+  have hex := exists_runBranchList_of_slices xl xr yl yr (toNRat xl) (toNRat xr)
+    (toNRat yl) (toNRat yr) info4 winMap bs specs 0 none hcont hchunks
+  rcases hex with ⟨ts, _, hrun⟩
+  refine ⟨ts, ?_⟩
+  rw [checkDfs_eq_runBranchListE epsRoot xl xr yl yr info4 info3 depth ts]
+  rw [List.drop_zero] at hrun
+  rw [hrun]
+  rfl
+
 theorem exists_checkDfs_of_slices (ix iy depth totalLen : Nat)
     (specs : List ChunkSpec)
     (hlen : expandLenOk ix iy depth totalLen = true)
@@ -1455,24 +1502,7 @@ theorem exists_checkDfs_of_slices (ix iy depth totalLen : Nat)
       chunkSliceOk ix iy depth sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1 sp.2.2.2.2.1 sp.2.2.2.2.2 = true) :
     ∃ ts, checkDfs false (listGetD xBps ix (0, 1)) (listGetD xBps (ix + 1) (0, 1))
       (listGetD yBps iy (0, 1)) (listGetD yBps (iy + 1) (0, 1))
-      (listGetD xInfos ix []) (listGetD yInfos iy []) ts = true := by
-  let xl := listGetD xBps ix (0, 1)
-  let xr := listGetD xBps (ix + 1) (0, 1)
-  let yl := listGetD yBps iy (0, 1)
-  let yr := listGetD yBps (iy + 1) (0, 1)
-  let info4 := listGetD xInfos ix []
-  let info3 := listGetD yInfos iy []
-  let winMap := mkWinMap false xl xr yl yr info4 info3
-  let bs := expandDepth winMap depth [initBranch xl xr yl yr]
-  have hlen_eq : bs.length = totalLen := beq_iff_eq.mp hlen
-  rw [← hlen_eq] at hcont
-  have hex := exists_runBranchList_of_slices xl xr yl yr (toNRat xl) (toNRat xr)
-    (toNRat yl) (toNRat yr) info4 winMap bs specs 0 none hcont hchunks
-  rcases hex with ⟨ts, _, hrun⟩
-  refine ⟨ts, ?_⟩
-  rw [checkDfs_eq_runBranchList xl xr yl yr info4 info3 depth ts]
-  rw [List.drop_zero] at hrun
-  rw [hrun]
-  rfl
+      (listGetD xInfos ix []) (listGetD yInfos iy []) ts = true :=
+  exists_checkDfs_of_slices_eps false ix iy depth totalLen specs hlen hcont hchunks
 
 end Erdos1062Closure

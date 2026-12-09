@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureCheck
+import Erdos1062.Ws43.Erdos1062Closure3_s8
 
 /-!
 # Erdős Problem 1062 — Closure Shard 5 Small 8
@@ -27,54 +27,117 @@ public import Erdos1062.Ws43.Erdos1062ClosureCheck
 
 namespace Erdos1062Closure
 
-def shard5Small8 : List (Nat × Nat × Nat × Nat × List (List Nat)) := [
+set_option Elab.async false
+
+def shard5Small8_e0 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 0, 34, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e0_ok : checkShard [shard5Small8_e0] = true := by decide +kernel
+
+def shard5Small8_e1 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 0, 35, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e1_ok : checkShard [shard5Small8_e1] = true := by decide +kernel
+
+def shard5Small8_e2 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 4, 31, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e2_ok : checkShard [shard5Small8_e2] = true := by decide +kernel
+
+def shard5Small8_e3 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 4, 32, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e3_ok : checkShard [shard5Small8_e3] = true := by decide +kernel
+
+def shard5Small8_e4 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 4, 33, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e4_ok : checkShard [shard5Small8_e4] = true := by decide +kernel
+
+def shard5Small8_e5 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 4, 35, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e5_ok : checkShard [shard5Small8_e5] = true := by decide +kernel
+
+def shard5Small8_e6 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 5, 31, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e6_ok : checkShard [shard5Small8_e6] = true := by decide +kernel
+
+def shard5Small8_e7 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 5, 32, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e7_ok : checkShard [shard5Small8_e7] = true := by decide +kernel
+
+def shard5Small8_e8 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 5, 33, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e8_ok : checkShard [shard5Small8_e8] = true := by decide +kernel
+
+def shard5Small8_e9 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 5, 35, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e9_ok : checkShard [shard5Small8_e9] = true := by decide +kernel
+
+def shard5Small8_e10 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 39, 1, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e10_ok : checkShard [shard5Small8_e10] = true := by decide +kernel
+
+def shard5Small8_e11 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (2, 39, 2, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e11_ok : checkShard [shard5Small8_e11] = true := by decide +kernel
+
+def shard5Small8_e12 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (0, 0, 0, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e12_ok : checkShard [shard5Small8_e12] = true := by decide +kernel
+
+def shard5Small8_e13 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (0, 0, 68, 1, [
   [
-    0x0]]),
+    0x0]])
+
+private theorem shard5_s8_e13_ok : checkShard [shard5Small8_e13] = true := by decide +kernel
+
+def shard5Small8_e14 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (0, 1, 63, 1, [
   [
     0x0]])
-]
 
-theorem shard5_s8_ok : checkShard shard5Small8 = true := by decide +kernel
+private theorem shard5_s8_e14_ok : checkShard [shard5Small8_e14] = true := by decide +kernel
+
+def shard5Small8 : List (Nat × Nat × Nat × Nat × List (List Nat)) := [shard5Small8_e0, shard5Small8_e1, shard5Small8_e2, shard5Small8_e3, shard5Small8_e4, shard5Small8_e5, shard5Small8_e6, shard5Small8_e7, shard5Small8_e8, shard5Small8_e9, shard5Small8_e10, shard5Small8_e11, shard5Small8_e12, shard5Small8_e13, shard5Small8_e14]
+
+theorem shard5_s8_ok : checkShard shard5Small8 = true := by
+  rw [shard5Small8]
+  exact checkShard_cons shard5_s8_e0_ok (checkShard_cons shard5_s8_e1_ok (checkShard_cons shard5_s8_e2_ok (checkShard_cons shard5_s8_e3_ok (checkShard_cons shard5_s8_e4_ok (checkShard_cons shard5_s8_e5_ok (checkShard_cons shard5_s8_e6_ok (checkShard_cons shard5_s8_e7_ok (checkShard_cons shard5_s8_e8_ok (checkShard_cons shard5_s8_e9_ok (checkShard_cons shard5_s8_e10_ok (checkShard_cons shard5_s8_e11_ok (checkShard_cons shard5_s8_e12_ok (checkShard_cons shard5_s8_e13_ok (checkShard_cons shard5_s8_e14_ok (rfl)))))))))))))))
 
 end Erdos1062Closure

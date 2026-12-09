@@ -15,7 +15,6 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 
 /-!
 # Erdős Problem 1062 — Closure Certificate Checker
@@ -25,6 +24,8 @@ public import Mathlib
 @[expose] public section
 
 namespace Erdos1062Closure
+
+set_option Elab.async false
 
 abbrev QRat := Int × Nat
 def qPos (x : QRat) : Bool := decide (0 < x.2)
@@ -921,30 +922,56 @@ def failIneqSecond (t : Term) (hiTerm : Term) (hiStrict : Bool) : Ineq :=
 def failIneqFirst (t : Term) (v : QRat) : Ineq :=
   ⟨t.1.map (fun (k, c) => (k, qNeg c)), qSub t.2 v, true⟩
 
+@[inline] def iNonneg : Int → Bool
+  | Int.ofNat _ => true
+  | Int.negSucc _ => false
+
+@[inline] def iNeg : Int → Bool
+  | Int.ofNat _ => false
+  | Int.negSucc _ => true
+
+@[inline] def iZero : Int → Bool
+  | Int.ofNat 0 => true
+  | _ => false
+
+@[inline] def qAddF (x y : QRat) : QRat :=
+  if iZero x.1 then y
+  else if iZero y.1 then x
+  else if Nat.beq x.2 y.2 then (Int.add x.1 y.1, x.2)
+  else if Nat.beq (Nat.mod x.2 y.2) 0 then
+    (Int.add x.1 (Int.mul y.1 (Int.ofNat (Nat.div x.2 y.2))), x.2)
+  else if Nat.beq (Nat.mod y.2 x.2) 0 then
+    (Int.add (Int.mul x.1 (Int.ofNat (Nat.div y.2 x.2))) y.1, y.2)
+  else (Int.add (Int.mul x.1 (Int.ofNat y.2)) (Int.mul y.1 (Int.ofNat x.2)), Nat.mul x.2 y.2)
+
+@[inline] def qMulNatF (x : QRat) (w : Nat) : QRat :=
+  if iZero x.1 then (0, 1)
+  else (Int.mul x.1 (Int.ofNat w), x.2)
+
 def listSetAdd (l : List QRat) (idx : Nat) (dv : QRat) : List QRat :=
   match l, idx with
   | [], _ => []
-  | x :: xs, 0 => qAdd x dv :: xs
+  | x :: xs, 0 => qAddF x dv :: xs
   | x :: xs, k + 1 => x :: listSetAdd xs k dv
 
-def checkFarkasGo (ineqs : List Ineq) :
+def checkFarkasGo (ineqs : List Ineq) (nLen : Nat) :
     List (Nat × Nat) → List QRat → QRat → Bool → Bool
   | [], cols, rhsSum, hasStrict =>
-    cols.all (fun c => qLe (0, 1) c) &&
-    (qLt rhsSum (0, 1) || (qEq rhsSum (0, 1) && hasStrict))
+    cols.all (fun c => iNonneg c.1) &&
+    (iNeg rhsSum.1 || (iZero rhsSum.1 && hasStrict))
   | (idx, w) :: rest, cols, rhsSum, hasStrict =>
-    if w == 0 then false
-    else if idx ≥ ineqs.length then false
+    if Nat.beq w 0 then false
+    else if Nat.ble nLen idx then false
     else
-      let ineq := listGetD ineqs (ineqs.length - 1 - idx) ⟨[], (0, 1), false⟩
-      let wq : QRat := (w, 1)
-      let cols' := ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMul c wq)) cols
-      let rhs' := qAdd rhsSum (qMul ineq.rhs wq)
-      checkFarkasGo ineqs rest cols' rhs' (hasStrict || ineq.strict)
+      let ineq := listGetD ineqs (Nat.sub (Nat.sub nLen 1) idx) ⟨[], (0, 1), false⟩
+      let cols' := ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMulNatF c w)) cols
+      let rhs' := qAddF rhsSum (qMulNatF ineq.rhs w)
+      checkFarkasGo ineqs nLen rest cols' rhs' (hasStrict || ineq.strict)
 
 def checkFarkas (ineqs : List Ineq) (pairs : List (Nat × Nat)) : Bool :=
-  if pairs.isEmpty then false
-  else checkFarkasGo ineqs pairs (List.replicate 23 (0, 1)) (0, 1) false
+  match pairs with
+  | [] => false
+  | _ => checkFarkasGo ineqs ineqs.length pairs (List.replicate 23 (0, 1)) (0, 1) false
 
 inductive TaggedTree where
   | early (targetIdx : Nat) (pairs : List (Nat × Nat))
@@ -1030,12 +1057,37 @@ def decodeStep (fuel : Nat) (stream : List Nat)
         decodeStep fuel' rest [(pos2, m, [])] top
       | _ => none
 
+def decodeWordVarints : Nat → Nat → Nat → Nat → List Nat → (Nat × Nat × List Nat)
+  | 0, _, cur, shift, acc => (cur, shift, acc)
+  | k + 1, v, cur, shift, acc =>
+    let b := Nat.land v 255
+    let v' := Nat.shiftRight v 8
+    let cur' := Nat.add cur (Nat.mul (Nat.land b 127) shift)
+    if Nat.ble b 127 then
+      decodeWordVarints k v' 0 1 (cur' :: acc)
+    else
+      decodeWordVarints k v' cur' (Nat.shiftLeft shift 7) acc
+
+def decodeChunkVarints : List Nat → Nat → Nat → Nat → List Nat → (Nat × Nat × List Nat)
+  | [], _, cur, shift, acc => (cur, shift, acc)
+  | v :: vs, rem, cur, shift, acc =>
+    let take := if Nat.ble 45 rem then 45 else rem
+    let (cur', shift', acc') := decodeWordVarints take v cur shift acc
+    decodeChunkVarints vs (Nat.sub rem take) cur' shift' acc'
+
+def decodeAllVarintsGo : List (List Nat) → Nat → Nat → Nat → List Nat → List Nat
+  | [], _, _, _, acc => acc.reverse
+  | c :: cs, rem, cur, shift, acc =>
+    let clen := Nat.mul c.length 45
+    let used := if Nat.ble clen rem then clen else rem
+    let (cur', shift', acc') := decodeChunkVarints c used cur shift acc
+    decodeAllVarintsGo cs (Nat.sub rem used) cur' shift' acc'
+
 def decodeTrees (nBytes : Nat) (l : List (List Nat)) : Option (List TaggedTree) :=
-  let flat := decodeVarints (unpackBytesAll l nBytes [])
-  match flat with
+  match decodeAllVarintsGo l nBytes 0 1 [] with
   | m :: rest =>
-    match decodeStep (rest.length + 2) rest [] [] with
-    | some ts => if ts.length == m then some ts else none
+    match decodeStep (Nat.add rest.length 2) rest [] [] with
+    | some ts => if Nat.beq ts.length m then some ts else none
     | none => none
   | [] => none
 
@@ -1651,8 +1703,81 @@ def eps1CovOk : Bool :=
     diffPairs1.contains p || needEps1Pairs.contains p || noEpsDep p.1 p.2
 
 
-theorem xInts_ok : xIntsOk = true := by decide +kernel
-theorem yInts_ok : yIntsOk = true := by decide +kernel
+private theorem range_all_append_chk {p : Nat → Bool} {a b : Nat}
+    (ha : (List.range a).all p = true)
+    (hb : (List.range b).all (fun k => p (a + k)) = true) :
+    (List.range (a + b)).all p = true := by
+  rw [List.all_eq_true] at ha hb ⊢
+  intro i hi
+  rw [List.mem_range] at hi
+  by_cases h : i < a
+  · exact ha i (List.mem_range.mpr h)
+  · have hlt : i - a < b := by omega
+    have hres := hb (i - a) (List.mem_range.mpr hlt)
+    have heq : a + (i - a) = i := by omega
+    rw [heq] at hres
+    exact hres
+
+private def xIntItemOk (ix : Nat) : Bool :=
+  let xl := toNRat (listGetD xBps ix (0, 1))
+  let xr := toNRat (listGetD xBps (ix + 1) (0, 1))
+  let i4s := listGetD xInfos ix []
+  i4s.length == 21 &&
+  (List.range 21).all fun k =>
+    checkXIntNode xl xr (listGetD allNodes k (0, 0))
+      (listGetD i4s k ⟨0, false, 0, false⟩)
+
+private def yIntItemOk (iy : Nat) : Bool :=
+  let yl := toNRat (listGetD yBps iy (0, 1))
+  let yr := toNRat (listGetD yBps (iy + 1) (0, 1))
+  let i3s := listGetD yInfos iy []
+  i3s.length == 21 &&
+  (List.range 21).all fun k =>
+    checkYIntNode yl yr (listGetD allNodes k (0, 0))
+      (listGetD i3s k ⟨0, false, 0, false⟩)
+
+private theorem xInts_hdr_ok :
+    (checkChain xBps (1, 4) (1, 1) && xBps.length == 49 && xInfos.length == 48) = true := by
+  decide +kernel
+private theorem xInts_c0 : (List.range 12).all (fun k => xIntItemOk (0 + k)) = true := by decide +kernel
+private theorem xInts_c1 : (List.range 12).all (fun k => xIntItemOk (12 + k)) = true := by decide +kernel
+private theorem xInts_c2 : (List.range 12).all (fun k => xIntItemOk (24 + k)) = true := by decide +kernel
+private theorem xInts_c3 : (List.range 12).all (fun k => xIntItemOk (36 + k)) = true := by decide +kernel
+
+private theorem yInts_hdr_ok :
+    (checkChain yBps (1, 3) (1, 1) && yBps.length == 70 && yInfos.length == 69) = true := by
+  decide +kernel
+private theorem yInts_c0 : (List.range 12).all (fun k => yIntItemOk (0 + k)) = true := by decide +kernel
+private theorem yInts_c1 : (List.range 12).all (fun k => yIntItemOk (12 + k)) = true := by decide +kernel
+private theorem yInts_c2 : (List.range 12).all (fun k => yIntItemOk (24 + k)) = true := by decide +kernel
+private theorem yInts_c3 : (List.range 12).all (fun k => yIntItemOk (36 + k)) = true := by decide +kernel
+private theorem yInts_c4 : (List.range 12).all (fun k => yIntItemOk (48 + k)) = true := by decide +kernel
+private theorem yInts_c5 : (List.range 9).all (fun k => yIntItemOk (60 + k)) = true := by decide +kernel
+
+theorem xInts_ok : xIntsOk = true := by
+  have hall : (List.range 48).all xIntItemOk = true :=
+    range_all_append_chk (range_all_append_chk (range_all_append_chk
+      (by simpa using xInts_c0) xInts_c1) xInts_c2) xInts_c3
+  have heq : xIntsOk = ((checkChain xBps (1, 4) (1, 1) && xBps.length == 49 && xInfos.length == 48) &&
+      (List.range 48).all xIntItemOk) := rfl
+  rw [heq, xInts_hdr_ok, hall]; rfl
+
+theorem yInts_ok : yIntsOk = true := by
+  have hall : (List.range 69).all yIntItemOk = true :=
+    range_all_append_chk (range_all_append_chk (range_all_append_chk (range_all_append_chk
+      (range_all_append_chk (by simpa using yInts_c0) yInts_c1) yInts_c2) yInts_c3) yInts_c4) yInts_c5
+  have heq : yIntsOk = ((checkChain yBps (1, 3) (1, 1) && yBps.length == 70 && yInfos.length == 69) &&
+      (List.range 69).all yIntItemOk) := rfl
+  rw [heq, yInts_hdr_ok, hall]; rfl
+
 theorem eps1Cov_ok : eps1CovOk = true := by decide +kernel
+
+
+theorem checkShard_cons {a : Nat × Nat × Nat × Nat × List (List Nat)}
+    {l : List (Nat × Nat × Nat × Nat × List (List Nat))}
+    (ha : checkShard [a] = true) (hl : checkShard l = true) :
+    checkShard (a :: l) = true := by
+  simp only [checkShard, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at ha hl ⊢
+  exact ⟨ha, hl⟩
 
 end Erdos1062Closure

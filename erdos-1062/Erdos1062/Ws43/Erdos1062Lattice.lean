@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062Subspace
 
 /-!
 # Successive Minima, LLL-Reduced Bases, and Davenport's Rounding Lemma

@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureChunk
+import Erdos1062.Ws43.Erdos1062ClosureG30_c1
 
 /-!
 # Erdős Problem 1062 — Giant Cell (40, 32) Chunk 4
@@ -27,13 +27,15 @@ public import Erdos1062.Ws43.Erdos1062ClosureChunk
 
 namespace Erdos1062Closure
 
-def giantMyE_4_4 : EarlyHead :=
+set_option Elab.async false
+
+def giantMyE_4_4_s0 : EarlyHead :=
   none
 
-def giantNextE_4_4 : EarlyHead :=
+def giantNextE_4_4_s0 : EarlyHead :=
   none
 
-def giantData_4_4 : List (List Nat) :=
+def giantData_4_4_s0 : List (List Nat) :=
 [
   [
     0x220019b207701000301040802050702229601990b019822966804a2e014040151019951680102030105080204,
@@ -215,9 +217,9 @@ def giantData_4_4 : List (List Nat) :=
   ]
 ]
 
-theorem giantChunk_4_4_ok :
-    chunkSliceOk 40 32 6 21 2 6831 giantData_4_4
-      giantMyE_4_4 giantNextE_4_4 = true := by
+theorem giantChunk_4_4_s0_ok :
+    chunkSliceOk 40 32 6 21 2 6831
+      giantData_4_4_s0 giantMyE_4_4_s0 giantNextE_4_4_s0 = true := by
   decide +kernel
 
 end Erdos1062Closure

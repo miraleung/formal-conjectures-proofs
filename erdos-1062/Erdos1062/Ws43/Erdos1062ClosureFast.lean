@@ -15,33 +15,31 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureFastDef
-public import Erdos1062.Ws43.Erdos1062ClosureFast0
-public import Erdos1062.Ws43.Erdos1062ClosureFast1
-public import Erdos1062.Ws43.Erdos1062ClosureFast2
-public import Erdos1062.Ws43.Erdos1062ClosureFast3
-public import Erdos1062.Ws43.Erdos1062ClosureFast4
-public import Erdos1062.Ws43.Erdos1062ClosureFast5
-public import Erdos1062.Ws43.Erdos1062ClosureFast6
-public import Erdos1062.Ws43.Erdos1062ClosureFast7
-public import Erdos1062.Ws43.Erdos1062ClosureFast8
-public import Erdos1062.Ws43.Erdos1062ClosureFast9
-public import Erdos1062.Ws43.Erdos1062ClosureFast10
-public import Erdos1062.Ws43.Erdos1062ClosureFast11
-public import Erdos1062.Ws43.Erdos1062ClosureFast12
-public import Erdos1062.Ws43.Erdos1062ClosureFast13
-public import Erdos1062.Ws43.Erdos1062ClosureFast14
-public import Erdos1062.Ws43.Erdos1062ClosureFast15
-public import Erdos1062.Ws43.Erdos1062ClosureFast16
-public import Erdos1062.Ws43.Erdos1062ClosureFast17
-public import Erdos1062.Ws43.Erdos1062ClosureFast18
-public import Erdos1062.Ws43.Erdos1062ClosureFast19
-public import Erdos1062.Ws43.Erdos1062ClosureFast20
-public import Erdos1062.Ws43.Erdos1062ClosureFast21
-public import Erdos1062.Ws43.Erdos1062ClosureFast22
-public import Erdos1062.Ws43.Erdos1062ClosureFast23
-
+import Erdos1062.Ws43.Erdos1062ClosureFast0
+import Erdos1062.Ws43.Erdos1062ClosureFast1
+import Erdos1062.Ws43.Erdos1062ClosureFast2
+import Erdos1062.Ws43.Erdos1062ClosureFast3
+import Erdos1062.Ws43.Erdos1062ClosureFast4
+import Erdos1062.Ws43.Erdos1062ClosureFast5
+import Erdos1062.Ws43.Erdos1062ClosureFast6
+import Erdos1062.Ws43.Erdos1062ClosureFast7
+import Erdos1062.Ws43.Erdos1062ClosureFast8
+import Erdos1062.Ws43.Erdos1062ClosureFast9
+import Erdos1062.Ws43.Erdos1062ClosureFast10
+import Erdos1062.Ws43.Erdos1062ClosureFast11
+import Erdos1062.Ws43.Erdos1062ClosureFast12
+import Erdos1062.Ws43.Erdos1062ClosureFast13
+import Erdos1062.Ws43.Erdos1062ClosureFast14
+import Erdos1062.Ws43.Erdos1062ClosureFast15
+import Erdos1062.Ws43.Erdos1062ClosureFast16
+import Erdos1062.Ws43.Erdos1062ClosureFast17
+import Erdos1062.Ws43.Erdos1062ClosureFast18
+import Erdos1062.Ws43.Erdos1062ClosureFast19
+import Erdos1062.Ws43.Erdos1062ClosureFast20
+import Erdos1062.Ws43.Erdos1062ClosureFast21
+import Erdos1062.Ws43.Erdos1062ClosureFast22
+import Erdos1062.Ws43.Erdos1062ClosureFast23
 /-!
 # Erdős Problem 1062 — Fast Closure Refutation Aggregator
 -/

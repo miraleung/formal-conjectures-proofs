@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureCheck
+import Erdos1062.Ws43.Erdos1062ClosureFast8
 
 /-!
 # Erdős Problem 1062 — Closure Shard 0 Small 0

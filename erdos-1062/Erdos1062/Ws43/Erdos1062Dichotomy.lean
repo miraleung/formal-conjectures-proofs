@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062AuxPoly
 
 /-!
 # Height Dichotomy and Grid Nonvanishing for Erdős 1062 (Steps 5 and 8 of Theorem 7.1)

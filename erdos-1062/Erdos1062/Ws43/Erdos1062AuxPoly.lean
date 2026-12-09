@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062Compound
 
 /-!
 # Siegel's Lemma and Balanced Auxiliary Polynomial for Erdős 1062

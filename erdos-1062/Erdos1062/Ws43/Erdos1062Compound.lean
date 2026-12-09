@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062Davenport
 
 /-!
 # Compound Matrix Reduction and Height-Free Hyperplane Recovery (Step 4 of Theorem 7.1)

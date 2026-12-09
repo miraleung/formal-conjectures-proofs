@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureFastDef
+import Erdos1062.Ws43.Erdos1062ClosureFast18
 
 /-!
 # Erdős Problem 1062 — Fast Closure Refutation Shard 22
@@ -27,7 +27,28 @@ public import Erdos1062.Ws43.Erdos1062ClosureFastDef
 
 namespace Erdos1062Closure
 
-theorem fastRow_44_ok : fastRowOk 44 = true := by decide +kernel
-theorem fastRow_45_ok : fastRowOk 45 = true := by decide +kernel
+set_option Elab.async false
+
+private theorem fastRow_44_c0 : fastRowChunkOk 44 0 10 = true := by decide +kernel
+private theorem fastRow_44_c1 : fastRowChunkOk 44 10 10 = true := by decide +kernel
+private theorem fastRow_44_c2 : fastRowChunkOk 44 20 10 = true := by decide +kernel
+private theorem fastRow_44_c3 : fastRowChunkOk 44 30 10 = true := by decide +kernel
+private theorem fastRow_44_c4 : fastRowChunkOk 44 40 10 = true := by decide +kernel
+private theorem fastRow_44_c5 : fastRowChunkOk 44 50 10 = true := by decide +kernel
+private theorem fastRow_44_c6 : fastRowChunkOk 44 60 9 = true := by decide +kernel
+
+theorem fastRow_44_ok : fastRowOk 44 = true :=
+  fastRowOk_of_chunks 44 fastRow_44_c0 fastRow_44_c1 fastRow_44_c2 fastRow_44_c3 fastRow_44_c4 fastRow_44_c5 fastRow_44_c6
+
+private theorem fastRow_45_c0 : fastRowChunkOk 45 0 10 = true := by decide +kernel
+private theorem fastRow_45_c1 : fastRowChunkOk 45 10 10 = true := by decide +kernel
+private theorem fastRow_45_c2 : fastRowChunkOk 45 20 10 = true := by decide +kernel
+private theorem fastRow_45_c3 : fastRowChunkOk 45 30 10 = true := by decide +kernel
+private theorem fastRow_45_c4 : fastRowChunkOk 45 40 10 = true := by decide +kernel
+private theorem fastRow_45_c5 : fastRowChunkOk 45 50 10 = true := by decide +kernel
+private theorem fastRow_45_c6 : fastRowChunkOk 45 60 9 = true := by decide +kernel
+
+theorem fastRow_45_ok : fastRowOk 45 = true :=
+  fastRowOk_of_chunks 45 fastRow_45_c0 fastRow_45_c1 fastRow_45_c2 fastRow_45_c3 fastRow_45_c4 fastRow_45_c5 fastRow_45_c6
 
 end Erdos1062Closure

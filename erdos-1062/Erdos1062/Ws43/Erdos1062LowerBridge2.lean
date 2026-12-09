@@ -29,6 +29,8 @@ public import Erdos1062.Ws43.Erdos1062LowerBridge1
 
 namespace Erdos1062LowerBridge
 
+set_option Elab.async false
+
 open Erdos1062Closure
 
 /- ### Section 4: `fastRefute21c` and `checkDfs` Soundness -/

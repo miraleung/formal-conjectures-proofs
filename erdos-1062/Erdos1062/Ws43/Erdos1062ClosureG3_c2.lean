@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureChunk
+import Erdos1062.Ws43.Erdos1062ClosureG6_c1
 
 /-!
 # Erdős Problem 1062 — Giant Cell (40, 38) Chunk 2

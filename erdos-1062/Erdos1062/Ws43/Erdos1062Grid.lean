@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062LowerBridge2
 
 /-!
 # Erdős Problem 1062: Two-prime grid, upper bound, and density

@@ -28,6 +28,8 @@ public import Erdos1062.Ws43.Erdos1062Lower
 
 namespace Erdos1062LowerBridge
 
+set_option Elab.async false
+
 open Erdos1062Closure
 
 /- ### Section 1: Rational Arithmetic and Farkas Soundness -/
@@ -252,6 +254,65 @@ lemma listSetAdd_length (l : List Erdos1062Closure.QRat) (idx : Nat)
     | zero => simp [listSetAdd]
     | succ k => simp [listSetAdd, ih]
 
+lemma iNonneg_iff {z : Int} : iNonneg z = true ↔ 0 ≤ z := by
+  cases z <;> simp [iNonneg]
+
+lemma iNeg_iff {z : Int} : iNeg z = true ↔ z < 0 := by
+  cases z with
+  | ofNat n => simp [iNeg]
+  | negSucc n => simp [iNeg]
+
+lemma iZero_iff {z : Int} : iZero z = true ↔ z = 0 := by
+  cases z with
+  | ofNat n =>
+    cases n with
+    | zero => change true = true ↔ (0 : Int) = 0; simp
+    | succ k => change false = true ↔ Int.ofNat (k + 1) = 0; simp; omega
+  | negSucc n => simp [iZero]
+
+lemma qAddF_pos {x y : Erdos1062Closure.QRat} (hx : 0 < x.2) (hy : 0 < y.2) :
+    0 < (qAddF x y).2 := by
+  unfold qAddF
+  split_ifs <;> simp_all
+
+lemma qAddF_val {x y : Erdos1062Closure.QRat} (hx : 0 < x.2) (hy : 0 < y.2) :
+    qVal (qAddF x y) = qVal x + qVal y := by
+  have hx0 : (x.2 : ℚ) ≠ 0 := by exact_mod_cast hx.ne'
+  have hy0 : (y.2 : ℚ) ≠ 0 := by exact_mod_cast hy.ne'
+  unfold qAddF qVal
+  split_ifs with h1 h2 h3 h4 h5
+  · rw [iZero_iff.mp h1]; simp
+  · rw [iZero_iff.mp h2]; simp
+  · have h3' : x.2 = y.2 := Nat.beq_eq.mp h3
+    rw [h3']; change ((x.1 + y.1 : ℤ) : ℚ) / (y.2 : ℚ) = _; push_cast; field_simp
+  · have hd : y.2 ∣ x.2 := Nat.dvd_of_mod_eq_zero (Nat.beq_eq.mp h4)
+    have hmul : (y.2 : ℚ) * (((x.2 / y.2 : ℕ) : ℚ)) = (x.2 : ℚ) := by
+      exact_mod_cast Nat.mul_div_cancel' hd
+    change ((x.1 + y.1 * ((x.2 / y.2 : ℕ) : ℤ) : ℤ) : ℚ) / (x.2 : ℚ) = _
+    simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast]
+    field_simp; rw [← hmul]; ring
+  · have hd : x.2 ∣ y.2 := Nat.dvd_of_mod_eq_zero (Nat.beq_eq.mp h5)
+    have hmul : (x.2 : ℚ) * (((y.2 / x.2 : ℕ) : ℚ)) = (y.2 : ℚ) := by
+      exact_mod_cast Nat.mul_div_cancel' hd
+    change ((x.1 * ((y.2 / x.2 : ℕ) : ℤ) + y.1 : ℤ) : ℚ) / (y.2 : ℚ) = _
+    simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast]
+    field_simp; rw [← hmul]; ring
+  · change ((x.1 * (y.2 : ℤ) + y.1 * (x.2 : ℤ) : ℤ) : ℚ) / ((x.2 * y.2 : ℕ) : ℚ) = _
+    push_cast; field_simp
+
+lemma qMulNatF_pos {x : Erdos1062Closure.QRat} (w : Nat) (hx : 0 < x.2) :
+    0 < (qMulNatF x w).2 := by
+  unfold qMulNatF
+  split_ifs <;> simp [hx]
+
+lemma qMulNatF_val {x : Erdos1062Closure.QRat} (w : Nat) (_hx : 0 < x.2) :
+    qVal (qMulNatF x w) = qVal x * (w : ℚ) := by
+  unfold qMulNatF qVal
+  split_ifs with h1
+  · rw [iZero_iff.mp h1]; simp
+  · change ((x.1 * (w : ℤ) : ℤ) : ℚ) / (x.2 : ℚ) = _
+    push_cast; ring
+
 lemma listSetAdd_pos (l : List Erdos1062Closure.QRat) (idx : Nat) (dv : Erdos1062Closure.QRat)
     (hl : ∀ c ∈ l, 0 < c.2) (hdv : 0 < dv.2) :
     ∀ c ∈ listSetAdd l idx dv, 0 < c.2 := by
@@ -263,7 +324,7 @@ lemma listSetAdd_pos (l : List Erdos1062Closure.QRat) (idx : Nat) (dv : Erdos106
       intro c hc
       simp only [listSetAdd, List.mem_cons] at hc
       rcases hc with rfl | hxs
-      · exact qAdd_pos (hl x List.mem_cons_self) hdv
+      · exact qAddF_pos (hl x List.mem_cons_self) hdv
       · exact hl c (List.mem_cons_of_mem x hxs)
     | succ k =>
       intro c hc
@@ -285,7 +346,7 @@ lemma listGetD_listSetAdd (l : List Erdos1062Closure.QRat) (idx k : Nat)
       cases k with
       | zero =>
         simp only [listSetAdd, listGetD, ↓reduceIte]
-        exact qAdd_val (hl x List.mem_cons_self) hdv
+        exact qAddF_val (hl x List.mem_cons_self) hdv
       | succ k' =>
         simp [listSetAdd, listGetD]
     | succ idx' =>
@@ -312,37 +373,38 @@ lemma listSetAdd_sum (l : List Erdos1062Closure.QRat) (idx : Nat) (dv : Erdos106
   simp [Finset.mem_range.mpr hidx]
 
 lemma coeffs_foldl_sum (coeffs : List (Nat × Erdos1062Closure.QRat))
-    (cols : List Erdos1062Closure.QRat) (wq : Erdos1062Closure.QRat) (env : Nat → ℚ)
-    (hlen : cols.length = 23) (hcols : ∀ c ∈ cols, 0 < c.2) (hw : 0 < wq.2)
+    (cols : List Erdos1062Closure.QRat) (w : Nat) (env : Nat → ℚ)
+    (hlen : cols.length = 23) (hcols : ∀ c ∈ cols, 0 < c.2)
     (hpos : ∀ p ∈ coeffs, 0 < p.2.2) (hlt : ∀ p ∈ coeffs, p.1 < 23) :
-    let cols' := coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMul c wq)) cols
+    let cols' := coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMulNatF c w)) cols
     cols'.length = 23 ∧ (∀ c ∈ cols', 0 < c.2) ∧
     (∑ k ∈ Finset.range 23, qVal (listGetD cols' k (0, 1)) * env k) =
       (∑ k ∈ Finset.range 23, qVal (listGetD cols k (0, 1)) * env k) +
-        (coeffs.map (fun (k, c) => qVal c * env k)).sum * qVal wq := by
+        (coeffs.map (fun (k, c) => qVal c * env k)).sum * (w : ℚ) := by
   induction coeffs generalizing cols with
   | nil => exact ⟨hlen, hcols, by simp⟩
   | cons p ps ih =>
     rcases p with ⟨k, c⟩
     have hc_pos : 0 < c.2 := hpos (k, c) List.mem_cons_self
     have hk_lt : k < 23 := hlt (k, c) List.mem_cons_self
-    have hmul_pos : 0 < (qMul c wq).2 := qMul_pos hc_pos hw
-    have hlen1 : (listSetAdd cols k (qMul c wq)).length = 23 := by
+    have hmul_pos : 0 < (qMulNatF c w).2 := qMulNatF_pos w hc_pos
+    have hlen1 : (listSetAdd cols k (qMulNatF c w)).length = 23 := by
       rw [listSetAdd_length, hlen]
-    have hcols1 : ∀ z ∈ listSetAdd cols k (qMul c wq), 0 < z.2 :=
-      listSetAdd_pos cols k (qMul c wq) hcols hmul_pos
-    have hsum1 := listSetAdd_sum cols k (qMul c wq) env hlen hcols hmul_pos hk_lt
-    have hih := ih (listSetAdd cols k (qMul c wq)) hlen1 hcols1
+    have hcols1 : ∀ z ∈ listSetAdd cols k (qMulNatF c w), 0 < z.2 :=
+      listSetAdd_pos cols k (qMulNatF c w) hcols hmul_pos
+    have hsum1 := listSetAdd_sum cols k (qMulNatF c w) env hlen hcols hmul_pos hk_lt
+    have hih := ih (listSetAdd cols k (qMulNatF c w)) hlen1 hcols1
       (fun q hq => hpos q (List.mem_cons_of_mem _ hq))
       (fun q hq => hlt q (List.mem_cons_of_mem _ hq))
     refine ⟨hih.1, hih.2.1, ?_⟩
     change (∑ i ∈ Finset.range 23,
-        qVal (listGetD (ps.foldl _ (listSetAdd cols k (qMul c wq))) i (0, 1)) * env i) = _
-    rw [hih.2.2, hsum1, qMul_val hc_pos hw]
+        qVal (listGetD (ps.foldl _ (listSetAdd cols k (qMulNatF c w))) i (0, 1)) * env i) = _
+    rw [hih.2.2, hsum1, qMulNatF_val w hc_pos]
     simp only [List.map_cons, List.sum_cons]
     ring
 
-lemma checkFarkasGo_sound (ineqs : List Ineq) (pairs : List (Nat × Nat))
+lemma checkFarkasGo_sound (ineqs : List Ineq) (nLen : Nat) (hnLen : nLen = ineqs.length)
+    (pairs : List (Nat × Nat))
     (cols : List Erdos1062Closure.QRat) (rhsSum : Erdos1062Closure.QRat) (hasStrict : Bool)
     (env : Nat → ℚ)
     (hineq : ∀ iq ∈ ineqs, ineqPos iq ∧ ineqVarsLt23 iq ∧ evalIneq env iq)
@@ -351,93 +413,98 @@ lemma checkFarkasGo_sound (ineqs : List Ineq) (pairs : List (Nat × Nat))
     (hle : ∑ k ∈ Finset.range 23, qVal (listGetD cols k (0, 1)) * env k ≤ qVal rhsSum)
     (hst : hasStrict = true →
       ∑ k ∈ Finset.range 23, qVal (listGetD cols k (0, 1)) * env k < qVal rhsSum)
-    (hchk : checkFarkasGo ineqs pairs cols rhsSum hasStrict = true) : False := by
+    (hchk : checkFarkasGo ineqs nLen pairs cols rhsSum hasStrict = true) : False := by
   induction pairs generalizing cols rhsSum hasStrict with
   | nil =>
     simp only [checkFarkasGo, Bool.and_eq_true, Bool.or_eq_true, List.all_eq_true] at hchk
     have hnonneg : ∀ k < 23, 0 ≤ qVal (listGetD cols k (0, 1)) := by
       intro k hk
       have hmem : listGetD cols k (0, 1) ∈ cols := listGetD_mem cols k (0, 1) (by omega)
-      have h01 := hchk.1 (listGetD cols k (0, 1)) hmem
-      rw [qLe_iff (by norm_num) (hcols _ hmem)] at h01
-      simpa [qVal] using h01
+      have h01 : 0 ≤ (listGetD cols k (0, 1)).1 := iNonneg_iff.mp (hchk.1 _ hmem)
+      unfold qVal
+      exact div_nonneg (by exact_mod_cast h01) (by exact_mod_cast (hcols _ hmem).le)
     have hsum_nn : 0 ≤ ∑ k ∈ Finset.range 23, qVal (listGetD cols k (0, 1)) * env k := by
       apply Finset.sum_nonneg
       intro k hk
       rw [Finset.mem_range] at hk
       exact mul_nonneg (hnonneg k hk) (henv k hk)
     rcases hchk.2 with hlt | ⟨heq, hstrict⟩
-    · rw [qLt_iff hrhs (by norm_num)] at hlt
-      rw [show qVal (0, 1) = 0 by simp [qVal]] at hlt
+    · have hneg : rhsSum.1 < 0 := iNeg_iff.mp hlt
+      have hrhs_neg : qVal rhsSum < 0 :=
+        div_neg_of_neg_of_pos (by exact_mod_cast hneg) (by exact_mod_cast hrhs)
       linarith
-    · rw [qEq_iff hrhs (by norm_num)] at heq
-      rw [show qVal (0, 1) = 0 by simp [qVal]] at heq
+    · have hz : rhsSum.1 = 0 := iZero_iff.mp heq
+      have hrhs_zero : qVal rhsSum = 0 := by simp [qVal, hz]
       have hlt := hst hstrict
       linarith
   | cons p rest ih =>
     rcases p with ⟨idx, w⟩
     simp only [checkFarkasGo] at hchk
     split_ifs at hchk with hw0 hidx
-    set ineq := listGetD ineqs (ineqs.length - 1 - idx) ⟨[], (0, 1), false⟩
-    have hineq_mem : ineq ∈ ineqs := listGetD_mem ineqs _ _ (by omega)
+    have hidx_lt : idx < ineqs.length := by
+      have hnb : ¬(nLen ≤ idx) := by simpa [Nat.ble_eq] using hidx
+      omega
+    set ineq := listGetD ineqs (Nat.sub (Nat.sub nLen 1) idx) ⟨[], (0, 1), false⟩
+    have hineq_mem : ineq ∈ ineqs := listGetD_mem ineqs _ _ (by change nLen - 1 - idx < ineqs.length; omega)
     rcases hineq ineq hineq_mem with ⟨⟨hpos_c, hpos_r⟩, hlt_v, heval⟩
-    set wq : Erdos1062Closure.QRat := (w, 1)
-    have hw_pos : (0 : ℚ) < qVal wq := by
-      simp only [wq, qVal, Nat.cast_one, div_one]
-      have : 0 < w := Nat.pos_of_ne_zero (by simpa using hw0)
+    have hw_pos : (0 : ℚ) < (w : ℚ) := by
+      have hw_ne : w ≠ 0 := by simpa [Nat.beq_eq] using hw0
+      have : 0 < w := Nat.pos_of_ne_zero hw_ne
       exact_mod_cast this
-    have hfold := coeffs_foldl_sum ineq.coeffs cols wq env hlen hcols (by norm_num) hpos_c hlt_v
+    have hfold := coeffs_foldl_sum ineq.coeffs cols w env hlen hcols hpos_c hlt_v
     have heval' : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum ≤ qVal ineq.rhs := by
       unfold evalIneq at heval
       split_ifs at heval <;> linarith
     have hle' : ∑ k ∈ Finset.range 23, qVal (listGetD
-        (ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMul c wq)) cols) k (0, 1)) * env k
-        ≤ qVal (qAdd rhsSum (qMul ineq.rhs wq)) := by
-      rw [hfold.2.2, qAdd_val hrhs (qMul_pos hpos_r (by norm_num)), qMul_val hpos_r (by norm_num)]
-      have hmul_le : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * qVal wq ≤
-          qVal ineq.rhs * qVal wq := mul_le_mul_of_nonneg_right heval' hw_pos.le
+        (ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMulNatF c w)) cols) k (0, 1)) * env k
+        ≤ qVal (qAddF rhsSum (qMulNatF ineq.rhs w)) := by
+      rw [hfold.2.2, qAddF_val hrhs (qMulNatF_pos w hpos_r), qMulNatF_val w hpos_r]
+      have hmul_le : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * (w : ℚ) ≤
+          qVal ineq.rhs * (w : ℚ) := mul_le_mul_of_nonneg_right heval' hw_pos.le
       linarith
     have hst' : (hasStrict || ineq.strict) = true →
         ∑ k ∈ Finset.range 23, qVal (listGetD
-          (ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMul c wq)) cols) k (0, 1)) * env k
-          < qVal (qAdd rhsSum (qMul ineq.rhs wq)) := by
+          (ineq.coeffs.foldl (fun cs (k, c) => listSetAdd cs k (qMulNatF c w)) cols) k (0, 1)) * env k
+          < qVal (qAddF rhsSum (qMulNatF ineq.rhs w)) := by
       intro hor
-      rw [hfold.2.2, qAdd_val hrhs (qMul_pos hpos_r (by norm_num)), qMul_val hpos_r (by norm_num)]
+      rw [hfold.2.2, qAddF_val hrhs (qMulNatF_pos w hpos_r), qMulNatF_val w hpos_r]
       rcases Bool.or_eq_true _ _ |>.mp hor with h1 | h2
       · have hlt1 := hst h1
-        have hmul_le : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * qVal wq ≤
-            qVal ineq.rhs * qVal wq := mul_le_mul_of_nonneg_right heval' hw_pos.le
+        have hmul_le : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * (w : ℚ) ≤
+            qVal ineq.rhs * (w : ℚ) := mul_le_mul_of_nonneg_right heval' hw_pos.le
         linarith
       · unfold evalIneq at heval
         rw [ite_eq_left h2] at heval
-        have hmul_lt : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * qVal wq <
-            qVal ineq.rhs * qVal wq := mul_lt_mul_of_pos_right heval hw_pos
+        have hmul_lt : (ineq.coeffs.map (fun (k, c) => qVal c * env k)).sum * (w : ℚ) <
+            qVal ineq.rhs * (w : ℚ) := mul_lt_mul_of_pos_right heval hw_pos
         linarith
-    exact ih _ (qAdd rhsSum (qMul ineq.rhs wq)) (hasStrict || ineq.strict) hfold.1 hfold.2.1
-      (qAdd_pos hrhs (qMul_pos hpos_r (by norm_num))) hle' hst' hchk
+    exact ih _ (qAddF rhsSum (qMulNatF ineq.rhs w)) (hasStrict || ineq.strict) hfold.1 hfold.2.1
+      (qAddF_pos hrhs (qMulNatF_pos w hpos_r)) hle' hst' hchk
 
 lemma checkFarkas_sound (ineqs : List Ineq) (pairs : List (Nat × Nat)) (env : Nat → ℚ)
     (hineq : ∀ iq ∈ ineqs, ineqPos iq ∧ ineqVarsLt23 iq ∧ evalIneq env iq)
     (henv : ∀ k < 23, 0 ≤ env k)
     (hchk : checkFarkas ineqs pairs = true) : False := by
   unfold checkFarkas at hchk
-  split_ifs at hchk
-  refine checkFarkasGo_sound ineqs pairs (List.replicate 23 (0, 1)) (0, 1) false env
-    hineq henv (by simp) ?_ (by norm_num) ?_ (by simp) hchk
-  · intro c hc
-    rw [List.mem_replicate] at hc
-    rw [hc.2]
-    norm_num
-  · have : ∑ k ∈ Finset.range 23,
-        qVal (listGetD (List.replicate 23 (0, 1)) k (0, 1)) * env k = 0 := by
-      apply Finset.sum_eq_zero
-      intro k hk
-      rw [Finset.mem_range] at hk
-      have hmem : listGetD (List.replicate 23 ((0 : ℤ), (1 : ℕ))) k (0, 1) = (0, 1) :=
-        (List.mem_replicate.mp (listGetD_mem _ _ _ (by simpa using hk))).2
-      rw [hmem]; simp [qVal]
-    rw [this]
-    simp [qVal]
+  cases pairs with
+  | nil => simp at hchk
+  | cons p ps =>
+    refine checkFarkasGo_sound ineqs ineqs.length rfl (p :: ps) (List.replicate 23 (0, 1))
+      (0, 1) false env hineq henv (by simp) ?_ (by norm_num) ?_ (by simp) hchk
+    · intro c hc
+      rw [List.mem_replicate] at hc
+      rw [hc.2]
+      norm_num
+    · have : ∑ k ∈ Finset.range 23,
+          qVal (listGetD (List.replicate 23 (0, 1)) k (0, 1)) * env k = 0 := by
+        apply Finset.sum_eq_zero
+        intro k hk
+        rw [Finset.mem_range] at hk
+        have hmem : listGetD (List.replicate 23 ((0 : ℤ), (1 : ℕ))) k (0, 1) = (0, 1) :=
+          (List.mem_replicate.mp (listGetD_mem _ _ _ (by simpa using hk))).2
+        rw [hmem]; simp [qVal]
+      rw [this]
+      simp [qVal]
 
 /- ### Section 2: Interval Lookup and Node Valuation Soundness -/
 

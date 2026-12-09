@@ -26,6 +26,7 @@ public import Erdos1062.Ws43.Erdos1062Closure5
 public import Erdos1062.Ws43.Erdos1062Closure6
 public import Erdos1062.Ws43.Erdos1062Closure7
 public import Erdos1062.Ws43.Erdos1062ClosureGiant
+public import Erdos1062.Ws43.Erdos1062ClosureSplitSmall
 public import Erdos1062.Ws43.Erdos1062ClosureFast
 public import Erdos1062.Ws43.Erdos1062Lower
 public import Erdos1062.Ws43.Erdos1062Grid
@@ -45,6 +46,8 @@ to prove `U_le_f : ∀ n ≥ 1, Erdos1062Grid.U n ≤ Erdos1062Grid.f n`.
 
 namespace Erdos1062LowerBridge
 
+set_option Elab.async false
+
 open Erdos1062Closure
 
 /- ### Section 6: Global Closure Refutation & Cutoff Recursion Theorem -/
@@ -53,13 +56,19 @@ def allCertCells : List (Nat × Nat × Nat × Nat × List (List Nat)) :=
   shard0Cells ++ shard1Cells ++ shard2Cells ++ shard3Cells ++
   shard4Cells ++ shard5Cells ++ shard6Cells ++ shard7Cells
 
+lemma allCertCells_map_hdr : allCertCells.map cellHdr = allCertHdrs := by
+  simp only [allCertCells, allCertHdrs, List.map_append,
+    shard0Hdrs_eq, shard1Hdrs_eq, shard2Hdrs_eq, shard3Hdrs_eq,
+    shard4Hdrs_eq, shard5Hdrs_eq, shard6Hdrs_eq, shard7Hdrs_eq]
+
 def allCertCovered : Bool :=
   certPairs0.all fun (ix, iy) =>
-    (giantPairs.contains (ix, iy) ||
-      allCertCells.any (fun c =>
-        c.2.1 == ix && c.2.2.1 == iy && (c.1 == 0 || c.1 == 2))) &&
-    (noEpsDep ix iy || allCertCells.any (fun c =>
-      c.2.1 == ix && c.2.2.1 == iy && (c.1 == 1 || c.1 == 2)))
+    (giantPairs.contains (ix, iy) || splitSmallPairs0.contains (ix, iy) ||
+      allCertHdrs.any (fun h =>
+        h.2.1 == ix && h.2.2 == iy && (h.1 == 0 || h.1 == 2))) &&
+    (noEpsDep ix iy || splitSmallPairs1.contains (ix, iy) ||
+      allCertHdrs.any (fun h =>
+        h.2.1 == ix && h.2.2 == iy && (h.1 == 1 || h.1 == 2)))
 
 theorem allCertCovered_ok : allCertCovered = true := by decide +kernel
 
@@ -536,10 +545,13 @@ theorem cutoffState_succeeds :
             (by simpa [List.contains_iff_mem] using hcert)
           simp only [Bool.and_eq_true, Bool.or_eq_true] at hcov
           have hex0 : ∃ ts, checkDfs false xl xr yl yr info4 info3 ts = true := by
-            rcases hcov.1 with hg | hsmall
+            rcases hcov.1 with (hg | hsp0) | hsmall
             · exact giantCells_ok (ix, iy) (by simpa [List.contains_iff_mem] using hg)
-            · rcases List.any_eq_true.mp hsmall with ⟨c, hc_mem, hc_prop⟩
-              simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hc_prop
+            · exact splitSmall0_ok (ix, iy) (by simpa [List.contains_iff_mem] using hsp0)
+            · rw [← allCertCells_map_hdr, List.any_map] at hsmall
+              rcases List.any_eq_true.mp hsmall with ⟨c, hc_mem, hc_prop⟩
+              simp only [Function.comp_apply, cellHdr, Bool.and_eq_true, Bool.or_eq_true,
+                beq_iff_eq] at hc_prop
               rcases hc_prop with ⟨⟨hc_ix, hc_iy⟩, hc_ef⟩
               have hc_chk := List.all_eq_true.mp allCertCells_check c hc_mem
               dsimp only at hc_chk
@@ -563,11 +575,14 @@ theorem cutoffState_succeeds :
               hchk4 hchk3 hnodes hroot hdfs
           | true =>
             have hdfs : ∃ ts, checkDfs true xl xr yl yr info4 info3 ts = true := by
-              rcases hcov.2 with hnd | h12
+              rcases hcov.2 with (hnd | hsp1) | h12
               · rcases hex0 with ⟨ts, hdfs0⟩
                 exact ⟨ts, by rw [checkDfs_noEpsDep hnd ts]; exact hdfs0⟩
-              · rcases List.any_eq_true.mp h12 with ⟨c, hc_mem, hc_prop⟩
-                simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hc_prop
+              · exact splitSmall1_ok (ix, iy) (by simpa [List.contains_iff_mem] using hsp1)
+              · rw [← allCertCells_map_hdr, List.any_map] at h12
+                rcases List.any_eq_true.mp h12 with ⟨c, hc_mem, hc_prop⟩
+                simp only [Function.comp_apply, cellHdr, Bool.and_eq_true, Bool.or_eq_true,
+                  beq_iff_eq] at hc_prop
                 rcases hc_prop with ⟨⟨hc_ix, hc_iy⟩, hc_ef⟩
                 have hc_chk := List.all_eq_true.mp allCertCells_check c hc_mem
                 dsimp only at hc_chk

@@ -15,8 +15,8 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureCheck
+import Erdos1062.Ws43.Erdos1062ClosureFast7
 
 /-!
 # Erdős Problem 1062 — Closure Shard 0 Small 8
@@ -27,12 +27,19 @@ public import Erdos1062.Ws43.Erdos1062ClosureCheck
 
 namespace Erdos1062Closure
 
-def shard0Small8 : List (Nat × Nat × Nat × Nat × List (List Nat)) := [
+set_option Elab.async false
+
+def shard0Small8_e0 : Nat × Nat × Nat × Nat × List (List Nat) :=
   (0, 46, 4, 1, [
   [
     0x0]])
-]
 
-theorem shard0_s8_ok : checkShard shard0Small8 = true := by decide +kernel
+private theorem shard0_s8_e0_ok : checkShard [shard0Small8_e0] = true := by decide +kernel
+
+def shard0Small8 : List (Nat × Nat × Nat × Nat × List (List Nat)) := [shard0Small8_e0]
+
+theorem shard0_s8_ok : checkShard shard0Small8 = true := by
+  rw [shard0Small8]
+  exact checkShard_cons shard0_s8_e0_ok (rfl)
 
 end Erdos1062Closure

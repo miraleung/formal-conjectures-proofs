@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import Erdos1062.Ws43.Erdos1062Grid
 
 /-!
 # Erdős Problem 1062: Rotation, Return Identities, and Two-Cutoff Nonvanishing

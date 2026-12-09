@@ -15,7 +15,6 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062ClosureFastDef
 
 /-!
@@ -27,7 +26,28 @@ public import Erdos1062.Ws43.Erdos1062ClosureFastDef
 
 namespace Erdos1062Closure
 
-theorem fastRow_2_ok : fastRowOk 2 = true := by decide +kernel
-theorem fastRow_3_ok : fastRowOk 3 = true := by decide +kernel
+set_option Elab.async false
+
+private theorem fastRow_2_c0 : fastRowChunkOk 2 0 10 = true := by decide +kernel
+private theorem fastRow_2_c1 : fastRowChunkOk 2 10 10 = true := by decide +kernel
+private theorem fastRow_2_c2 : fastRowChunkOk 2 20 10 = true := by decide +kernel
+private theorem fastRow_2_c3 : fastRowChunkOk 2 30 10 = true := by decide +kernel
+private theorem fastRow_2_c4 : fastRowChunkOk 2 40 10 = true := by decide +kernel
+private theorem fastRow_2_c5 : fastRowChunkOk 2 50 10 = true := by decide +kernel
+private theorem fastRow_2_c6 : fastRowChunkOk 2 60 9 = true := by decide +kernel
+
+theorem fastRow_2_ok : fastRowOk 2 = true :=
+  fastRowOk_of_chunks 2 fastRow_2_c0 fastRow_2_c1 fastRow_2_c2 fastRow_2_c3 fastRow_2_c4 fastRow_2_c5 fastRow_2_c6
+
+private theorem fastRow_3_c0 : fastRowChunkOk 3 0 10 = true := by decide +kernel
+private theorem fastRow_3_c1 : fastRowChunkOk 3 10 10 = true := by decide +kernel
+private theorem fastRow_3_c2 : fastRowChunkOk 3 20 10 = true := by decide +kernel
+private theorem fastRow_3_c3 : fastRowChunkOk 3 30 10 = true := by decide +kernel
+private theorem fastRow_3_c4 : fastRowChunkOk 3 40 10 = true := by decide +kernel
+private theorem fastRow_3_c5 : fastRowChunkOk 3 50 10 = true := by decide +kernel
+private theorem fastRow_3_c6 : fastRowChunkOk 3 60 9 = true := by decide +kernel
+
+theorem fastRow_3_ok : fastRowOk 3 = true :=
+  fastRowOk_of_chunks 3 fastRow_3_c0 fastRow_3_c1 fastRow_3_c2 fastRow_3_c3 fastRow_3_c4 fastRow_3_c5 fastRow_3_c6
 
 end Erdos1062Closure

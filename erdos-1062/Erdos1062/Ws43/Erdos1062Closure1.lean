@@ -15,7 +15,6 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
 public import Erdos1062.Ws43.Erdos1062Closure1_s0
 public import Erdos1062.Ws43.Erdos1062Closure1_s1
 public import Erdos1062.Ws43.Erdos1062Closure1_s2
