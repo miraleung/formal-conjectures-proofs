@@ -3,7 +3,16 @@ version: "v0.4"
 
 project:
   name: "Disproof of the Invariant Subspace Problem on Separable Complex Hilbert Space"
-  description: "Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem (`InvariantSubspaceProblem.Invariant_subspace_problem` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the bare negated universal `¬ ∀ (H : Type) ...`; internally, InvariantSubspaceProblem.lean witnesses this via `IspPartC.limitOp`, an explicit bounded linear contraction T on lp (fun _ : ℕ => ℂ) 2 constructed as a strong operator limit of finite-dimensional cyclic nilpotent blocks whose only closed invariant subspaces are {0} and the whole space."
+  description: >-
+    Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem
+    (`InvariantSubspaceProblem.Invariant_subspace_problem` in
+    google-deepmind/formal-conjectures). The compared Challenge.lean theorem
+    establishes the bare negated universal `¬ ∀ (H : Type) ...`; internally,
+    InvariantSubspaceProblem.lean witnesses this via `IspPartC.limitOp`, an
+    explicit bounded linear contraction T on `lp (fun _ : ℕ => ℂ) 2`
+    constructed as the strong operator limit of finite-dimensional cyclic
+    nilpotent blocks extended by zero to ℓ². The only closed T-invariant
+    subspaces are {0} and ℓ².
   authors:
     - "Mira Leung"
   license: "Apache-2.0"

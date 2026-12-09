@@ -34,12 +34,34 @@ sources:
       - "Mira Leung"
     type: "original-proof"
     relationship: "other"
-    note: "Self-contained Lean 4 proof establishing maxReciprocalSum =Θ[atTop] (fun k => Real.log k). Literature search: checked erdosproblems.com/1189, google-deepmind/formal-conjectures, and arXiv for prior resolutions of Part (iii); none was located at the time of formalization, though no exhaustive search of all print literature was performed."
+    note: >-
+      Original Lean 4 proof establishing maxReciprocalSum =Θ[atTop] (fun k => Real.log k)
+      with witness erdos_1189.parts.iii.answer k = Real.log k. First presented by Mira
+      Leung in this repository (miraleung/formal-conjectures-proofs/erdos-1189-parts-iii)
+      and linked from downstream Formal Conjectures PR #9333; upstream
+      FormalConjectures/ErdosProblems/1189.lean (commit
+      74e21835baaa69c54542db9536469e1534154cd2, and unchanged on parts.iii in
+      b64aba2f54769e1b33d092dfcbb50537141c1b50) supplied only the open problem statement
+      and sorry answer placeholder, with no proof. Literature search: checked
+      erdosproblems.com/1189, google-deepmind/formal-conjectures, and arXiv for prior
+      resolutions of Part (iii); none was located at the time of formalization, though
+      no exhaustive search of all print literature was performed.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1189.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/74e21835baaa69c54542db9536469e1534154cd2/FormalConjectures/ErdosProblems/1189.lean"
     relationship: "builds-on"
-    note: "Proves Erdos1189.erdos_1189.parts.iii with witness Erdos1189.erdos_1189.parts.iii.answer k = Real.log k."
+    note: >-
+      Upstream revision consulted for statement comparison: supplied only the open
+      problem statement Erdos1189.erdos_1189.parts.iii and sorry placeholder for
+      erdos_1189.parts.iii.answer; it contained no proof of Part (iii). This submission
+      contributes the Lean 4 proof and logarithmic witness
+      erdos_1189.parts.iii.answer k = Real.log k.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9333"
+    relationship: "other"
+    note: >-
+      Mira Leung's downstream slim Formal Conjectures PR linking this external Palomar
+      proof snapshot to FormalConjectures/ErdosProblems/1189.lean; the PR keeps the
+      theorem body as `:= by sorry` and contains no separate proof.
 
 status:
   scope: >-

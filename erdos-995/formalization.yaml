@@ -8,9 +8,11 @@ project:
     The compared Challenge.lean theorem proves the bare negation ¬ (∀ n, IsLacunary n ->
     ∀ f, ...) refuting the conjectured universal almost-everywhere o(N sqrt(log log N))
     bound. Internally, Erdos995/Ws50Bridge.lean witnesses this via a Hadamard lacunary
-    sequence n_j = 2^(m_j) and a mean-zero L^2([0,1]) function f built from mutually
-    independent dyadic spike stages whose partial sums exceed (k + 2) * N_k *
-    sqrt(log(log N_k)) infinitely often on a set of measure >= 1/2.
+    sequence n_j = 2^(m_j) and a mean-zero L^2([0,1]) function f built as a series of
+    dyadic spike stages; the proof uses independence of separated dyadic hit events to
+    bound stage failure probabilities and summability of L^2 norms to establish
+    convergence of the function series, showing that partial sums exceed
+    (k + 2) * N_k * sqrt(log(log N_k)) infinitely often on a set of measure >= 1/2.
   authors:
     - "Mira Leung"
   license: "Apache-2.0"
@@ -45,12 +47,36 @@ sources:
       - "Mira Leung"
     type: "original-proof"
     relationship: "other"
-    note: "Self-contained Lean 4 disproof of Erdos995.erdos_995 via dyadic spike stages. Literature search: checked erdosproblems.com/995, Erdős (1949), google-deepmind/formal-conjectures, and arXiv; none recorded a disproof at the time of formalization, though no exhaustive literature search was performed and no mathematical priority claim is made."
+    note: >-
+      Self-contained Lean 4 disproof of Erdos995.erdos_995 via dyadic spike stages.
+      The counterexample and its Lean 4 proof were first developed and presented by
+      Mira Leung in this repository (miraleung/formal-conjectures-proofs/erdos-995)
+      and linked from her downstream Formal Conjectures PR #9327 (which keeps the
+      theorem body as `:= by sorry` and contains no separate proof); upstream
+      FormalConjectures/ErdosProblems/995.lean (commit
+      7db2ea3b91bfbd0ab620215163e6c488bbb916d5) supplied only the open conjecture
+      statement with sorry. Standard Apache-2.0 copyright headers on
+      Erdos995/Ws50*.lean were carried over from the Formal Conjectures file
+      template during initial authoring. Literature search: checked
+      erdosproblems.com/995, Erdős (1949), google-deepmind/formal-conjectures, and
+      arXiv; none recorded a disproof at the time of formalization, though no
+      exhaustive literature search was performed and no mathematical priority claim
+      is made.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/995.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/995.lean"
     relationship: "builds-on"
-    note: "Disproves Erdos995.erdos_995 from google-deepmind/formal-conjectures."
+    note: >-
+      Upstream revision consulted for statement comparison: supplied only the open
+      problem statement Erdos995.erdos_995 (and IsLacunary definition) with
+      `:= by sorry`, and contained no proof. This submission contributes the
+      counterexample and Lean 4 disproof.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9327"
+    relationship: "other"
+    note: >-
+      Mira Leung's downstream slim Formal Conjectures PR linking this external
+      Palomar proof snapshot to FormalConjectures/ErdosProblems/995.lean; the PR
+      keeps the theorem body as `:= by sorry` and supplies no separate proof.
 
 status:
   scope: >-
@@ -66,14 +92,14 @@ automation:
     - method: "agent"
       models: ["Gemini"]
       framework: "AI-assisted Lean 4 formalization and Palomar packaging workflow"
-      tool_setup: "Clean-room Lean 4 formalization and Lean v4.35.0-rc2 Palomar Comparator packaging"
+      tool_setup: "Lean 4 formalization and Lean v4.35.0-rc2 Palomar Comparator packaging"
       cost:
         wall_time: "under 2 hours"
         spend_usd: "not tracked"
         hardware: "standard Linux workstation"
-      prompting_notes: "Constructed an explicit recursively scheduled dyadic spike series in L^2([0,1]) with exact dyadic independence on [0,1) and packaged for Lean v4.35.0-rc2 Comparator verification."
+      prompting_notes: "Constructed an explicit recursively scheduled dyadic spike series in L^2([0,1]) with independence of separated dyadic hit events and L^2-norm summability, packaged for Lean v4.35.0-rc2 Comparator verification."
   spend_usd: "not tracked"
-  notes: "Original clean-room Lean 4 formalization directed by Mira Leung."
+  notes: "Original Lean 4 formalization directed by Mira Leung, first presented in miraleung/formal-conjectures-proofs/erdos-995 and linked from downstream Formal Conjectures PR #9327."
 
 fidelity:
   divergences: >-

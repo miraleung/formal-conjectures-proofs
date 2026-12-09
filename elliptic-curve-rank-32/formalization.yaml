@@ -7,10 +7,12 @@ project:
     Formal Lean 4 proof of `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo`
     in google-deepmind/formal-conjectures. Constructs the reduced integral short
     Weierstrass model of ICARM curve #4239 (Elkies, Klagsbrun, and Li), proves
-    Mordell's theorem (finite generation of E(Q)) self-contained over Mathlib via
-    cubic-field 2-descent and naive height descent, and certifies Z-linear
-    independence of 32 explicit integral points via 32 unramified p-adic 2-descent
-    homomorphisms and an explicit 32x32 inverse matrix over F_2.
+    Mordell's finite-generation theorem self-contained over Mathlib for nonsingular
+    integral short Weierstrass models over Q whose defining cubic is irreducible over
+    Q (a hypothesis satisfied by this witness) via cubic-field 2-descent and naive
+    height descent, and certifies Z-linear independence of 32 explicit integral points
+    via 32 unramified p-adic 2-descent homomorphisms and an explicit 32x32 inverse
+    matrix over F_2.
   authors:
     - "Mira Leung"
   license: "Apache-2.0"
@@ -35,7 +37,9 @@ sources:
     note: >-
       Submitted by Zev Klagsbrun (2026-10-15). Uses the curve and 32 witness points
       (under integral isomorphism X = 36x + 3, Y = 216y + 108x) paired with a
-      self-contained Lean 4 proof of Mordell's theorem (Mordell.lean) and 2-descent
+      self-contained Lean 4 proof of Mordell's finite-generation theorem for
+      nonsingular integral short Weierstrass models whose defining cubic is
+      irreducible over Q (Mordell.lean; satisfied by this witness) and 2-descent
       linear independence certificate (Curve.lean).
   - title: "Rank of an elliptic curve"
     type: "website"
@@ -65,7 +69,7 @@ automation:
         wall_time: "several hours"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
-      prompting_notes: "Self-contained Mordell theorem via cubic-field 2-descent and height descent (Mordell.lean) plus 32-point p-adic 2-descent rank certificate (Curve.lean)."
+      prompting_notes: "Self-contained Mordell finite-generation theorem for nonsingular integral short Weierstrass models whose defining cubic is irreducible over Q via cubic-field 2-descent and height descent (Mordell.lean) plus 32-point p-adic 2-descent rank certificate (Curve.lean)."
   spend_usd: "not tracked"
   notes: "Human-directed problem selection, review, and clean-room Lean 4 formalization."
 

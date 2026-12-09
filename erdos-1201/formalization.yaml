@@ -37,12 +37,33 @@ sources:
       - "Mira Leung"
     type: "original-proof"
     relationship: "other"
-    note: "Self-contained Lean 4 formalization combining Ramaré ladder variance, Parseval/MVT bounds, van der Corput exponential sums, and Halász–Montgomery large-value estimates. Literature search: checked erdosproblems.com/1201, google-deepmind/formal-conjectures, and arXiv for prior proofs of Erdős Problem 1201; none was located at the time of formalization, though no exhaustive search of all print literature was performed."
+    note: >-
+      Original Lean 4 proofs of Erdos1201.erdos_1201 and
+      Erdos1201.erdos_1201.variants.epsilon_half combining Ramaré ladder variance,
+      Parseval/MVT bounds, van der Corput exponential sums, and Halász–Montgomery
+      large-value estimates. First presented by Mira Leung in this repository
+      (miraleung/formal-conjectures-proofs/erdos-1201) and linked from downstream
+      Formal Conjectures PR #9328; upstream FormalConjectures/ErdosProblems/1201.lean
+      (commit 7db2ea3b91bfbd0ab620215163e6c488bbb916d5) supplied only the open
+      conjecture statements with sorry and contained no proofs. Literature search:
+      checked erdosproblems.com/1201, google-deepmind/formal-conjectures, and arXiv
+      for prior proofs of Erdős Problem 1201; none was located at the time of
+      formalization, though no exhaustive search of all print literature was performed.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1201.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/1201.lean"
     relationship: "builds-on"
-    note: "Proves Erdos1201.erdos_1201 and Erdos1201.erdos_1201.variants.epsilon_half."
+    note: >-
+      Upstream revision consulted for statement comparison: supplied only the open
+      problem statements Erdos1201.erdos_1201 and
+      Erdos1201.erdos_1201.variants.epsilon_half (both `:= by sorry`) and contained
+      no proofs. This submission contributes the Lean 4 proofs of both declarations.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9328"
+    relationship: "other"
+    note: >-
+      Mira Leung's downstream slim Formal Conjectures PR that links this external
+      Palomar proof snapshot to FormalConjectures/ErdosProblems/1201.lean; the PR
+      keeps both theorems as `:= by sorry` and contains no separate proof.
 
 status:
   scope: >-

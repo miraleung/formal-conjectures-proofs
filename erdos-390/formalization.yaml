@@ -1,28 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  title: "Asymptotic Constant for Erdos Problem 390"
+  name: "Asymptotic Constant for Erdős Problem 390"
   description: >-
     Self-contained Lean 4 proof of Erdos390.erdos_390 and
-    Erdos390.erdos_390.variants.theta: for the smallest integer f(n) such that
-    n! is a product of distinct integers strictly greater than n and at most
-    f(n), we prove f(n) - 2n ~ C_0 * n / log n with the explicit rational
-    constant C_0 = 4029639598 / 25970038185 = (sum_{k=1}^{13} 1/((k+1)(2k+1)))
-    / (sum_{q in {2,3,5,7,11,13,17,19,23}} 1/(q-1)). Includes a self-contained
-    contour-free Wiener-Ikehara proof of the Prime Number Theorem, matching
-    prime-valuation lower bound, and five-stage constructive upper bound with
-    preconditioned Neumann micro-shell tuple decomposition and zero-remainder
+    Erdos390.erdos_390.variants.theta from google-deepmind/formal-conjectures.
+    For the smallest integer f(n) such that n! is a product of distinct integers
+    strictly greater than n and at most f(n), we prove f(n) - 2n ~ C_0 * n / log n
+    with the explicit rational constant C_0 = 4029639598 / 25970038185 =
+    (sum_{k=1}^{13} 1/((k+1)(2k+1))) / (sum_{q in {2,3,5,7,11,13,17,19,23}} 1/(q-1)),
+    and deduce the order-of-magnitude bound f(n) - 2n = Theta(n / log n). Includes
+    a self-contained contour-free Wiener-Ikehara proof of the Prime Number Theorem,
+    a matching prime-valuation lower bound, and a five-stage constructive upper bound
+    with preconditioned Neumann micro-shell tuple decomposition and zero-remainder
     gadget absorption.
-  url: "https://github.com/miraleung/formal-conjectures-proofs/tree/main/erdos-390"
+  authors:
+    - "Mira Leung"
   license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
 classification:
-  subject:
-    - "11A51"
-    - "11N05"
-  problem_status: "proved"
-  source_reference: "https://www.erdosproblems.com/390"
+  arxiv: ["math.NT"]
+  msc2020: ["11A51", "11N05"]
+
+sources:
+  - title: "Erdős Problem 390"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "website"
+    location: "https://www.erdosproblems.com/390"
+    relationship: "background"
+    note: "Asks whether there exists a constant c such that f(n) - 2n ~ c * n / log n."
+  - title: "Another Property of 239 and some related questions"
+    authors:
+      - "Paul Erdős"
+      - "Richard K. Guy"
+      - "John L. Selfridge"
+    type: "article"
+    location: "Congr. Numer. 34 (1982), 243-257"
+    relationship: "background"
+    note: "Establishes the order-of-magnitude bound f(n) - 2n = Theta(n / log n) (erdos_390.variants.theta); this formalization deduces it directly from the sharp asymptotic constant C_0."
+  - title: "Sharp asymptotic constant C_0 = 4029639598 / 25970038185 for Erdős Problem 390"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Self-contained Lean 4 proof of Erdos390.erdos_390 (with explicit rational
+      constant C_0 = 4029639598 / 25970038185) and its corollary
+      Erdos390.erdos_390.variants.theta. First developed and presented by Mira Leung
+      in miraleung/formal-conjectures-proofs/erdos-390 and linked from her downstream
+      Formal Conjectures PR #9457 (which keeps both theorem bodies as `:= by sorry`
+      and supplies no separate proof); upstream FormalConjectures/ErdosProblems/390.lean
+      (commit 7db2ea3b91bfbd0ab620215163e6c488bbb916d5) supplied only the conjecture
+      statements with sorry. Standard Apache-2.0 copyright headers in proof files
+      were carried over from the Formal Conjectures file template during initial
+      authoring. Literature search: checked erdosproblems.com/390, Erdős-Guy-Selfridge
+      (1982), google-deepmind/formal-conjectures, and arXiv for a prior determination
+      of the sharp constant c; none was located at the time of formalization, though
+      no exhaustive search of all print literature was performed.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/390.lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream revision consulted for statement comparison: supplied only the
+      statements Erdos390.erdos_390 and Erdos390.erdos_390.variants.theta (and
+      definition Erdos390.f) with `:= by sorry`, and contained no proofs. This
+      submission contributes the Lean 4 proofs of both declarations.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9457"
+    relationship: "other"
+    note: >-
+      Mira Leung's downstream slim Formal Conjectures PR linking this external
+      Palomar proof snapshot to FormalConjectures/ErdosProblems/390.lean; the PR
+      keeps both theorem bodies as `:= by sorry` and contains no separate proof.
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Erdos390.erdos_390 and
+    Erdos390.erdos_390.variants.theta using standard Lean axioms only
+    (propext, Classical.choice, Quot.sound) and zero native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
-  lean_version: "4.35.0-rc2"
-  mathlib_version: "v4.35.0-rc2"
-  comparator_config: "comparator.json"
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "standard Linux workstation"
+      prompting_notes: >-
+        Decomposed the proof into Wiener-Ikehara PNT (PNT.lean), prime-valuation
+        lower bound (Lower.lean, Bridge.lean), and five-stage constructive upper
+        bound with 150-cell preconditioned Neumann micro-shell certificates
+        (Stage4ShellsCert1..15, Stage4ShellsCertCheckA..E) and gadget absorption
+        (Absorber.lean, GadgetTail.lean, Stage5.lean).
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed problem selection, proof architecture, review, and Lean 4
+    formalization by Mira Leung, first presented in miraleung/formal-conjectures-proofs
+    and linked from downstream Formal Conjectures PR #9457.
+
+fidelity:
+  divergences: >-
+    Exact statement match to Erdos390.erdos_390, Erdos390.erdos_390.variants.theta,
+    and Erdos390.f in FormalConjectures/ErdosProblems/390.lean at commit
+    7db2ea3b91bfbd0ab620215163e6c488bbb916d5.
+
 review:
-  notes: "Proves both Erdos390.erdos_390 and Erdos390.erdos_390.variants.theta with explicit rational constant C_0 = 4029639598/25970038185; zero sorry, zero native_decide, standard axioms only."
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/390.lean,
+    zero sorry, zero native_decide, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and clean Lean 4 build. Independent kernel and comparator verification
+    is established by Palomar's recorded verification run.
+
+alignment:
+  namespace: "Erdos390"
+  statements:
+    - source: "Erdős Problem 390 (erdosproblems.com/390)"
+      lean: "Erdos390.erdos_390"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/390.lean; proved with c = 4029639598 / 25970038185."
+    - source: "Erdős-Guy-Selfridge (1982) Theta bound"
+      lean: "Erdos390.erdos_390.variants.theta"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/390.lean; deduced from Erdos390.erdos_390."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
