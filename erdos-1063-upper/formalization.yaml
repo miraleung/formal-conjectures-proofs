@@ -37,8 +37,8 @@ sources:
     authors:
       - "Mira Leung"
     type: "original-proof"
-    relationship: "formalizes"
-    note: "Self-contained Lean 4 formalization proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1)). No exhaustive literature search was performed; no mathematical priority claim is made."
+    relationship: "other"
+    note: "Self-contained Lean 4 formalization proving n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1)). Literature search: checked erdosproblems.com/1063, google-deepmind/formal-conjectures, and arXiv; none recorded this subexponential upper bound at the time of formalization, though no exhaustive literature search was performed and no mathematical priority claim is made."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1063.lean"

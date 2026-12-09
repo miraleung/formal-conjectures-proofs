@@ -35,8 +35,8 @@ sources:
     authors:
       - "Mira Leung"
     type: "original-proof"
-    relationship: "formalizes"
-    note: "Self-contained Lean 4 proof combining an inductive k-cube Ramsey double-counting lower bound with a periodic cardinality-band VC-dimension / Sauer–Shelah upper bound."
+    relationship: "other"
+    note: "Self-contained Lean 4 proof combining an inductive k-cube Ramsey double-counting lower bound with a periodic cardinality-band VC-dimension / Sauer–Shelah upper bound. Literature search: checked erdosproblems.com/1183, google-deepmind/formal-conjectures, and arXiv for prior proofs of Part (iii); none was located at the time of formalization, though no exhaustive search of all print literature was performed."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1183.lean"

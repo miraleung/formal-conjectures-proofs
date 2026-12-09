@@ -23,7 +23,7 @@ sources:
     location: "https://hexagonmath.org/2611.01444v1"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Formalizes the qualitative disproof (F(alpha)/alpha^2 -> 0) via the characteristic-3 quadratic-tower construction; Kovač's explicit logarithmic bounds are not formalized."
+    note: "Adapts the characteristic-3 quadratic-tower construction to prove the counterexample disproof: for every c > 0, there exists an open subset A of [0,1]^2 of positive measure alpha such that every axis-parallel rectangle with all four corners in A has area strictly less than c * alpha^2. Neither the full asymptotic limit F(alpha)/alpha^2 -> 0 over all sufficiently small alpha nor Kovač's explicit logarithmic bounds are formalized."
   - title: "100 open problems (Problem 85)"
     authors:
       - "Ben Green"

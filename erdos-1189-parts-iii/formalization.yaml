@@ -33,8 +33,8 @@ sources:
     authors:
       - "Mira Leung"
     type: "original-proof"
-    relationship: "formalizes"
-    note: "Self-contained Lean 4 proof establishing maxReciprocalSum =Θ[atTop] (fun k => Real.log k)."
+    relationship: "other"
+    note: "Self-contained Lean 4 proof establishing maxReciprocalSum =Θ[atTop] (fun k => Real.log k). Literature search: checked erdosproblems.com/1189, google-deepmind/formal-conjectures, and arXiv for prior resolutions of Part (iii); none was located at the time of formalization, though no exhaustive search of all print literature was performed."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1189.lean"

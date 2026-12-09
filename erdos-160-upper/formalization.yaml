@@ -37,14 +37,9 @@ sources:
     type: "preprint"
     id: "arXiv:2607.20752"
     location: "https://arxiv.org/abs/2607.20752"
-    relationship: "background"
-    note: "Background literature on improved upper bounds for Erdős Problem 160; this formalization uses an elementary self-contained base-19 7-coloring proof yielding O(n^(log 7 / log 19)) = o(n^(2/3))."
-  - title: "Elementary base-19 7-coloring proof for Erdős Problem 160"
-    authors:
-      - "Mira Leung"
-    type: "original-proof"
-    relationship: "formalizes"
-    note: "Self-contained Lean 4 proof of Erdos160.erdos_160.better_upper and Erdos160.erdos_160.known_upper via a base-19 digitwise lift of a 7-coloring of Z/19Z. No exhaustive literature search was performed; no mathematical priority claim is made."
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Establishes an o(n^(2/3)) upper bound for Erdős Problem 160; this formalization independently proves Erdos160.erdos_160.better_upper (and Erdos160.erdos_160.known_upper) via an elementary self-contained base-19 digitwise lift of a 7-coloring of Z/19Z yielding h(n) <= 7 * n^(log 7 / log 19) = o(n^(2/3))."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/160.lean"

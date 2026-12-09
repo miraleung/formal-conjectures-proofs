@@ -62,7 +62,9 @@ is a function bounded pointwise by 1. Suppose that
 $\mathbb{E}_h \lVert \Delta_{(h,h)} f \rVert_{\square}^4 \geq \delta$.
 
 Does $f$ correlate with a function of the form
-$a(x)b(y)c(x-y)e_p(B(x,y))$, where $B$ is bilinear and
+$a(x)b(y)c(x-y)e_p(B(x,y))$, where $a, b, c : \mathbb{F}_p^n \to \mathbb{C}$ are each
+bounded pointwise in modulus by $1$ ($|a(x)| \le 1$, $|b(y)| \le 1$, $|c(z)| \le 1$ for all
+$x, y, z \in \mathbb{F}_p^n$), $B$ is bilinear, and
 $e_p(t) = \exp(2\pi i t/p)$?
 
 NOTE: here "correlate" means that the inner product is at least $C(\delta) > 0$, see [GTZ12, Conjecture 1.2].

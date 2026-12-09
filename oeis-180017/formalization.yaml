@@ -27,11 +27,14 @@ sources:
     authors:
       - "Mira Leung"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       Original self-contained Lean 4 proof combining a 4-stage bootstrap to
-      (p = 10000, q = 6324, S = 2597) with iterated 30^k window-filling induction;
-      no prior published proof for arbitrary z in Z is known to the authors.
+      (p = 10000, q = 6324, S = 2597) with iterated 30^k window-filling induction.
+      Literature search: checked OEIS A180017 (where Charles R Greathouse IV's 2013
+      question remained open), google-deepmind/formal-conjectures, and arXiv for prior
+      proofs of full surjectivity onto Z; none was located at the time of formalization,
+      though no exhaustive search of all print literature was performed.
   - title: "OEIS A180017: a(n) = (sum of digits of n in base 3) - (sum of digits of n in base 2)"
     contributors:
       - name: "Charles R Greathouse IV"
