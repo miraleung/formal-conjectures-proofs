@@ -20,7 +20,7 @@ public import Erdos332
 /-!
 # Proved Solution
 
-Connects `Erdos332.erdos_332` (matching `Challenge.lean` and
+Connects `Erdos332.erdos_332.variants.sufficient_condition` (matching `Challenge.lean` and
 `FormalConjectures/ErdosProblems/332.lean`) to the complete proof in `Erdos332`.
 -/
 
@@ -28,7 +28,8 @@ Connects `Erdos332.erdos_332` (matching `Challenge.lean` and
 
 namespace Erdos332
 
-theorem erdos_332 (A : Set ℕ) : erdos_332.answer A → HasBoundedGaps (D_A A) :=
+theorem erdos_332.variants.sufficient_condition (A : Set ℕ) :
+    sufficientCondition A → HasBoundedGaps (D_A A) :=
   erdos_332_proof A
 
 end Erdos332

@@ -21,10 +21,10 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 
 /-!
-# Erdős Problem 332
+# Erdős Problem 332 (Sufficient-Condition Variant)
 
 Statement-only surface for Palomar Comparator verification, matching
-`Erdos332.erdos_332` in `google-deepmind/formal-conjectures`
+`Erdos332.erdos_332.variants.sufficient_condition` in `google-deepmind/formal-conjectures`
 (`FormalConjectures/ErdosProblems/332.lean`).
 
 *Reference:* [erdosproblems.com/332](https://www.erdosproblems.com/332)
@@ -112,14 +112,14 @@ def sufficientCondition (A : Set ℕ) : Prop :=
           ∃ r : ℤ, |r| ≤ K ∧ cross g (B n) r) ∨
       (∃ H : ℕ, 0 < H ∧ ∃ᶠ n in atTop, finiteHullTest g H (B n)))
 
-def erdos_332.answer : Set ℕ → Prop := sufficientCondition
-
 /--
-Let $A\subseteq \mathbb{N}$ and $D(A)$ be the set of those numbers which occur infinitely often as
-$a_1 - a_2$ with $a_1, a_2\in A$. What conditions on $A$ are sufficient to ensure $D(A)$ has bounded
-gaps?
+Sufficient condition variant of Erdős Problem 332: if $A \subseteq \mathbb{N}$ satisfies
+`sufficientCondition` (regular two-progression block approximations satisfying either
+bounded-contact positive hull overlap or a finite circular-gap hull test), then the set $D(A)$
+of numbers occurring infinitely often as $a_1 - a_2$ with $a_1, a_2 \in A$ has bounded gaps.
 -/
-theorem erdos_332 (A : Set ℕ) : erdos_332.answer A → HasBoundedGaps (D_A A) := by
+theorem erdos_332.variants.sufficient_condition (A : Set ℕ) :
+    sufficientCondition A → HasBoundedGaps (D_A A) := by
   sorry
 
 end Erdos332

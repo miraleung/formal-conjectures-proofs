@@ -16,7 +16,16 @@ limitations under the License.
 module
 
 public import Erdos332.Defs
-import Mathlib
+import Mathlib.Analysis.Normed.Group.AddCircle
+import Mathlib.Data.Int.Interval
+import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import Mathlib.Topology.Sequences
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Choose
 
 /-!
 # Proof of Sufficient Conditions for Erdős Problem 332
@@ -364,7 +373,7 @@ private theorem bohr_syndetic {X : Type*} [NormedAddCommGroup X] [CompactSpace X
   have hf : ∀ x ∈ t, (f x) • a = x := by
     intro x hx
     have hr := htsub hx
-    simpa only [f, dif_pos hr, orbit] using Classical.choose_spec hr
+    simpa only [f, dite_eq_left, hr, orbit] using Classical.choose_spec hr
   obtain ⟨B, hB⟩ := (htfin.image (fun x => |f x|)).bddAbove
   let M : ℤ := max B 0
   have hM : 0 ≤ M := le_max_right _ _
@@ -399,7 +408,7 @@ private lemma maxGapNumerator_spec {v q : ℤ} {H : ℕ} (hq : 0 < q) (hH : 0 < 
   have hex : ∃ G : ℕ, gapCertificate v q H G :=
     ⟨q.toNat, by simpa [Int.toNat_of_nonneg (le_of_lt hq)] using
       gapCertificate_full_period (v := v) hq hH⟩
-  simpa [maxGapNumerator, dif_pos hex] using Nat.find_spec hex
+  simpa [maxGapNumerator, dite_eq_left hex] using Nat.find_spec hex
 private def offset (g : ℤ) (B : Block) : ℤ := -((B.a - B.b) / g)
 
 private lemma offset_identity (g : ℤ) (B : Block) : g * offset g B = B.b - B.a + residue g B := by
@@ -916,15 +925,13 @@ private theorem hasBoundedGaps_of_syndetic {S : Set ℤ} (h : syndetic S) : HasB
 end
 end Erdos332Helpers
 /--
-Let $A\subseteq \mathbb{N}$ and $D(A)$ be the set of those numbers which occur infinitely often as
-$a_1 - a_2$ with $a_1, a_2\in A$. What conditions on $A$ are sufficient to ensure $D(A)$ has bounded
-gaps?
-
-The sufficient conditions are the unknown `erdos_332.answer`. In order to solve this problem one
-has to provide what the sufficient conditions are, and proof that they imply the desired condition.
-If the condition is a solution to the problem is up to human judgement.
+Sufficient condition variant of Erdős Problem 332: if $A \subseteq \mathbb{N}$ satisfies
+`sufficientCondition` (regular two-progression block approximations satisfying either
+bounded-contact positive hull overlap or a finite circular-gap hull test), then the set $D(A)$
+of numbers occurring infinitely often as $a_1 - a_2$ with $a_1, a_2 \in A$ has bounded gaps.
 -/
-public theorem erdos_332_proof (A : Set ℕ) : erdos_332.answer A → HasBoundedGaps (D_A A) := by
+public theorem erdos_332_proof (A : Set ℕ) :
+    sufficientCondition A → HasBoundedGaps (D_A A) := by
   intro h
   obtain ⟨g, C, B, ⟨hg, hC, hp, hq, hcop, _hL, _hR, hpinf, hqinf, hbases, ha⟩,
     hcriterion⟩ := h

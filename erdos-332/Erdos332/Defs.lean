@@ -106,6 +106,4 @@ def sufficientCondition (A : Set ℕ) : Prop :=
           ∃ r : ℤ, |r| ≤ K ∧ cross g (B n) r) ∨
       (∃ H : ℕ, 0 < H ∧ ∃ᶠ n in atTop, finiteHullTest g H (B n)))
 
-def erdos_332.answer : Set ℕ → Prop := sufficientCondition
-
 end Erdos332

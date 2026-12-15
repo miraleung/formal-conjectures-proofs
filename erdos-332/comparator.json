@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos332.erdos_332"
+    "Erdos332.erdos_332.variants.sufficient_condition"
   ],
   "definition_names": [],
   "permitted_axioms": [

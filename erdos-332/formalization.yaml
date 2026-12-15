@@ -2,31 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 332 (Sufficient Progression Conditions for Syndetic D(A))"
+  name: "Erdős Problem 332 Variant (Sufficient Progression Conditions for Syndetic D(A))"
   description: >-
-    Formal Lean 4 proof of Erdős Problem 332 (`Erdos332.erdos_332` in
-    google-deepmind/formal-conjectures). Instantiates `erdos_332.answer` concretely
-    via regular two-progression approximations (`sufficientCondition`) satisfying
-    either bounded-contact positive hull overlap or a finite circular-gap hull test,
-    and proves that every set A of natural numbers meeting this criterion has a
-    syndetic (bounded-gaps) set of infinitely recurring differences D(A).
+    Formal Lean 4 proof of the sufficient-condition variant
+    `Erdos332.erdos_332.variants.sufficient_condition` for Erdős Problem 332 in
+    google-deepmind/formal-conjectures. Defines `sufficientCondition` via regular
+    two-progression approximations satisfying either bounded-contact positive hull
+    overlap or a finite circular-gap hull test, and proves that every set A of
+    natural numbers meeting this criterion has a syndetic (bounded-gaps) set of
+    infinitely recurring differences D(A). The open-ended question
+    `Erdos332.erdos_332` remains open.
   authors:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Mira Leung"
-      github: "miraleung"
+    - "Mira Leung"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
   msc2020: ["11B13", "11B25", "11J71"]
 
 sources:
-  - title: "Two-progression hull-overlap and Bohr-syndeticity sufficient conditions for Erdős Problem 332"
-    type: "original-proof"
-    relationship: "other"
   - title: "Erdős Problem 332"
+    authors:
+      - "Paul Erdős"
     contributors:
       - name: "Paul Erdős"
         role: "problem-proposer"
@@ -34,17 +33,48 @@ sources:
     location: "https://www.erdosproblems.com/332"
     relationship: "background"
     note: "Asks for sufficient conditions on A subset N ensuring the recurring difference set D(A) has bounded gaps."
+  - title: "Two-progression hull-overlap and Bohr-syndeticity sufficient conditions for Erdős Problem 332"
+    authors:
+      - "Mira Leung"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original Lean 4 proof of the sufficient-condition variant
+      `Erdos332.erdos_332.variants.sufficient_condition` combining finite
+      circular-gap window transfer and compact-circle Bohr-syndeticity for
+      bounded-contact two-progression blocks. First presented by Mira Leung in
+      this repository (miraleung/formal-conjectures-proofs/erdos-332) and linked
+      from downstream Formal Conjectures PR #8880; upstream
+      FormalConjectures/ErdosProblems/332.lean
+      (commit 3bc39c3ca064f803f3c959ece04039846e6b3b33) supplied only the
+      definitions `D_A` and `HasBoundedGaps` and the open-ended question
+      `Erdos332.erdos_332` (which remains open). Literature search: checked
+      erdosproblems.com/332, google-deepmind/formal-conjectures, and arXiv for
+      prior formulations of this two-progression hull-overlap / circular-gap
+      sufficient condition; none was located at the time of formalization, though
+      no exhaustive search of all print literature was performed.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/332.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/ErdosProblems/332.lean"
     relationship: "builds-on"
-    note: "Proves Erdos332.erdos_332 from google-deepmind/formal-conjectures with concrete erdos_332.answer."
+    note: >-
+      Upstream revision consulted for statement definitions (`D_A` and
+      `HasBoundedGaps`): upstream leaves `Erdos332.erdos_332` open with
+      `erdos_332.answer := sorry`. This submission proves the concrete
+      sufficient-condition variant `Erdos332.erdos_332.variants.sufficient_condition`.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8880"
+    relationship: "other"
+    note: >-
+      Mira Leung's downstream Formal Conjectures PR adding the variant
+      `Erdos332.erdos_332.variants.sufficient_condition` linked to this Palomar
+      entry while keeping `Erdos332.erdos_332` open (`:= by sorry`).
 
 status:
   scope: >-
-    Complete sorry-free proof of Erdos332.erdos_332 with concrete definition of
-    erdos_332.answer (`sufficientCondition`) using only standard Lean axioms
-    (propext, Classical.choice, Quot.sound).
+    Complete sorry-free Lean 4 proof of the sufficient-condition variant
+    `Erdos332.erdos_332.variants.sufficient_condition` using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound). Does not claim to close the
+    open-ended question `Erdos332.erdos_332`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -54,7 +84,7 @@ automation:
     - method: "agent"
       models: ["Gemini"]
       framework: "AI-assisted Lean 4 formalization workflow"
-      tool_setup: "AI-assisted Lean 4 formalization and proof engineering with Mathlib"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
       cost:
         wall_time: "several hours"
         spend_usd: "not tracked"
@@ -64,23 +94,28 @@ automation:
   notes: "Human-directed problem selection, decomposition, review, and verification combined with AI-assisted Lean 4 proof drafting."
 
 fidelity:
-  divergences: "none known"
+  divergences: >-
+    Matches `D_A` and `HasBoundedGaps` from FormalConjectures/ErdosProblems/332.lean
+    verbatim and proves the concrete sufficient-condition variant
+    `Erdos332.erdos_332.variants.sufficient_condition` while leaving the open-ended
+    question `Erdos332.erdos_332` open.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Mira Leung"
   notes: >-
-    Audited for statement fidelity and standard axioms only, and checked with
+    Self-assessed for statement fidelity against FormalConjectures/ErdosProblems/332.lean,
+    zero sorry, zero native_decide, standard Lean axioms only, and verified with
     lake comparator (Lean kernel, NanoDa, and con-ron).
 
 alignment:
   namespace: "Erdos332"
   statements:
-    - source: "Erdős, Erdős Problem 332"
-      lean: "Erdos332.erdos_332"
+    - source: "Erdős Problem 332 (sufficient-condition variant)"
+      lean: "Erdos332.erdos_332.variants.sufficient_condition"
       module: "Challenge"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/332.lean with concrete erdos_332.answer."
+      note: "Matches `Erdos332.erdos_332.variants.sufficient_condition` in downstream PR #8880 while leaving `Erdos332.erdos_332` open."
 
 acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and PalomarTemplate."
