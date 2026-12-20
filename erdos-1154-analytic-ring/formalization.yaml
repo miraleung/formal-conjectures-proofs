@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Edgar-Miller Theorem on Hausdorff Dimension of Analytic Subrings of R (Erdos Problem 1154)"
+  description: >-
+    Complete sorry-free Lean 4 formalization of the Edgar-Miller theorem
+    (`Erdos1154.erdos_1154.variants.analytic_ring` in
+    google-deepmind/formal-conjectures): every analytic subring of R is either
+    all of R or has Hausdorff dimension 0. Proved via Choquet capacitability on
+    Cantor space, Frostman's lemma, Gaussian Marstrand projection, Steinhaus
+    subgroup exhaustion, and Artin-Schreier collapse.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.CA", "math.LO"]
+  msc2020: ["28A78", "03E15"]
+
+sources:
+  - title: "Borel subrings of the reals"
+    authors:
+      - "G. A. Edgar"
+      - "Chris Miller"
+    type: "journal-article"
+    location: "Proc. Amer. Math. Soc. 131 (2003), 1121-1129"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the analytic subring theorem (Erdos Problem 1154)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1154.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1154.erdos_1154.variants.analytic_ring verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of
+    Erdos1154.erdos_1154.variants.analytic_ring using standard Lean axioms
+    only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Choquet capacitability on Cantor space, Frostman measure construction, Gaussian Marstrand projection, Steinhaus theorem, and subring linear-surjection collapse."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, 3-layer cold proof-check review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The theorem signature `Erdos1154.erdos_1154.variants.analytic_ring` matches
+    upstream `FormalConjectures/ErdosProblems/1154.lean` verbatim with no
+    custom definitions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified via clean Lean 4 build with warnings as errors, standard-only axiom
+    check, deterministic forbidden-token scan, non-vacuity witnesses, blind
+    back-translation, and cold hostile referee audit.
+
+alignment:
+  namespace: "Erdos1154"
+  statements:
+    - source: "Edgar and Miller (2003), Proc. Amer. Math. Soc. 131, 1121-1129"
+      lean: "Erdos1154.erdos_1154.variants.analytic_ring"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream Erdos1154.erdos_1154.variants.analytic_ring."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
