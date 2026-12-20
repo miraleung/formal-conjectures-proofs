@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Negative Resolution of the D-space Problem for Regular Lindelof Spaces (Open Problems in Topology II, Ch. 13, Problem 336)"
+  description: >-
+    Formal Lean 4 disproof in ZFC of Open Problems in Topology II, Chapter 13,
+    Problem 336 (`OpenProblemsInTopologyII.Chapter13.problem_336` in
+    google-deepmind/formal-conjectures): not every regular (T3) Lindelof space
+    is a D-space. Clean-room formalization of the ZFC counterexample of
+    Boaz Tsaban (arXiv:2609.08039v4, Sections 2-3) via the hereditarily
+    countable set space HC, Delta-system lemma at omega_1, and transfinite
+    closed-discrete closure L(omega_1).
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.GN", "math.LO"]
+  msc2020: ["54D20", "03E05"]
+
+sources:
+  - title: "A solution of the D-space Problem"
+    authors:
+      - "Boaz Tsaban"
+    type: "preprint"
+    id: "arXiv:2609.08039"
+    location: "https://arxiv.org/abs/2609.08039"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 ZFC formalization of Sections 2-3 (arXiv:2609.08039v4), eliminating CH via the hereditarily countable set space HC and the Delta-system lemma at omega_1."
+  - title: "On D-spaces (Open Problems in Topology II, Chapter 13, pp. 129-134)"
+    authors:
+      - "Todd Eisworth"
+    type: "book-section"
+    location: "Elsevier, 2007"
+    relationship: "background"
+    note: "Problem 336 (Question 1): Is every regular Lindelof space a D-space?"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter13.lean"
+    relationship: "builds-on"
+    note: "Disproves OpenProblemsInTopologyII.Chapter13.problem_336 verbatim in ZFC."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 disproof in ZFC of
+    OpenProblemsInTopologyII.Chapter13.problem_336 using standard Lean axioms
+    only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Hereditarily countable set model HC, Delta-system lemma at omega_1, transfinite closed-discrete closure L(omega_1), and ULift transport."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, 3-layer cold proof-check review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    The definition `OpenProblemsInTopologyII.Chapter13.IsDSpace` and the
+    negated theorem signature `OpenProblemsInTopologyII.Chapter13.problem_336`
+    match upstream `FormalConjectures/Books/OpenProblemsInTopologyII/Chapter13.lean`
+    verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified via clean Lean 4 build with warnings as errors, standard-only axiom
+    check, deterministic forbidden-token scan, blind back-translation, and cold
+    hostile referee audit.
+
+alignment:
+  namespace: "OpenProblemsInTopologyII.Chapter13"
+  statements:
+    - source: "Eisworth (2007) Ch. 13 Question 1 / Tsaban (arXiv:2609.08039v4)"
+      lean: "OpenProblemsInTopologyII.Chapter13.problem_336"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to negated upstream problem_336 (ZFC disproof)."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
