@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1142.erdos_1142.variants.mientka_weitzenkamp"
+  ],
+  "definition_names": [
+    "Erdos1142.Erdos1142Prop"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

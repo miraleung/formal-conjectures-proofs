@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Mientka-Weitzenkamp Theorem up to 2^44 (Erdos Problem 1142)"
+  description: >-
+    Complete sorry-free Lean 4 formalization of the Mientka-Weitzenkamp theorem
+    (`Erdos1142.erdos_1142.variants.mientka_weitzenkamp` in
+    google-deepmind/formal-conjectures): the only integers n <= 2^44 with n > 2
+    such that n - 2^k is prime for all k >= 1 with 2^k < n are 4, 7, 15, 21,
+    45, 75, and 105. Proved via primitive-root-2 divisibility ladders and a
+    pure-kernel CRT-pruned modular sieve (no native_decide).
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11N05"]
+
+sources:
+  - title: "On f-plentiful numbers"
+    authors:
+      - "W. E. Mientka"
+      - "R. C. Weitzenkamp"
+    type: "journal-article"
+    location: "Journal of Combinatorial Theory 7 (1969), no. 4, 374-377"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the n <= 2^44 classification (Erdos Problem 1142)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1142.lean"
+    relationship: "builds-on"
+    note: "Proves Erdos1142.erdos_1142.variants.mientka_weitzenkamp verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of
+    Erdos1142.erdos_1142.variants.mientka_weitzenkamp using standard Lean axioms
+    only (propext, Classical.choice, Quot.sound) and pure-kernel arithmetic
+    without native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Primitive-root-2 divisibility constraints (mod 3, 5, 11, 13, 19, 29, 37) combined with a kernel-reducible bitmask/CRT covering sieve up to 2^44."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, 3-layer cold proof-check review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    Both `Erdos1142.Erdos1142Prop` and `Erdos1142.erdos_1142.variants.mientka_weitzenkamp`
+    match upstream `FormalConjectures/ErdosProblems/1142.lean` verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified via clean Lean 4 build with warnings as errors, leanchecker kernel
+    verification, standard-only axiom check, deterministic forbidden-token scan,
+    Python small-instance check, blind back-translation, and cold hostile
+    referee audit.
+
+alignment:
+  namespace: "Erdos1142"
+  statements:
+    - source: "Mientka and Weitzenkamp (1969), J. Combin. Theory 7(4), 374-377"
+      lean: "Erdos1142.erdos_1142.variants.mientka_weitzenkamp"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream Erdos1142.erdos_1142.variants.mientka_weitzenkamp."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."

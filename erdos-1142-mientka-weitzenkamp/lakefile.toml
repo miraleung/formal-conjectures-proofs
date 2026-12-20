@@ -1,0 +1,17 @@
+name = "erdos-1142-mientka-weitzenkamp"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Erdos1142Mientka", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Erdos1142Mientka"
+
+[[lean_lib]]
+name = "Solution"
