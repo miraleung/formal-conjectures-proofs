@@ -1,0 +1,17 @@
+name = "disjoint-np-pairs-exists-of-np-eq-conp"
+version = "0.1.0"
+defaultTargets = ["Challenge", "DisjointNPPairsProof", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "DisjointNPPairsProof"
+
+[[lean_lib]]
+name = "Solution"

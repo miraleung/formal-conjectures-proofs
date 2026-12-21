@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Disjoint NP Pair from NP = coNP"
+  description: >-
+    Complete sorry-free Lean 4 formalization of
+    `DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP`
+    in google-deepmind/formal-conjectures: if NP = coNP, then a complete disjoint
+    NP pair exists. Proved unconditionally by constructing an explicit universal
+    NP-complete language via a concrete bounded FinTM2 interpreter and
+    polynomial-time many-one reductions, then showing (L, L^c) is a complete
+    disjoint NP pair whenever NP = coNP.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["cs.CC", "math.LO"]
+  msc2020: ["68Q15", "03D15"]
+
+sources:
+  - title: "Disjoint NP-pairs"
+    authors:
+      - "Christian Glasser"
+      - "Alan L. Selman"
+      - "Samik Sengupta"
+      - "Liyu Zhang"
+    type: "journal-article"
+    location: "SIAM Journal on Computing 33 (2004), no. 6, 1369-1416"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clean-room Lean 4 formalization of the implication NP = coNP -> existence of a complete disjoint NP pair."
+  - title: "Incompleteness in the finite domain"
+    authors:
+      - "Pavel Pudlak"
+    type: "journal-article"
+    location: "Bulletin of Symbolic Logic 23 (2017), no. 4, 405-441 (arXiv:1601.01487)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background reference on Pudlak's DisjNP conjecture and its implication NP != coNP."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/DisjointNPPairs.lean"
+    relationship: "builds-on"
+    note: "Proves DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of
+    DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Constructs an explicit universal bounded FinTM2 interpreter and polytime many-one reduction (via Horner polynomial evaluation in TM2) to prove existence of an NP-complete language, yielding (L, L^c) as a complete disjoint NP pair under NP = coNP."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, 3-layer cold proof-check review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    All definitions (`BitstringEncoding`, `ComplexityTheory`, `IsDisjointNPPair`,
+    `PairReducible`, `IsCompleteNPPair`) and the target theorem
+    `DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP`
+    match upstream `FormalConjectures/Paper/DisjointNPPairs.lean` and
+    `FormalConjecturesForMathlib/Computability/` verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified via clean Lean 4 build with warnings as errors, standard-only axiom
+    check, deterministic forbidden-token scan, independent Python verifier for
+    the FinTM2 encoding/interpreter, blind back-translation, and cold hostile
+    referee audit.
+
+alignment:
+  namespace: "DisjointNPPairs"
+  statements:
+    - source: "Glasser, Selman, Sengupta, and Zhang (2004), SIAM J. Comput. 33(6); Pudlak (2017), BSL 23(4)"
+      lean: "DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
