@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Degree-2 Symbol Length Lower Bound for Complex Rational Function Fields"
+  description: >-
+    Complete sorry-free Lean 4 formalization of
+    `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge`
+    in google-deepmind/formal-conjectures: for m >= 1 and prime p, no k < m - 1
+    bounds the symbol length of K^M_2(C(x_1, ..., x_m))/p (Becher and Hoffmann
+    2004, Proposition 4.5). Proved directly on the Milnor K-ring via a
+    lexicographic degree and leading-coefficient root-multiplicity Steinberg
+    homomorphism into a truncated degree-2 skew-bilinear ring over Z/pZ,
+    combined with a 2(m-1) x 2(m-1) block-skew matrix rank lower bound.
+  authors:
+    - "Mira Leung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mira Leung"
+
+classification:
+  arxiv: ["math.KT", "math.NT", "math.RA"]
+  msc2020: ["19D45", "12E15", "16K20"]
+
+sources:
+  - title: "Symbol lengths in Milnor K-theory"
+    authors:
+      - "Karim Johannes Becher"
+      - "Detlev W. Hoffmann"
+    type: "journal-article"
+    location: "Homology, Homotopy and Applications 6 (2004), no. 1, 17-31 (Proposition 4.5)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the m - 1 lower bound on the symbol length of K^M_2(C(x_1, ..., x_m))/p directly from the Steinberg presentation of Milnor K-theory."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/SymbolLengthMilnorKTheory.lean"
+    relationship: "builds-on"
+    note: "Proves SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge verbatim."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of
+    SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge
+    using standard Lean axioms only (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: "Clean-room Lean 4.35.0-rc2 formalization with Mathlib4 and Palomar Comparator packaging"
+      cost:
+        wall_time: "several hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "Constructs an explicit ring homomorphism from K^M_*(C(t, y_1, ..., y_r))/p to a truncated degree-2 noncommutative ring capturing lex multi-degrees and leading-coefficient root multiplicities, then bounds symbol length via 2r x 2r block-skew matrix rank over ZMod p."
+  spend_usd: "not tracked"
+  notes: "Human-directed problem selection, 3-layer cold proof-check review, and clean-room Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    All definitions (`MilnorK`, `MilnorK.symbolLengthBounds`, `MvRatFunc`) and
+    the target theorem
+    `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge`
+    match upstream `FormalConjectures/Other/SymbolLengthMilnorKTheory.lean` and
+    `FormalConjecturesForMathlib/FieldTheory/` verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mira Leung"
+  notes: >-
+    Verified via clean Lean 4 build with warnings as errors, standard-only axiom
+    check, deterministic forbidden-token scan, Python verification of the
+    Steinberg trichotomy and block-skew rank lower bound, blind back-translation,
+    and cold hostile referee audit.
+
+alignment:
+  namespace: "SymbolLengthMilnorKTheory"
+  statements:
+    - source: "Becher and Hoffmann (2004), Homology Homotopy Appl. 6(1), Proposition 4.5"
+      lean: "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge."
+
+acknowledgements: "Built on Lean 4, Mathlib4, google-deepmind/formal-conjectures, and Palomar Registry."
