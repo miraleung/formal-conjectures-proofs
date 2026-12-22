@@ -17,6 +17,7 @@ module
 
 public import Mathlib
 public import Erdos390.Stage4ShellsCertEdge
+public import Erdos390.Stage4ShellsCertPure
 
 /-!
 # Stage 4.2 Certificate Kernel Algorithms & Soundness Primitives (`Erdos390Stage4ShellsCertAlgo`)
@@ -43,6 +44,13 @@ namespace Erdos390Stage4ShellsCertAlgo
 open scoped BigOperators
 open Finset Erdos390Stage4ShellsCore Erdos390Stage4ShellsCertCommon Erdos390Stage4ShellsCertGeom
 open Erdos390Stage4ShellsCertEdge
+export Erdos390Stage4ShellsCertPure (divCeilN BTree unpackPoly W_POLY B_POLY M1000_POLY
+  MASK1000_POLY getCoeff mulShiftMask1000 buildPListAux buildPList
+  buildQLoAux buildQLoList buildQHiAux buildQHiList D_S3 C2_MUL_S3 C3_MUL_S3 D_H34
+  C2_MUL_H34 W_MAT B_MAT pow1024Ceil)
+namespace BTree
+export Erdos390Stage4ShellsCertPure.BTree (leaf node get ofFn ofListAux ofList)
+end BTree
 
 /-! ### Section 1: Directed Integer Rounding and Balanced Binary Trees (`BTree`) -/
 
@@ -51,9 +59,6 @@ def divFloorZ (a : ℤ) (d : ℕ) : ℤ := a / (d : ℤ)
 
 /-- Exact ceiling division `⌈a / d⌉` for `a : ℤ`, `d : ℕ` (`d > 0`). -/
 def divCeilZ (a : ℤ) (d : ℕ) : ℤ := (a + (d : ℤ) - 1) / (d : ℤ)
-
-/-- Exact ceiling division `⌈a / d⌉` for `a d : ℕ` (`d > 0`). -/
-def divCeilN (a d : ℕ) : ℕ := (a + d - 1) / d
 
 lemma divFloorZ_le (a : ℤ) {d : ℕ} (hd : 0 < d) :
     ((divFloorZ a d : ℤ) : ℝ) ≤ (a : ℝ) / (d : ℝ) := by
@@ -97,45 +102,6 @@ lemma le_divCeilN (a : ℕ) {d : ℕ} (hd : 0 < d) :
     omega
   have hmR : (a : ℝ) ≤ ((divCeilN a d : ℕ) : ℝ) * (d : ℝ) := by exact_mod_cast hm
   exact (div_le_iff₀ hd_r).mpr hmR
-
-/-- Complete balanced binary tree for `O(log N)` lookups in Lean kernel `decide`. -/
-inductive BTree (α : Type) where
-  | leaf (v : α)
-  | node (l r : BTree α)
-
-/-- `O(d)` lookup in a depth-`d` `BTree`. -/
-def BTree.get {α : Type} : ℕ → BTree α → ℕ → α
-  | 0, .leaf v, _ => v
-  | d + 1, .node l r, i =>
-    let half := 1 <<< d
-    if i < half then BTree.get d l i else BTree.get d r (i - half)
-  | _, .leaf v, _ => v
-  | 0, .node l _, _ => BTree.get 0 l 0
-
-/-- Build a depth-`d` `BTree` directly from a function `f : ℕ → α`. -/
-def BTree.ofFn {α : Type} (f : ℕ → α) : ℕ → ℕ → BTree α
-  | 0, base => .leaf (f base)
-  | d + 1, base => .node (BTree.ofFn f d base) (BTree.ofFn f d (base + (1 <<< d)))
-
-/-- Build a depth-`d` `BTree` from a `List α` in a single `O(2^d)` pass. -/
-def BTree.ofListAux {α : Type} (defv : α) : ℕ → List α → BTree α × List α
-  | 0, [] => (.leaf defv, [])
-  | 0, x :: xs => (.leaf x, xs)
-  | d + 1, xs =>
-    let (l, xs1) := BTree.ofListAux defv d xs
-    let (r, xs2) := BTree.ofListAux defv d xs1
-    (.node l r, xs2)
-
-/-- Top-level `O(2^d)` list-to-`BTree` converter. -/
-def BTree.ofList {α : Type} (defv : α) (d : ℕ) (xs : List α) : BTree α :=
-  (BTree.ofListAux defv d xs).1
-
-/-- Divide-and-conquer unpacking of a `W`-bit-packed big-`Nat` polynomial into a depth-`d` `BTree`. -/
-def unpackPoly (W : ℕ) : ℕ → ℕ → BTree ℕ
-  | 0, p => .leaf p
-  | d + 1, p =>
-    let sh := W * (1 <<< d)
-    .node (unpackPoly W d (p % (1 <<< sh))) (unpackPoly W d (p >>> sh))
 
 lemma one_shiftLeft_eq (k : ℕ) : 1 <<< k = 2 ^ k := by
   rw [Nat.shiftLeft_eq, one_mul]
@@ -230,18 +196,6 @@ lemma BTree.get_unpackPoly (W d p i : ℕ) (hi : i < 2 ^ d) (hp : p < 2 ^ (W * 2
 
 /-! ### Section 2: Kronecker Big-`Nat` Polynomial Packing and `P`/`Q` Builders -/
 
-/-- Bit width per polynomial coefficient (`2^116 > 5 * (708 * 350000)^4`). -/
-def W_POLY : ℕ := 116
-
-/-- Base `2^116` for Kronecker polynomial packing. -/
-def B_POLY : ℕ := 1 <<< W_POLY
-
-/-- Truncation modulus `2^(1000 * 116)` keeping coefficients `t < 1000`. -/
-def M1000_POLY : ℕ := 1 <<< (1000 * W_POLY)
-
-/-- Bitmask `2^(1000 * 116) - 1` for fast `Nat.land` truncation to coefficients `t < 1000`. -/
-def MASK1000_POLY : ℕ := M1000_POLY - 1
-
 private lemma land_MASK1000_POLY (x : ℕ) :
     Nat.land x MASK1000_POLY = x % 2 ^ (W_POLY * 1000) := by
   have hM : MASK1000_POLY = 2 ^ (W_POLY * 1000) - 1 := by
@@ -250,9 +204,6 @@ private lemma land_MASK1000_POLY (x : ℕ) :
   have hland : ∀ k : ℕ, Nat.land x (2 ^ k - 1) = x % 2 ^ k := fun k =>
     Nat.and_two_pow_sub_one_eq_mod x k
   rw [hM, hland]
-
-/-- Extract coefficient `t` from a `W_POLY`-bit-packed big-`Nat` polynomial. -/
-def getCoeff (p t : ℕ) : ℕ := (p >>> (W_POLY * t)) % B_POLY
 
 /-- Mathematical specification of `W`-bit-packed polynomial with `M` terms. -/
 def packPoly (W M : ℕ) (f : ℕ → ℕ) : ℕ :=
@@ -654,70 +605,8 @@ private lemma polyP_nat_step (a : ℕ → ℕ) (u t : ℕ) :
     rw [hbin, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add,
       Polynomial.coeff_add, hmulX, hmulX, hmulX, hCX]
 
-/-- Fast single-pass big-`Nat` Kronecker builder for `(P_1(u), P_2(u), P_3(u), P_4(u))` (`u = 0..708`). -/
-def buildPListAux (a : ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ × ℕ) → List (ℕ × ℕ × ℕ × ℕ)
-  | 0, _, p1, p2, p3, p4, acc => ((p1, p2, p3, p4) :: acc).reverse
-  | n + 1, u, p1, p2, p3, p4, acc =>
-    let au := a u
-    let au2 := au * au
-    let au3 := au2 * au
-    let au4 := au2 * au2
-    let s1 := W_POLY * u
-    let np1 := p1 + (if u < 1000 then au <<< s1 else 0)
-    let np2 := Nat.land (p2 + Nat.land ((p1 * (2 * au)) <<< s1) MASK1000_POLY +
-      (if 2 * u < 1000 then au2 <<< (2 * s1) else 0)) MASK1000_POLY
-    let np3 := Nat.land (p3 + Nat.land ((p2 * (3 * au)) <<< s1) MASK1000_POLY +
-      Nat.land ((p1 * (3 * au2)) <<< (2 * s1)) MASK1000_POLY +
-      (if 3 * u < 1000 then au3 <<< (3 * s1) else 0)) MASK1000_POLY
-    let np4 := Nat.land (p4 + Nat.land ((p3 * (4 * au)) <<< s1) MASK1000_POLY +
-      Nat.land ((p2 * (6 * au2)) <<< (2 * s1)) MASK1000_POLY +
-      Nat.land ((p1 * (4 * au3)) <<< (3 * s1)) MASK1000_POLY +
-      (if 4 * u < 1000 then au4 <<< (4 * s1) else 0)) MASK1000_POLY
-    buildPListAux a n (u + 1) np1 np2 np3 np4 ((p1, p2, p3, p4) :: acc)
-
-/-- Top-level Kronecker `P` table builder (`length = 709`). -/
-def buildPList (a : ℕ → ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
-  buildPListAux a 708 0 0 0 0 0 []
-
-/-- Fast reverse-pass big-`Nat` Kronecker builder for `Q_lo` (`u0 = 0..708`). -/
-def buildQLoAux (a : ℕ → ℕ) (pTree : BTree (ℕ × ℕ × ℕ × ℕ)) :
-    ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ) → List (ℕ × ℕ × ℕ)
-  | 0, q2, q3, q4, acc => (q2, q3, q4) :: acc
-  | bi + 1, q2, q3, q4, acc =>
-    let (nq2, nq3, nq4) :=
-      if 228 ≤ bi then
-        let abi := a bi
-        let (p1, p2, p3, _) := BTree.get 10 pTree bi
-        let sh := W_POLY * bi
-        (Nat.land (q2 + Nat.land ((p1 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-         Nat.land (q3 + Nat.land ((p2 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-         Nat.land (q4 + Nat.land ((p3 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY)
-      else (q2, q3, q4)
-    buildQLoAux a pTree bi nq2 nq3 nq4 ((q2, q3, q4) :: acc)
-
-/-- Top-level Kronecker `Q_lo` table builder (`length = 709`). -/
-def buildQLoList (a : ℕ → ℕ) (pTree : BTree (ℕ × ℕ × ℕ × ℕ)) : List (ℕ × ℕ × ℕ) :=
-  buildQLoAux a pTree 708 0 0 0 []
-
-/-- Fast reverse-pass big-`Nat` Kronecker builder for `Q_hi` (`u0 = 0..708`). -/
-def buildQHiAux (a : ℕ → ℕ) (pTree : BTree (ℕ × ℕ × ℕ × ℕ)) :
-    ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ) → List (ℕ × ℕ × ℕ)
-  | 0, q2, q3, q4, acc => (q2, q3, q4) :: acc
-  | bi + 1, q2, q3, q4, acc =>
-    let (nq2, nq3, nq4) :=
-      if 228 ≤ bi then
-        let abi := a bi
-        let (p1, p2, p3, _) := BTree.get 10 pTree (bi + 1)
-        let sh := W_POLY * bi
-        (Nat.land (q2 + Nat.land ((p1 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-         Nat.land (q3 + Nat.land ((p2 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-         Nat.land (q4 + Nat.land ((p3 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY)
-      else (q2, q3, q4)
-    buildQHiAux a pTree bi nq2 nq3 nq4 ((q2, q3, q4) :: acc)
-
-/-- Top-level Kronecker `Q_hi` table builder (`length = 709`). -/
-def buildQHiList (a : ℕ → ℕ) (pTree : BTree (ℕ × ℕ × ℕ × ℕ)) : List (ℕ × ℕ × ℕ) :=
-  buildQHiAux a pTree 708 0 0 0 []
+lemma mulShiftMask1000_eq (p c u : ℕ) :
+    mulShiftMask1000 p c u = Nat.land ((p * c) <<< (W_POLY * u)) MASK1000_POLY := rfl
 
 private lemma bound_708_350000_pow (r : ℕ) (hr : r ≤ 4) :
     20 * (708 * 350000) ^ r < 2 ^ W_POLY := by
@@ -860,6 +749,8 @@ private lemma buildPListAux_spec (a : ℕ → ℕ) (ha : ∀ q < 708, a q ≤ 35
         Finset.sum_congr rfl fun t _ => by rw [(polyP_nat_step a u t).2.2.2]
       rw [heq, Nat.mod_eq_of_lt (hp_next_lt 4 (by omega))]
     dsimp only [buildPListAux]
+    simp only [mulShiftMask1000_eq, show W_POLY * (2 * u) = 2 * (W_POLY * u) by ring,
+      show W_POLY * (3 * u) = 3 * (W_POLY * u) by ring]
     rw [hnp1, hnp2, hnp3, hnp4]
     have hacc' : ∀ k < u + 1, ((p1, p2, p3, p4) :: acc).reverse.getD k (0, 0, 0, 0) =
         (packPoly W_POLY 1000 (polyP_nat a 1 k),
@@ -1021,16 +912,16 @@ private lemma buildQLoAux_spec (a : ℕ → ℕ) (ha : ∀ q < 708, a q ≤ 3500
         (if 228 ≤ bi then
           let abi := a bi
           let (p1, p2, p3, _) := BTree.get 10 pTree bi
-          let sh := W_POLY * bi
-          (Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 2 (bi + 1)) + Nat.land ((p1 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-           Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 3 (bi + 1)) + Nat.land ((p2 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-           Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 4 (bi + 1)) + Nat.land ((p3 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY)
+          (Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 2 (bi + 1)) + mulShiftMask1000 p1 abi bi) MASK1000_POLY,
+           Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 3 (bi + 1)) + mulShiftMask1000 p2 abi bi) MASK1000_POLY,
+           Nat.land (packPoly W_POLY 1000 (polyQ_lo_nat a 4 (bi + 1)) + mulShiftMask1000 p3 abi bi) MASK1000_POLY)
          else (packPoly W_POLY 1000 (polyQ_lo_nat a 2 (bi + 1)),
                packPoly W_POLY 1000 (polyQ_lo_nat a 3 (bi + 1)),
                packPoly W_POLY 1000 (polyQ_lo_nat a 4 (bi + 1)))) =
         (packPoly W_POLY 1000 (polyQ_lo_nat a 2 bi),
          packPoly W_POLY 1000 (polyQ_lo_nat a 3 bi),
          packPoly W_POLY 1000 (polyQ_lo_nat a 4 bi)) := by
+      simp only [mulShiftMask1000_eq]
       by_cases h228 : 228 ≤ bi
       · rw [ite_eq_left h228] at h2 h3 h4
         rw [ite_eq_left h228, hp_bi]; dsimp only
@@ -1162,16 +1053,16 @@ private lemma buildQHiAux_spec (a : ℕ → ℕ) (ha : ∀ q < 708, a q ≤ 3500
         (if 228 ≤ bi then
           let abi := a bi
           let (p1, p2, p3, _) := BTree.get 10 pTree (bi + 1)
-          let sh := W_POLY * bi
-          (Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 2 (bi + 1)) + Nat.land ((p1 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-           Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 3 (bi + 1)) + Nat.land ((p2 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY,
-           Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 4 (bi + 1)) + Nat.land ((p3 * abi) <<< sh) MASK1000_POLY) MASK1000_POLY)
+          (Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 2 (bi + 1)) + mulShiftMask1000 p1 abi bi) MASK1000_POLY,
+           Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 3 (bi + 1)) + mulShiftMask1000 p2 abi bi) MASK1000_POLY,
+           Nat.land (packPoly W_POLY 1000 (polyQ_hi_nat a 4 (bi + 1)) + mulShiftMask1000 p3 abi bi) MASK1000_POLY)
          else (packPoly W_POLY 1000 (polyQ_hi_nat a 2 (bi + 1)),
                packPoly W_POLY 1000 (polyQ_hi_nat a 3 (bi + 1)),
                packPoly W_POLY 1000 (polyQ_hi_nat a 4 (bi + 1)))) =
         (packPoly W_POLY 1000 (polyQ_hi_nat a 2 bi),
          packPoly W_POLY 1000 (polyQ_hi_nat a 3 bi),
          packPoly W_POLY 1000 (polyQ_hi_nat a 4 bi)) := by
+      simp only [mulShiftMask1000_eq]
       by_cases h228 : 228 ≤ bi
       · rw [ite_eq_left h228] at h2 h3 h4
         rw [ite_eq_left h228, hp_bi]; dsimp only
@@ -1223,15 +1114,6 @@ theorem buildQHiList_spec (a : ℕ → ℕ) (ha : ∀ q < 708, a q ≤ 350000) {
     (fun k hk1 hk2 => by omega) u0 hu0
 
 /-! ### Section 3: Exact Integer B-Spline Interval Evaluators (`evalS3Int`, `evalH34Int`) -/
-
-/-- Common integer denominator for `evalS3Int`: `24 * 4096 * 24 * 1200^3 * 10^16`. -/
-def D_S3 : ℕ := 40768634880000000000000000000000
-def C2_MUL_S3 : ℕ := 10616832000000000000
-def C3_MUL_S3 : ℕ := 2304000000
-
-/-- Common integer denominator for `evalH34Int`: `8 * 256 * 24 * 1200^2 * 10^12`. -/
-def D_H34 : ℕ := 70778880000000000000000
-def C2_MUL_H34 : ℕ := 6144000000
 
 /-- Integer coefficient lookup on `[0, 1000)` with `0` outside. -/
 def coeffZInt (f : ℕ → ℕ) (k : ℤ) : ℤ :=
@@ -1797,10 +1679,6 @@ theorem evalH34Int_sound (g2 g3 : ℕ → ℕ) (xlo xhi : ℤ) {y : ℝ}
 
 /-! ### Section 4: Kronecker Big-`Nat` `118 × 118` Matrix Multiplication -/
 
-/-- Bit width per entry in `118 × 118` Kronecker matmul (`118 * 4.2e11 * 1e5 < 5e18 < 2^64`). -/
-def W_MAT : ℕ := 64
-def B_MAT : ℕ := 1 <<< W_MAT
-
 /-- Parameterized Kronecker row packer avoiding literal `List.range 118` unfolding in proofs. -/
 def packRowN (n : ℕ) (f : ℕ → ℕ) : ℕ :=
   (List.range n).foldl (fun acc u => acc + (f u <<< (W_MAT * u))) 0
@@ -1999,21 +1877,6 @@ theorem kroneckerRowDot_spec (Rp : ℕ → ℕ) (Fp : ℕ → ℕ → ℕ)
   rw [this]
 
 /-! ### Section 5: 10-Step Ceiling Repeated Squaring & Exact Rational Bounds -/
-
-/-- Compute `⌈(num / den)^1024 * 10^9⌉` via 10 ceiling squarings at scale `10^9`. -/
-def pow1024Ceil (num den : ℕ) : ℕ :=
-  let step := fun v => divCeilN (v * v) 1000000000
-  let v0 := divCeilN (num * 1000000000) den
-  let v1 := step v0
-  let v2 := step v1
-  let v3 := step v2
-  let v4 := step v3
-  let v5 := step v4
-  let v6 := step v5
-  let v7 := step v6
-  let v8 := step v7
-  let v9 := step v8
-  step v9
 
 theorem pow1024Ceil_sound (num : ℕ) {den : ℕ} (hden : 0 < den) :
     ((num : ℝ) / (den : ℝ)) ^ 1024 ≤ ((pow1024Ceil num den : ℕ) : ℝ) / 1000000000 := by

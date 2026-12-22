@@ -40,6 +40,9 @@ public import Erdos390.Stage4ShellsCertDec
 public import Erdos390.Stage4ShellsCertEdge
 public import Erdos390.Stage4ShellsCertGeom
 public import Erdos390.Stage4ShellsCertOp
+public import Erdos390.Stage4ShellsCertPure
+public import Erdos390.Stage4ShellsCertV6A
+public import Erdos390.Stage4ShellsCertV6B
 public import Erdos390.Stage4ShellsCore
 public import Erdos390.Stage4ShellsPeel
 public import Erdos390.Stage4Stride

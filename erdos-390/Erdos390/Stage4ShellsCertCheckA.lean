@@ -18,6 +18,7 @@ module
 
 
 public import Mathlib
+public import Erdos390.Stage4ShellsCertAlgo
 public import Erdos390.Stage4ShellsCertDec
 public import Erdos390.Stage4ShellsCertOp
 

@@ -2016,37 +2016,22 @@ private lemma uraAcc_eq (btP resP urC2P i : ℕ) :
     uraAcc btP resP urC2P i = foldRange 6 (0, 0, 0, 0) (uraStep btP resP urC2P i) := rfl
 
 private def packUraBody (acc : ℕ × ℕ × ℕ × ℕ) : ℕ :=
-  let ul := signedDivFloorSh acc.1 acc.2.1 2400000000
-  let uh := signedDivCeilSh acc.2.2.1 acc.2.2.2 2400000000
+  let (lp, ln, hp, hn) := acc
+  let (ul, okL) := signedDivFloorSh lp ln 2400000000
+  let (uh, okH) := signedDivCeilSh hp hn 2400000000
   let cap := 2 * OFF_UR
-  let okF := ul.2 && uh.2 && Nat.ble ul.1 cap && Nat.ble uh.1 cap
-  minN ul.1 cap + (minN uh.1 cap <<< 42) + ((match okF with | true => 1 | false => 0) <<< 84)
+  let okF := okL && okH && Nat.ble ul cap && Nat.ble uh cap
+  minN ul cap + (minN uh cap <<< 42) + ((match okF with | true => 1 | false => 0) <<< 84)
 
-private lemma packUraVal_eq_fun :
-    packUraVal = fun btP resP urC2P i => packUraBody (uraAcc btP resP urC2P i) := by
-  conv_lhs => delta packUraVal
-  funext btP resP urC2P i
-  have hfold : foldRange 6 (0, 0, 0, 0) (fun (lp, ln, hp, hn) sk =>
-      let q := 6 * i + sk
-      let bdl := btBdlGet btP q
-      let bdh := btBdhGet btP q
-      let rl := resLoGet resP q
-      let rh := resHiGet resP q
-      let ral := resAvgLoGet resP q
-      let rah := resAvgHiGet resP q
-      let c2l := c2LoGet urC2P q
-      let c2h := c2HiGet urC2P q
-      let bdm2 := bdl + bdh
-      let bdr2 := bdh - bdl
-      let rabs := maxN (absDiffN rl OFF_RES) (absDiffN rh OFF_RES)
-      (lp + bdm2 * ral + 2000000 * c2l,
-       ln + bdm2 * OFF_RES + bdr2 * rabs + 2000000 * OFF_UR,
-       hp + bdm2 * rah + bdr2 * rabs + 2000000 * c2h,
-       hn + bdm2 * OFF_RES + 2000000 * OFF_UR)) = uraAcc btP resP urC2P i := by
-    rw [uraAcc_eq]
-    exact congrArg (foldRange 6 (0, 0, 0, 0)) (funext fun ⟨lp, ln, hp, hn⟩ => funext fun sk => rfl)
-  rw [hfold]
-  generalize uraAcc btP resP urC2P i = acc
+set_option maxRecDepth 10000000 in
+private lemma packUraVal_eq (btP resP urC2P i : ℕ) :
+    packUraVal btP resP urC2P i = packUraBody (uraAcc btP resP urC2P i) := by
+  change packUraPost (foldRange 6 (0, 0, 0, 0) (uraStep btP resP urC2P i)) =
+         packUraBody (foldRange 6 (0, 0, 0, 0) (uraStep btP resP urC2P i))
+  have h_eq : packUraPost = packUraBody := rfl
+  rw [h_eq]
+
+private lemma packUraBody_lt (acc : ℕ × ℕ × ℕ × ℕ) : packUraBody acc < 2 ^ 86 := by
   unfold packUraBody
   rcases acc with ⟨lp, ln, hp, hn⟩
   dsimp only
@@ -2055,14 +2040,6 @@ private lemma packUraVal_eq_fun :
   generalize signedDivCeilSh hp hn 2400000000 = uhp
   rcases uhp with ⟨uh, okH⟩
   dsimp only
-  rfl
-
-private lemma packUraVal_eq (btP resP urC2P i : ℕ) :
-    packUraVal btP resP urC2P i = packUraBody (uraAcc btP resP urC2P i) :=
-  congrFun (congrFun (congrFun (congrFun packUraVal_eq_fun btP) resP) urC2P) i
-
-private lemma packUraBody_lt (acc : ℕ × ℕ × ℕ × ℕ) : packUraBody acc < 2 ^ 86 := by
-  unfold packUraBody
   exact packUra_lt_aux _ _ _ (by split <;> omega)
 
 lemma packUraVal_lt (btP resP urC2P i : ℕ) :

@@ -19,6 +19,7 @@ module
 
 public import Mathlib
 public import Erdos390.Stage4ShellsCertCheckA
+import Erdos390.Stage4ShellsCertCheckC
 
 /-!
 # Stage 4.2 Certificate Soundness Part D (`Erdos390Stage4ShellsCertCheckD`)

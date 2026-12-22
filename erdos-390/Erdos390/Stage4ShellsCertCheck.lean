@@ -78,13 +78,6 @@ def Stage4ShellsTargetStrict : Prop :=
       (∀ j ∈ Finset.Icc A B, (∃ t ∈ Ω, t.2 = j) →
         (1 / 1000 : ℝ) * R j ≤ ∑ t ∈ Ω.filter (fun t => t.2 = j), W t)
 
-private lemma bool_match_true {b : Bool} {k : Bool}
-    (h : (match b with | false => false | true => k) = true) :
-    b = true ∧ k = true := by
-  cases b with
-  | false => cases h
-  | true => exact ⟨rfl, h⟩
-
 lemma checkCell_spec (c : CellCert) (hok : checkCell c = true) :
     let brMRowT := mkBrMRowT c
     let FRowT := mkFRowT c
@@ -125,50 +118,8 @@ lemma checkCell_spec (c : CellCert) (hok : checkCell c = true) :
     checkC2Bounds urC2P = true ∧
     checkEaFBounds eaFP = true ∧
     checkSuperKzZLe c RRowT numRP bTotP rowBoundsP = true ∧
-    checkExpCap c.tL_num c.al_nat aHiP = true := by
-  unfold checkCell at hok
-  generalize hbrM : mkBrMRowT c = brMRowT at hok
-  generalize hFR : mkFRowT c = FRowT at hok
-  generalize hRR : mkRRowT c = RRowT at hok
-  generalize hh34L : mkH34LoColT c = h34LoColT at hok
-  generalize hh34H : mkH34HiColT c = h34HiColT at hok
-  obtain ⟨hBasic, hok⟩ := bool_match_true hok
-  generalize haLo : mkALoP c.tL_num c.tR_num brMRowT = aLoP at hok
-  generalize haHi : mkAHiP c.tL_num c.tR_num brMRowT = aHiP at hok
-  obtain ⟨hABounds, hok⟩ := bool_match_true hok
-  generalize hpLo : btreeOfListFast (0, 0, 0, 0) 10 (buildPList (getPacked20 aLoP)) = pLoT at hok
-  generalize hqLo : btreeOfListFast (0, 0, 0) 10 (buildQLoList (getPacked20 aLoP) pLoT) = qLoT at hok
-  generalize hpHi : btreeOfListFast (0, 0, 0, 0) 10 (buildPList (getPacked20 aHiP)) = pHiT at hok
-  generalize hqHi : btreeOfListFast (0, 0, 0) 10 (buildQHiList (getPacked20 aHiP) pHiT) = qHiT at hok
-  generalize hpInfo : mkPInfoP c.tL_num c.tR_num = pInfoP at hok
-  obtain ⟨hPInfo, hok⟩ := bool_match_true hok
-  generalize hs3 : mkS3P c.tL_num c.tR_num pLoT pHiT qLoT qHiT = s3P at hok
-  obtain ⟨hS3, hok⟩ := bool_match_true hok
-  obtain ⟨hFin, hok⟩ := bool_match_true hok
-  obtain ⟨hH34, hok⟩ := bool_match_true hok
-  generalize hbt : mkBtP c.tL_num c.tR_num brMRowT aLoP aHiP pInfoP s3P = btP at hok
-  obtain ⟨hBt, hok⟩ := bool_match_true hok
-  generalize hres : mkResP c.tL_num c.tR_num brMRowT pInfoP s3P = resP at hok
-  obtain ⟨hRes, hok⟩ := bool_match_true hok
-  generalize hurC2 : mkUrC2P c.tL_num c.tR_num brMRowT aLoP aHiP pInfoP btP resP = urC2P at hok
-  obtain ⟨hC2, hok⟩ := bool_match_true hok
-  generalize hura : mkUraP btP resP urC2P = uraP at hok
-  generalize herrQ : mkErrQP = errQP at hok
-  generalize heaF : mkEaFP c.tL_num c.tR_num brMRowT aHiP pInfoP btP errQP = eaFP at hok
-  obtain ⟨hEaF, hok⟩ := bool_match_true hok
-  generalize hea : mkEaP eaFP = eaP at hok
-  generalize hev : mkEvP c.tL_num c.tR_num brMRowT aLoP pInfoP btP errQP = evP at hok
-  generalize hbTot : mkBTotP RRowT urC2P uraP eaP evP = bTotP at hok
-  generalize haLoS : mkALoSP aLoP = aLoSP at hok
-  generalize haHiS : mkAHiSP aHiP = aHiSP at hok
-  generalize haHiZ : mkAHiZP aHiSP c.z_packed = aHiZP at hok
-  generalize hnumR : mkNumRP FRowT RRowT aLoSP aHiSP aHiZP = numRP at hok
-  generalize hrowB : mkRowBoundsP c.tL_num c.tR_num c.z_packed
-    FRowT h34LoColT h34HiColT aLoP aHiP aLoSP aHiSP aHiZP pInfoP btP = rowBoundsP at hok
-  obtain ⟨hSuper, hExp⟩ := bool_match_true hok
-  subst hbrM hFR hRR hh34L hh34H haLo haHi hpLo hqLo hpHi hqHi hpInfo hs3 hbt hres hurC2
-    hura herrQ heaF hea hev hbTot haLoS haHiS haHiZ hnumR hrowB
-  exact ⟨hBasic, hABounds, hPInfo, hS3, hFin, hH34, hBt, hRes, hC2, hEaF, hSuper, hExp⟩
+    checkExpCap c.tL_num c.al_nat aHiP = true :=
+  checkCell_to_and c hok
 
 lemma exists_regMask_ne_zero_of_strictPartnerIn {tL tR q : ℕ}
     (ht : tL ≤ tR) (hsp : strictPartnerIn tL tR q) :
